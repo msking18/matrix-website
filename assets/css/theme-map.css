@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Matrix — site token bridge
+   Maps the website's semantic variables onto the Matrix design tokens in
+   tokens.css. Do not hardcode colors in site CSS; change tokens.css instead.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: var(--mx-font-sans);
+  --font-mono: var(--mx-font-mono);
+
+  /* Surfaces */
+  --bg-base: var(--mx-canvas);
+  --bg-surface: var(--mx-panel);
+  --bg-elevated: var(--mx-panel-2);
+  --bg-inset: var(--mx-panel);
+  --bg-hover: color-mix(in srgb, var(--mx-ink-1) 6%, transparent);
+  --bg-active: color-mix(in srgb, var(--mx-ink-1) 10%, transparent);
+
+  /* Lines */
+  --border-subtle: var(--mx-line-subtle);
+  --border-default: var(--mx-line-control);
+  --border-strong: var(--mx-line-strong);
+
+  /* Text */
+  --text-primary: var(--mx-ink-1);
+  --text-secondary: var(--mx-ink-2);
+  /* Slightly stronger than --mx-ink-3 so small meta text meets WCAG AA in every theme */
+  --text-tertiary: color-mix(in srgb, var(--mx-ink-3) 62%, var(--mx-ink-2));
+  --text-inverse: var(--mx-ink-inverse);
+
+  /* Primary action — ink-like, per the Matrix design system */
+  --accent: var(--mx-accent);
+  --accent-hover: color-mix(in srgb, var(--mx-accent) 86%, var(--mx-focus));
+  --accent-contrast: var(--mx-accent-ink);
+  --accent-muted: color-mix(in srgb, var(--mx-accent) 10%, transparent);
+  --accent-glow: color-mix(in srgb, var(--mx-focus) 42%, transparent);
+
+  /* Highlight — interactive and attention color (theme focus color) */
+  --highlight: var(--mx-focus);
+  --highlight-hover: color-mix(in srgb, var(--mx-focus) 82%, var(--mx-ink-1));
+  --highlight-contrast: var(--mx-accent-ink);
+  --highlight-muted: color-mix(in srgb, var(--mx-focus) 14%, transparent);
+  --highlight-glow: color-mix(in srgb, var(--mx-focus) 45%, transparent);
+
+  /* Semantic */
+  --success: var(--mx-ok);
+  --success-muted: color-mix(in srgb, var(--mx-ok) 14%, transparent);
+  --warning: var(--mx-warn);
+  --warning-muted: color-mix(in srgb, var(--mx-warn) 14%, transparent);
+  --danger: var(--mx-danger);
+  --danger-muted: color-mix(in srgb, var(--mx-danger) 14%, transparent);
+  --info: var(--mx-info);
+  --info-muted: color-mix(in srgb, var(--mx-info) 14%, transparent);
+
+  /* Provider spectrum */
+  --provider-anthropic: var(--mx-prov-anthropic);
+  --provider-gemini: var(--mx-prov-gemini);
+  --provider-openai: var(--mx-prov-openai);
+  --provider-openrouter: var(--mx-prov-openrouter);
+  --provider-local: var(--mx-prov-local);
+
+  /* Elevation & shape */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: var(--mx-shadow-float);
+  --radius-sm: var(--mx-r-control);
+  --radius-md: 8px;
+  --radius-lg: var(--mx-r-card);
+  --radius-xl: var(--mx-r-float);
+  --radius-full: var(--mx-r-pill);
+
+  /* Chrome */
+  --header-height: var(--site-header-h);
+  --sidebar-width: 264px;
+  --glass-bg: color-mix(in srgb, var(--mx-canvas) 78%, transparent);
+  --glass-border: var(--mx-line-subtle);
+  --glass-blur: 16px;
+  --focus-ring: var(--mx-focus);
+  --selection-bg: color-mix(in srgb, var(--mx-focus) 35%, transparent);
+  --scrollbar-thumb: var(--mx-line-strong);
+  --scrollbar-track: transparent;
+  --code-bg: color-mix(in srgb, var(--mx-canvas) 72%, var(--mx-panel));
+  --code-border: var(--mx-line-subtle);
+  --grid-line: var(--site-grid-dot);
+  --glow-primary: var(--site-glow-a);
+  --glow-secondary: var(--site-glow-b);
+
+  /* Type scale */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+
+  /* Motion */
+  --transition-fast: var(--mx-dur-fast) var(--mx-ease);
+  --transition-base: var(--mx-dur-base) var(--mx-ease);
+  --transition-slow: var(--mx-dur-slow) var(--mx-ease);
+}
+
+/* Light theme (Mochi) needs slightly stronger hairlines and softer shadows */
+[data-theme='mochi'] {
+  --text-tertiary: color-mix(in srgb, var(--mx-ink-3) 22%, var(--mx-ink-2));
+  --highlight: color-mix(in srgb, var(--mx-focus) 84%, var(--mx-ink-1));
+  --highlight-hover: color-mix(in srgb, var(--mx-focus) 68%, var(--mx-ink-1));
+  --shadow-sm: 0 1px 2px rgba(60, 45, 30, 0.08);
+  --shadow-md: 0 8px 24px -10px rgba(60, 45, 30, 0.18);
+  --glass-bg: color-mix(in srgb, var(--mx-canvas) 84%, transparent);
+  --code-bg: var(--mx-panel-2);
+}

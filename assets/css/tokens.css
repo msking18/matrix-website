@@ -1,0 +1,93 @@
+/* ==========================================================================
+   MATRIX — Design Tokens
+   Mirrors the Matrix desktop design system (docs/ui-overhaul/claude design system).
+   Two themes: graphite (dark, default) and mochi (light).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --mx-font-sans: 'Hanken Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mx-font-mono: 'Commit Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* Radii */
+  --mx-r-control: 6px;
+  --mx-r-card: 10px;
+  --mx-r-float: 14px;
+  --mx-r-pill: 999px;
+
+  /* Motion */
+  --mx-dur-fast: 120ms;
+  --mx-dur-base: 180ms;
+  --mx-dur-slow: 280ms;
+  --mx-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Provider spectrum — the Matrix palette */
+  --mx-prov-anthropic: #D08A62;
+  --mx-prov-gemini: #6C9BFF;
+  --mx-prov-openai: #45B7B0;
+  --mx-prov-openrouter: #A68BEF;
+  --mx-prov-local: #C8C2A8;
+
+  /* Semantic */
+  --mx-ok: #3FB27F;
+  --mx-warn: #D9A441;
+  --mx-danger: #E06C75;
+  --mx-info: #6C9BFF;
+
+  /* Site scale */
+  --site-max: 1200px;
+  --site-gutter: clamp(20px, 4vw, 40px);
+  --site-header-h: 64px;
+  --site-section-y: clamp(72px, 10vw, 128px);
+}
+
+/* ---------- Graphite (default) ---------- */
+:root,
+[data-theme='graphite'] {
+  --mx-canvas: #0F1113;
+  --mx-panel: #16191C;
+  --mx-panel-2: #1C2024;
+  --mx-panel-3: #23282D;
+  --mx-line-subtle: #23282D;
+  --mx-line-control: #2E353B;
+  --mx-line-strong: #3D464E;
+  --mx-ink-1: #E8ECEF;
+  --mx-ink-2: #A7B0B8;
+  --mx-ink-3: #6F7A83;
+  --mx-ink-inverse: #0F1113;
+  --mx-accent: #E8ECEF;
+  --mx-accent-ink: #0F1113;
+  --mx-focus: #6C9BFF;
+  --mx-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --mx-overlay: rgba(8, 10, 12, 0.72);
+  --site-grid-dot: rgba(232, 236, 239, 0.07);
+  --site-glow-a: rgba(108, 155, 255, 0.16);
+  --site-glow-b: rgba(69, 183, 176, 0.12);
+  --site-glow-c: rgba(166, 139, 239, 0.12);
+  color-scheme: dark;
+}
+
+/* ---------- Mochi ---------- */
+[data-theme='mochi'] {
+  --mx-canvas: #F6F1EA;
+  --mx-panel: #FBF8F3;
+  --mx-panel-2: #F1EAE0;
+  --mx-panel-3: #E8DFD2;
+  --mx-line-subtle: #E8DFD2;
+  --mx-line-control: #D6C9B8;
+  --mx-line-strong: #BFAF9A;
+  --mx-ink-1: #2B2620;
+  --mx-ink-2: #6B6156;
+  --mx-ink-3: #9A8F82;
+  --mx-ink-inverse: #FBF8F3;
+  --mx-accent: #2B2620;
+  --mx-accent-ink: #FBF8F3;
+  --mx-focus: #3B6FD4;
+  --mx-shadow-float: 0 12px 32px rgba(60, 45, 30, 0.14);
+  --mx-overlay: rgba(40, 32, 24, 0.45);
+  --site-grid-dot: rgba(43, 38, 32, 0.08);
+  --site-glow-a: rgba(59, 111, 212, 0.1);
+  --site-glow-b: rgba(208, 138, 98, 0.12);
+  --site-glow-c: rgba(166, 139, 239, 0.1);
+  color-scheme: light;
+}

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript SDK — Docs · Matrix</title>
+  <meta name="description" content="Use @matrix/sdk to drive Matrix from TypeScript: client setup, workspaces, turns, tasks, swarms, provenance, FinOps, MCP and events.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="TypeScript SDK — Docs · Matrix">
+  <meta property="og:description" content="Use @matrix/sdk to drive Matrix from TypeScript: client setup, workspaces, turns, tasks, swarms, provenance, FinOps, MCP and events.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%23818cf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/theme-map.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/marketing.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('matrix-theme');if(t==='graphite'||t==='mochi')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="Matrix home">
+      <svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg>
+      <span>Matrix</span>
+      <span class="brand__tag">prototype</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../features.html">Features</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" data-open="false">
+    <button class="theme-switcher__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change color theme">
+      <span class="theme-switcher__swatch" data-theme-swatch></span>
+      <span class="theme-switcher__name" data-theme-name>Graphite</span>
+      <svg class="theme-switcher__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
+      <div class="theme-switcher__label">Appearance</div>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
+        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
+        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+    </div>
+  </div>
+      <a class="btn btn--primary btn--sm" href="../docs/installation.html">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav data-open="false" aria-label="Mobile navigation">
+  <div class="mobile-nav__group">Explore</div>
+  <a href="../features.html">Features</a>
+  <a href="../architecture.html">Architecture</a>
+  <a href="../compare.html">Compare</a>
+  <a href="../docs/index.html" aria-current="page">Docs</a>
+  <div class="mobile-nav__group">Documentation</div>
+  <a href="../docs/installation.html">Installation</a>
+  <a href="../docs/workflows.html">Workflows</a>
+  <a href="../docs/api-reference.html">API reference</a>
+  <a href="../docs/cli-reference.html">CLI reference</a>
+  <a class="btn btn--primary" href="../docs/index.html">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
+  <button class="docs-search-trigger" type="button" data-search-open>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd>
+  </button>
+  <nav aria-label="Documentation">
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Getting started</div>
+      <a class="docs-nav__link" href="index.html"><span class="docs-nav__num">01</span>Introduction</a>
+      <a class="docs-nav__link" href="installation.html"><span class="docs-nav__num">02</span>Installation</a>
+      <a class="docs-nav__link" href="onboarding.html"><span class="docs-nav__num">03</span>Onboarding</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Using Matrix</div>
+      <a class="docs-nav__link" href="workflows.html"><span class="docs-nav__num">04</span>Workflows & DAG</a>
+      <a class="docs-nav__link" href="providers.html"><span class="docs-nav__num">05</span>Providers & models</a>
+      <a class="docs-nav__link" href="agents-and-tools.html"><span class="docs-nav__num">06</span>Agents, rules & tools</a>
+      <a class="docs-nav__link" href="settings.html"><span class="docs-nav__num">07</span>Settings</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Platform</div>
+      <a class="docs-nav__link" href="architecture.html"><span class="docs-nav__num">08</span>Architecture</a>
+      <a class="docs-nav__link" href="memory.html"><span class="docs-nav__num">09</span>Memory</a>
+      <a class="docs-nav__link" href="provenance.html"><span class="docs-nav__num">10</span>Provenance</a>
+      <a class="docs-nav__link" href="governance.html"><span class="docs-nav__num">11</span>Governance & security</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Reference</div>
+      <a class="docs-nav__link" href="sdk.html" aria-current="page"><span class="docs-nav__num">12</span>TypeScript SDK</a>
+      <a class="docs-nav__link" href="api-reference.html"><span class="docs-nav__num">13</span>API reference</a>
+      <a class="docs-nav__link" href="cli-reference.html"><span class="docs-nav__num">14</span>CLI reference</a>
+      <a class="docs-nav__link" href="mcp-and-automations.html"><span class="docs-nav__num">15</span>MCP, plugins & automations</a>
+    </div>
+  </nav>
+  <div class="docs-sidebar__foot"><strong>Prototype docs · v0.1</strong>Reflects the current Matrix implementation. Roadmap items are marked.</div>
+</aside>
+  <div class="docs-backdrop" data-docs-backdrop data-open="false"></div>
+  <div class="docs-main">
+    <div class="docs-topbar">
+      <button class="docs-topbar__menu" type="button" data-docs-menu aria-expanded="false" aria-controls="docs-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
+      <button class="docs-topbar__menu" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</button>
+    </div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <a href="index.html">Docs</a><span class="sep">/</span>
+      <span>Reference</span><span class="sep">/</span>
+      <span class="current">TypeScript SDK</span>
+    </nav>
+    <h1 class="docs-title">TypeScript SDK</h1>
+    <p class="docs-lede">The Matrix SDK is a typed TypeScript client for the local control plane. It wraps the HTTP API, streams events over SSE or WebSocket, and ships with full type definitions.</p>
+    <div class="docs-meta">
+      <span class="badge badge--implemented">Implemented</span>
+      <span class="badge badge--neutral">Matrix v0.1</span>
+    </div>
+    <article class="prose">
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
+    <button class="copy-btn" type="button" data-copy="#code-3knql3x" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-3knql3x" class="language-bash"><span class="tok-f">npm</span> install @matrix/sdk</code></pre>
+</div>
+
+<h2 id="connect">Connect to the control plane</h2>
+<p>Create a client with the daemon URL and a token. In the desktop app, <code>MatrixClient.fromDaemonLock()</code> reads the running daemon’s connection details automatically.</p>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>client.ts</span>
+    <button class="copy-btn" type="button" data-copy="#code-rohl1eb" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-rohl1eb" class="language-ts"><span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
+
+<span class="tok-k">const</span> client = <span class="tok-k">new</span> <span class="tok-f">MatrixClient</span>({
+  baseUrl: <span class="tok-s">'http://127.0.0.1:4173'</span>,
+  token: process.env.<span class="tok-f">MATRIX_TOKEN</span>,
+});
+
+<span class="tok-c">// or, inside the desktop app:</span>
+<span class="tok-c">// const client = MatrixClient.fromDaemonLock();</span></code></pre>
+</div>
+<p>Create a scoped token for your integration with <code>matrix tokens create</code>. Grant only the scopes the integration needs.</p>
+
+<h2 id="methods">Client methods</h2>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Method</th><th>HTTP endpoint</th><th>Scope</th></tr></thead>
+  <tbody><tr><td><code>getHealth()</code></td><td><code>GET /api/v1/health</code></td><td>—</td></tr>
+  <tr><td><code>getOpenApiSpec()</code></td><td><code>GET /api/v1/openapi.json</code></td><td>—</td></tr>
+  <tr><td><code>listWorkspaces()</code></td><td><code>GET /api/v1/workspaces</code></td><td><code>workspaces:read</code></td></tr>
+  <tr><td><code>listNodes(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/nodes</code></td><td><code>turns:read</code></td></tr>
+  <tr><td><code>createNode(workspaceId, input)</code></td><td><code>POST /api/v1/workspaces/:id/nodes</code></td><td><code>turns:write</code></td></tr>
+  <tr><td><code>dispatchTurn(workspaceId, input)</code></td><td><code>POST /api/v1/workspaces/:id/turns</code></td><td><code>turns:write</code></td></tr>
+  <tr><td><code>abortTurn(workspaceId, turnId)</code></td><td><code>POST /api/v1/workspaces/:id/turns/:turnId/abort</code></td><td><code>turns:write</code></td></tr>
+  <tr><td><code>listTasks(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/tasks</code></td><td><code>tasks:read</code></td></tr>
+  <tr><td><code>setTasks(workspaceId, tasks)</code></td><td><code>PUT /api/v1/workspaces/:id/tasks</code></td><td><code>tasks:write</code></td></tr>
+  <tr><td><code>updateTask(workspaceId, taskId, patch)</code></td><td><code>PATCH /api/v1/workspaces/:id/tasks/:taskId</code></td><td><code>tasks:write</code></td></tr>
+  <tr><td><code>listSwarms(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/swarms</code></td><td><code>swarms:read</code></td></tr>
+  <tr><td><code>spawnSwarm(workspaceId, input)</code></td><td><code>POST /api/v1/workspaces/:id/swarms</code></td><td><code>swarms:write</code></td></tr>
+  <tr><td><code>getSwarm(workspaceId, swarmId)</code></td><td><code>GET /api/v1/workspaces/:id/swarms/:swarmId</code></td><td><code>swarms:read</code></td></tr>
+  <tr><td><code>abortSwarm(workspaceId, swarmId)</code></td><td><code>POST /api/v1/workspaces/:id/swarms/:swarmId/abort</code></td><td><code>swarms:write</code></td></tr>
+  <tr><td><code>listApprovals(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/approvals</code></td><td><code>turns:read</code></td></tr>
+  <tr><td><code>resolveApproval(workspaceId, approvalId, decision)</code></td><td><code>POST /api/v1/workspaces/:id/approvals/:approvalId/resolve</code></td><td><code>approvals:resolve</code></td></tr>
+  <tr><td><code>getFinOps(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/finops</code></td><td><code>finops:read</code></td></tr>
+  <tr><td><code>getHardware()</code></td><td><code>GET /api/v1/hardware</code></td><td>—</td></tr>
+  <tr><td><code>getProvenanceTreemap(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/provenance/treemap</code></td><td><code>provenance:read</code></td></tr>
+  <tr><td><code>getProvenanceBlame(workspaceId, file, range)</code></td><td><code>GET /api/v1/workspaces/:id/provenance/blame</code></td><td><code>provenance:read</code></td></tr>
+  <tr><td><code>listMcpServers(workspaceId)</code></td><td><code>GET /api/v1/workspaces/:id/mcp/servers</code></td><td><code>mcp:invoke</code></td></tr>
+  <tr><td><code>callMcpTool(workspaceId, serverId, toolName, args)</code></td><td><code>POST /api/v1/workspaces/:id/mcp/servers/:serverId/tools/:toolName</code></td><td><code>mcp:invoke</code></td></tr>
+  <tr><td><code>callMatrixMcp(workspaceId, toolName, args)</code></td><td><code>POST /api/v1/workspaces/:id/mcp/matrix/:toolName</code></td><td><code>mcp:invoke</code></td></tr>
+  <tr><td><code>listTokens()</code> / <code>createToken(input)</code> / <code>revokeToken(id)</code></td><td><code>/api/v1/tokens</code></td><td>session</td></tr>
+  <tr><td><code>listWebhooks()</code> / <code>createWebhook(input)</code> / <code>deleteWebhook(id)</code></td><td><code>/api/v1/webhooks</code></td><td>session</td></tr></tbody>
+</table></div>
+
+<h2 id="dispatch-a-turn">Dispatch a turn and follow events</h2>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>run.ts</span>
+    <button class="copy-btn" type="button" data-copy="#code-l75wspe" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-l75wspe" class="language-ts"><span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
+
+<span class="tok-k">const</span> client = <span class="tok-k">new</span> <span class="tok-f">MatrixClient</span>({
+  baseUrl: <span class="tok-s">'http://127.0.0.1:4173'</span>,
+  token: process.env.<span class="tok-f">MATRIX_TOKEN</span>,
+});
+
+<span class="tok-k">const</span> [workspace] = <span class="tok-k">await</span> client.<span class="tok-f">listWorkspaces</span>();
+
+<span class="tok-c">// subscribe to events for this workspace</span>
+<span class="tok-k">const</span> controller = <span class="tok-k">new</span> <span class="tok-f">AbortController</span>();
+<span class="tok-k">for await</span> (<span class="tok-k">const</span> event <span class="tok-k">of</span> client.<span class="tok-f">subscribeEventsSse</span>({
+  workspaceId: workspace.id,
+  topics: [<span class="tok-s">'turn'</span>, <span class="tok-s">'tool'</span>, <span class="tok-s">'approval'</span>],
+  signal: controller.signal,
+})) {
+  console.<span class="tok-f">log</span>(event.topic, event.type, event.data);
+}
+
+<span class="tok-c">// dispatch a turn</span>
+<span class="tok-k">const</span> turn = <span class="tok-k">await</span> client.<span class="tok-f">dispatchTurn</span>(workspace.id, {
+  prompt: <span class="tok-s">'Add a search index to the docs site'</span>,
+  agent: <span class="tok-s">'coder'</span>,
+});</code></pre>
+</div>
+
+<h2 id="events">Events</h2>
+<p>Events are available over SSE and WebSocket at <code>/api/v1/events</code>. Both transports accept the same filters:</p>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Option</th><th>Query parameter</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td><code>topics</code></td><td><code>topics=turn,tool,approval</code></td><td>Comma-separated topics, or <code>*</code> for all.</td></tr>
+  <tr><td><code>workspaceId</code></td><td><code>workspaceId=&lt;id&gt;</code></td><td>Limit events to one workspace.</td></tr>
+  <tr><td><code>lastEventId</code></td><td>Header <code>last-event-id</code></td><td>Resume an SSE stream after a reconnect.</td></tr></tbody>
+</table></div>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>events.ts</span>
+    <button class="copy-btn" type="button" data-copy="#code-lukeaxv" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-lukeaxv" class="language-ts"><span class="tok-c">// SSE — async generator</span>
+<span class="tok-k">for await</span> (<span class="tok-k">const</span> event <span class="tok-k">of</span> client.<span class="tok-f">subscribeEventsSse</span>({ topics: [<span class="tok-s">'*'</span>] })) {
+  <span class="tok-f">handle</span>(event);
+}
+
+<span class="tok-c">// WebSocket — callback</span>
+<span class="tok-k">const</span> ws = client.<span class="tok-f">connectEventsWs</span>(
+  { workspaceId: workspace.id },
+  (event) =&gt; console.<span class="tok-f">log</span>(event.topic, event.type),
+);</code></pre>
+</div>
+
+<h2 id="errors">Errors</h2>
+<p>Failed requests throw <code>MatrixApiError</code>, which carries the HTTP status, a message and any structured error data returned by the API.</p>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>errors.ts</span>
+    <button class="copy-btn" type="button" data-copy="#code-b3asiqe" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-b3asiqe" class="language-ts"><span class="tok-k">import</span> { MatrixApiError } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
+
+<span class="tok-k">try</span> {
+  <span class="tok-k">await</span> client.<span class="tok-f">dispatchTurn</span>(workspace.id, { prompt: <span class="tok-s">'…'</span> });
+} <span class="tok-k">catch</span> (err) {
+  <span class="tok-k">if</span> (err <span class="tok-k">instanceof</span> <span class="tok-f">MatrixApiError</span>) {
+    console.<span class="tok-f">error</span>(err.status, err.message, err.data);
+  }
+}</code></pre>
+</div>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td><code>400</code></td><td>Invalid request body or parameters.</td></tr>
+  <tr><td><code>401</code></td><td>Missing or invalid token.</td></tr>
+  <tr><td><code>403</code></td><td>Token lacks the required scope, or the workspace policy denies the action.</td></tr>
+  <tr><td><code>404</code></td><td>Workspace, turn, task, swarm or approval not found.</td></tr>
+  <tr><td><code>409</code></td><td>Conflict — for example a swarm in a conflicting state.</td></tr>
+  <tr><td><code>429</code></td><td>Rate limited or budget exhausted.</td></tr></tbody>
+</table></div>
+
+    </article>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+    <a class="prev" href="governance.html"><span>← Previous</span><strong>Governance & security</strong></a>
+    <a class="next" href="api-reference.html"><span>Next →</span><strong>API reference</strong></a>
+  </nav>
+  </div>
+  <aside class="docs-toc" data-toc aria-label="On this page"></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><svg class="brand__mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg><span>Matrix</span></a>
+        <p>A local-first control plane for multi-model agentic coding. One harness, 14 provider adapters, and a verifiable trail for every change.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../features.html">Features</a>
+        <a href="../architecture.html">Architecture</a>
+        <a href="../compare.html">Compare</a>
+        <a href="../docs/index.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/installation.html">Installation</a>
+        <a href="../docs/workflows.html">Workflows</a>
+        <a href="../docs/providers.html">Providers &amp; models</a>
+        <a href="../docs/api-reference.html">API reference</a>
+        <a href="../docs/cli-reference.html">CLI reference</a>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="../docs/memory.html">Memory</a>
+        <a href="../docs/provenance.html">Provenance</a>
+        <a href="../docs/governance.html">Governance</a>
+        <a href="../docs/sdk.html">SDK</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Matrix. Prototype website — reflects the current implementation.</span>
+      <span class="footer-bottom__status"><span class="status-dot"></span>Local-first · no telemetry</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

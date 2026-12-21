@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflows & conversation DAG — Docs · Matrix</title>
+  <meta name="description" content="How Matrix models conversations as a DAG, and how to branch, delegate to sub-agents, run swarms and manage checkpoints.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="Workflows & conversation DAG — Docs · Matrix">
+  <meta property="og:description" content="How Matrix models conversations as a DAG, and how to branch, delegate to sub-agents, run swarms and manage checkpoints.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%23818cf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/theme-map.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/marketing.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('matrix-theme');if(t==='graphite'||t==='mochi')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="Matrix home">
+      <svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg>
+      <span>Matrix</span>
+      <span class="brand__tag">prototype</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../features.html">Features</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" data-open="false">
+    <button class="theme-switcher__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change color theme">
+      <span class="theme-switcher__swatch" data-theme-swatch></span>
+      <span class="theme-switcher__name" data-theme-name>Graphite</span>
+      <svg class="theme-switcher__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
+      <div class="theme-switcher__label">Appearance</div>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
+        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
+        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+    </div>
+  </div>
+      <a class="btn btn--primary btn--sm" href="../docs/installation.html">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav data-open="false" aria-label="Mobile navigation">
+  <div class="mobile-nav__group">Explore</div>
+  <a href="../features.html">Features</a>
+  <a href="../architecture.html">Architecture</a>
+  <a href="../compare.html">Compare</a>
+  <a href="../docs/index.html" aria-current="page">Docs</a>
+  <div class="mobile-nav__group">Documentation</div>
+  <a href="../docs/installation.html">Installation</a>
+  <a href="../docs/workflows.html">Workflows</a>
+  <a href="../docs/api-reference.html">API reference</a>
+  <a href="../docs/cli-reference.html">CLI reference</a>
+  <a class="btn btn--primary" href="../docs/index.html">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
+  <button class="docs-search-trigger" type="button" data-search-open>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd>
+  </button>
+  <nav aria-label="Documentation">
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Getting started</div>
+      <a class="docs-nav__link" href="index.html"><span class="docs-nav__num">01</span>Introduction</a>
+      <a class="docs-nav__link" href="installation.html"><span class="docs-nav__num">02</span>Installation</a>
+      <a class="docs-nav__link" href="onboarding.html"><span class="docs-nav__num">03</span>Onboarding</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Using Matrix</div>
+      <a class="docs-nav__link" href="workflows.html" aria-current="page"><span class="docs-nav__num">04</span>Workflows & DAG</a>
+      <a class="docs-nav__link" href="providers.html"><span class="docs-nav__num">05</span>Providers & models</a>
+      <a class="docs-nav__link" href="agents-and-tools.html"><span class="docs-nav__num">06</span>Agents, rules & tools</a>
+      <a class="docs-nav__link" href="settings.html"><span class="docs-nav__num">07</span>Settings</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Platform</div>
+      <a class="docs-nav__link" href="architecture.html"><span class="docs-nav__num">08</span>Architecture</a>
+      <a class="docs-nav__link" href="memory.html"><span class="docs-nav__num">09</span>Memory</a>
+      <a class="docs-nav__link" href="provenance.html"><span class="docs-nav__num">10</span>Provenance</a>
+      <a class="docs-nav__link" href="governance.html"><span class="docs-nav__num">11</span>Governance & security</a>
+    </div>
+    <div class="docs-nav__group">
+      <div class="docs-nav__label">Reference</div>
+      <a class="docs-nav__link" href="sdk.html"><span class="docs-nav__num">12</span>TypeScript SDK</a>
+      <a class="docs-nav__link" href="api-reference.html"><span class="docs-nav__num">13</span>API reference</a>
+      <a class="docs-nav__link" href="cli-reference.html"><span class="docs-nav__num">14</span>CLI reference</a>
+      <a class="docs-nav__link" href="mcp-and-automations.html"><span class="docs-nav__num">15</span>MCP, plugins & automations</a>
+    </div>
+  </nav>
+  <div class="docs-sidebar__foot"><strong>Prototype docs · v0.1</strong>Reflects the current Matrix implementation. Roadmap items are marked.</div>
+</aside>
+  <div class="docs-backdrop" data-docs-backdrop data-open="false"></div>
+  <div class="docs-main">
+    <div class="docs-topbar">
+      <button class="docs-topbar__menu" type="button" data-docs-menu aria-expanded="false" aria-controls="docs-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu</button>
+      <button class="docs-topbar__menu" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</button>
+    </div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <a href="index.html">Docs</a><span class="sep">/</span>
+      <span>Using Matrix</span><span class="sep">/</span>
+      <span class="current">Workflows & DAG</span>
+    </nav>
+    <h1 class="docs-title">Workflows & conversation DAG</h1>
+    <p class="docs-lede">Matrix treats a conversation as a directed acyclic graph of turns. That makes branching, parallel delegation and rollback first-class operations instead of prompt tricks.</p>
+    <div class="docs-meta">
+      <span class="badge badge--implemented">Implemented</span>
+      <span class="badge badge--neutral">Matrix v0.1</span>
+    </div>
+    <article class="prose">
+
+<h2 id="turns-and-dag">Turns and the conversation DAG</h2>
+<p>Each conversation is a graph of <code>ConversationNodeRecord</code> nodes connected by <code>ConversationEdgeRecord</code> edges. A node holds a sequence of turns — a prompt, the model response, tool calls and their results — plus the provider, model and API key that produced them. When you branch from a node, Matrix creates a child node that shares history up to the fork point and diverges afterwards.</p>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Node type</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td><code>ROOT</code></td><td>The first node of a conversation.</td></tr>
+  <tr><td><code>AGENT_BRANCH</code></td><td>A normal agent turn or a hot-swap handoff branch.</td></tr>
+  <tr><td><code>ARENA_FORK</code></td><td>A worktree-isolated competitor in a model arena.</td></tr>
+  <tr><td><code>MERGE_RESOLUTION</code></td><td>A node that reconciles an arena or swarm merge.</td></tr>
+  <tr><td><code>DEAD_END</code></td><td>An abandoned path kept for reference; excluded from active context.</td></tr></tbody>
+</table></div>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Edge type</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td><code>SEQUENTIAL</code></td><td>Normal parent → child turn.</td></tr>
+  <tr><td><code>HOT_SWAP_HANDOFF</code></td><td>A mid-conversation model/provider switch; carries a handoff note.</td></tr>
+  <tr><td><code>ARENA_FORK</code></td><td>A fork into a worktree-isolated arena competitor.</td></tr>
+  <tr><td><code>SWARM_MERGE</code></td><td>A merge of swarm worker output back into the graph.</td></tr>
+  <tr><td><code>MEMORY_ANCHOR</code></td><td>A link from a node to a memory ADR or memory node.</td></tr></tbody>
+</table></div>
+<p>Nodes carry a status of <code>IDLE</code>, <code>RUNNING</code>, <code>PAUSED_QUOTA</code>, <code>PAUSED_GATE</code>, <code>COMPLETED</code> or <code>DEAD_END</code>. The workbench renders the graph top-to-bottom by BFS depth, with sibling nodes spread horizontally, and overlays auxiliary <code>MemoryADRNode</code> and <code>CommitProvenanceNode</code> cards anchored to the nodes that produced them.</p>
+
+<h2 id="headless-cli">Running turns from the CLI</h2>
+<p>The headless runner accepts a prompt with <code>-p</code> and supports session continuity flags.</p>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
+    <button class="copy-btn" type="button" data-copy="#code-rodzz0h" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-rodzz0h" class="language-bash"><span class="tok-c"># start a new conversation node</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Add a search index to the docs site"</span> \
+  --provider anthropic --model claude-sonnet-4 \
+  --permission-mode supervised \
+  --max-budget-usd 5
+
+<span class="tok-c"># continue the most recent node</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Now add tests for the indexer"</span> --continue
+
+<span class="tok-c"># resume a specific node, or fork it to try another approach</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Try a different chunking strategy"</span> --fork &lt;node-id&gt;</code></pre>
+</div>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Flag</th><th>Purpose</th></tr></thead>
+  <tbody><tr><td><code>-p, --print &lt;prompt&gt;</code></td><td>Run a single headless prompt and exit.</td></tr>
+  <tr><td><code>-c, --continue</code></td><td>Continue the most recent non-archived conversation node.</td></tr>
+  <tr><td><code>--resume &lt;node-id&gt;</code></td><td>Resume a specific conversation node.</td></tr>
+  <tr><td><code>--fork &lt;node-id&gt;</code></td><td>Fork a node into a new branch before running.</td></tr>
+  <tr><td><code>--impromptu</code></td><td>Use a global impromptu conversation instead of a project node.</td></tr>
+  <tr><td><code>--provider &lt;id&gt;</code> / <code>-m, --model &lt;id&gt;</code></td><td>Override the provider and model for this run.</td></tr>
+  <tr><td><code>--permission-mode &lt;mode&gt;</code></td><td><code>read-only</code>, <code>supervised</code> or <code>autonomous</code>.</td></tr>
+  <tr><td><code>--allow-tool &lt;names&gt;</code></td><td>Comma-separated tools that may run without prompting in headless mode.</td></tr>
+  <tr><td><code>-y, --yes</code></td><td>Auto-approve approval-gated tools (use with care).</td></tr>
+  <tr><td><code>--max-steps &lt;n&gt;</code></td><td>Cap the number of agent steps for this run.</td></tr>
+  <tr><td><code>--max-budget-usd &lt;n&gt;</code></td><td>Cap spend for this run in US dollars.</td></tr>
+  <tr><td><code>--output-format &lt;fmt&gt;</code></td><td><code>text</code>, <code>json</code> or <code>stream-json</code>.</td></tr>
+  <tr><td><code>-f, --file &lt;path&gt;</code> / <code>-d, --dir &lt;path&gt;</code></td><td>Attach files or directories to the prompt.</td></tr>
+  <tr><td><code>--show-thinking</code></td><td>Include model reasoning traces when the provider supports them.</td></tr>
+  <tr><td><code>--no-confidence-gate</code></td><td>Skip the confidence gate for this run.</td></tr></tbody>
+</table></div>
+
+<h2 id="branching">Branching, hot-swap and arenas</h2>
+<p>Branching is how you explore alternatives without losing the original path. Matrix exposes three graph operations in the workbench:</p>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+  <tbody><tr><td>Hot-swap handoff</td><td>Creates an <code>AGENT_BRANCH</code> child with a <code>HOT_SWAP_HANDOFF</code> edge and a handoff note; the source node is marked <code>PAUSED_QUOTA</code> (quota/429) or <code>COMPLETED</code>.</td></tr>
+  <tr><td>Worktree arena fork</td><td>Creates <code>ARENA_FORK</code> siblings, each in its own <code>.matrix/worktrees/…</code> workspace, connected by <code>ARENA_FORK</code> edges.</td></tr>
+  <tr><td>Promote arena winner</td><td>Marks the winning competitor <code>COMPLETED</code> and the losers <code>DEAD_END</code>.</td></tr></tbody>
+</table></div>
+<p>From the CLI, use <code>--fork</code> with a node id to branch before running.</p>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
+    <button class="copy-btn" type="button" data-copy="#code-42wvz9z" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-42wvz9z" class="language-bash"><span class="tok-c"># fork a node into a new branch</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Implement the index with Pagefind instead"</span> --fork &lt;node-id&gt;
+
+<span class="tok-c"># list nodes to find ids</span>
+<span class="tok-f">matrix</span> nodes</code></pre>
+</div>
+<p>Each branch keeps its own turns, checkpoints and provenance. Merging is a normal git operation; provenance notes travel with the commits.</p>
+
+<h2 id="sub-agents">Sub-agents</h2>
+<p>A sub-agent is a delegated worker spawned by an agent. It gets its own model and a scoped toolset, but it <strong>inherits the parent’s permissions and can never exceed them</strong>. Sub-agents are useful for parallelizable work: auditing docs, repairing tests, or researching a dependency while the main agent continues.</p>
+<div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
+    <button class="copy-btn" type="button" data-copy="#code-om89px4" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-om89px4" class="language-bash"><span class="tok-c"># run a turn on a specific provider and model</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Audit docs/ for broken links"</span> \
+  --provider openrouter --model openrouter/auto \
+  --permission-mode read-only</code></pre>
+</div>
+<div class="callout callout--note"><svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div class="callout__body">Sub-agent tool scopes are intersected with the parent scope at spawn time. A sub-agent configured with broader tools will still only receive the intersection.</div></div>
+
+<h2 id="swarms">Swarms</h2>
+<p>A swarm coordinates several workers on one goal. Workers share a contract — files or interfaces locked for the duration — and Matrix tracks their status, spend and conflicts. When two workers edit the same contract, the swarm enters a conflict state that can be resolved manually or by an agent merge pass.</p>
+<div class="table-wrap"><table class="table ">
+  <thead><tr><th>Swarm concept</th><th>Meaning</th></tr></thead>
+  <tbody><tr><td>Worker</td><td>A named participant with a role such as coder, reviewer or planner.</td></tr>
+  <tr><td>Contract lock</td><td>A shared file or interface that workers must not change incompatibly.</td></tr>
+  <tr><td>Isolation mode</td><td><code>shared</code> workspace or <code>worktree</code> per worker.</td></tr>
+  <tr><td>Conflict</td><td>Two workers changed a locked contract; requires resolution.</td></tr>
+  <tr><td>Budget</td><td>Optional token or USD cap for the whole swarm.</td></tr></tbody>
+</table></div>
+
+<h2 id="checkpoints">Checkpoints and rollback</h2>
+<p>Before an agent writes to the workspace, Matrix creates a checkpoint. In the workbench, open the DAG node and choose <strong>Restore checkpoint</strong> to return the workspace to that point. Checkpoints are stored under <code>.matrix/checkpoints/&lt;id&gt;</code> as file snapshots and do not disturb your main branch.</p>
+<div class="callout callout--warn"><svg class="callout__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><div class="callout__body"><strong>Restoring a checkpoint discards uncommitted changes made after it.</strong> Commit or stash work you want to keep before restoring.</div></div>
+
+<h2 id="automations">Scheduled and triggered runs</h2>
+<p>Recurring work — nightly dependency audits, docs regeneration, issue triage — can be expressed as automations. See <a href="mcp-and-automations.html">MCP, plugins &amp; automations</a> for the schedule and trigger model.</p>
+
+    </article>
+    <nav class="docs-pager" aria-label="Previous and next pages">
+    <a class="prev" href="onboarding.html"><span>← Previous</span><strong>Onboarding</strong></a>
+    <a class="next" href="providers.html"><span>Next →</span><strong>Providers & models</strong></a>
+  </nav>
+  </div>
+  <aside class="docs-toc" data-toc aria-label="On this page"></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><svg class="brand__mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg><span>Matrix</span></a>
+        <p>A local-first control plane for multi-model agentic coding. One harness, 14 provider adapters, and a verifiable trail for every change.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="../features.html">Features</a>
+        <a href="../architecture.html">Architecture</a>
+        <a href="../compare.html">Compare</a>
+        <a href="../docs/index.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="../docs/installation.html">Installation</a>
+        <a href="../docs/workflows.html">Workflows</a>
+        <a href="../docs/providers.html">Providers &amp; models</a>
+        <a href="../docs/api-reference.html">API reference</a>
+        <a href="../docs/cli-reference.html">CLI reference</a>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="../docs/memory.html">Memory</a>
+        <a href="../docs/provenance.html">Provenance</a>
+        <a href="../docs/governance.html">Governance</a>
+        <a href="../docs/sdk.html">SDK</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Matrix. Prototype website — reflects the current implementation.</span>
+      <span class="footer-bottom__status"><span class="status-dot"></span>Local-first · no telemetry</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/docs.js"></script>
+</body>
+</html>

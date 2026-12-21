@@ -1,0 +1,13 @@
+{
+  "name": "matrix-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prototype marketing site and documentation for Matrix — the local-first control plane for multi-model agentic coding.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify.mjs",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/build.mjs && node tools/verify.mjs"
+  }
+}

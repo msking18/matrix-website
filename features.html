@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features · Matrix</title>
+  <meta name="description" content="Explore Matrix features: conversation DAG orchestration, multi-model routing, tiered sandboxes, persistent memory, git-native provenance, governance, FinOps and extensibility.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="Features · Matrix">
+  <meta property="og:description" content="Explore Matrix features: conversation DAG orchestration, multi-model routing, tiered sandboxes, persistent memory, git-native provenance, governance, FinOps and extensibility.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%23818cf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/theme-map.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/marketing.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('matrix-theme');if(t==='graphite'||t==='mochi')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="Matrix home">
+      <svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg>
+      <span>Matrix</span>
+      <span class="brand__tag">prototype</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="compare.html">Compare</a>
+      <a href="docs/index.html">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" data-open="false">
+    <button class="theme-switcher__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change color theme">
+      <span class="theme-switcher__swatch" data-theme-swatch></span>
+      <span class="theme-switcher__name" data-theme-name>Graphite</span>
+      <svg class="theme-switcher__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
+      <div class="theme-switcher__label">Appearance</div>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
+        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
+        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+    </div>
+  </div>
+      <a class="btn btn--primary btn--sm" href="docs/installation.html">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav data-open="false" aria-label="Mobile navigation">
+  <div class="mobile-nav__group">Explore</div>
+  <a href="features.html" aria-current="page">Features</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="compare.html">Compare</a>
+  <a href="docs/index.html">Docs</a>
+  <div class="mobile-nav__group">Documentation</div>
+  <a href="docs/installation.html">Installation</a>
+  <a href="docs/workflows.html">Workflows</a>
+  <a href="docs/api-reference.html">API reference</a>
+  <a href="docs/cli-reference.html">CLI reference</a>
+  <a class="btn btn--primary" href="docs/index.html">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<main id="main">
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>One runtime for the whole agentic loop.</h2>
+      <p>Matrix covers the full lifecycle of an agent run — planning, delegation, execution, memory, verification and accounting — so you stop stitching together five tools and a prayer.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="docs/index.html">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--secondary" href="architecture.html">See the architecture</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="feature-block" id="dag">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Orchestration</span>
+    <h2>Conversations are graphs, not transcripts.</h2>
+    <p>Every turn is a node. Branch from any point to explore an alternative, rewind without losing the original path, and merge the result you trust. Sub-agents run as child branches with their own model and tool scope.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Branch, rewind and compare alternative approaches side by side</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Parallel sub-agents with inherited — never expanded — permissions</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Swarm sessions with shared contract files and conflict resolution</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Checkpoints before every write, so any turn can be restored</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>matrix -p — governed run</span>
+    <button class="copy-btn" type="button" data-copy="#code-8z4pfm8" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-8z4pfm8" class="language-bash"><span class="tok-c"># dispatch a governed run with a budget cap</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Add search to the docs site"</span> \
+  --provider anthropic --model claude-sonnet-4 \
+  --permission-mode supervised \
+  --max-budget-usd 5
+
+<span class="tok-c"># fork turn 6 to try a different approach</span>
+<span class="tok-f">matrix</span> -p <span class="tok-s">"Implement the index with Pagefind instead"</span> --fork 6
+<span class="tok-f">matrix</span> nodes</code></pre>
+</div></div>
+</section>
+
+  <section class="feature-block" id="routing">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Multi-model routing</span>
+    <h2>The right model for each job — not one model for everything.</h2>
+    <p>Matrix treats providers as interchangeable adapters behind one runtime. Assign a model per agent, per turn or per task; fall back automatically when a provider is unavailable; keep the same tools, memory and provenance regardless of who answers.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Anthropic, Google Gemini, OpenAI, OpenRouter and local endpoints</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Per-agent model overrides with fallback chains</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Streaming responses, tool calls and reasoning traces</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Bring your own keys — stored in the OS keychain, never in the repo</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="card" style="padding:18px">
+      <div class="wb-panel__head"><h4>Model assignment</h4><span>workspace defaults</span></div>
+      <div class="wb-commit"><code>planner</code><span>Decompose tasks · read-only</span><em>gemini-2.5-pro</em></div>
+      <div class="wb-commit"><code>coder</code><span>Implement changes · edit + shell</span><em>claude-sonnet-4</em></div>
+      <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-5</em></div>
+      <div class="wb-commit"><code>classifier</code><span>Route cheap tasks locally</span><em>ollama/qwen3</em></div>
+      <div class="wb-commit"><code>fallback</code><span>When primary is rate-limited</span><em>openrouter/auto</em></div>
+      <div class="wb-inspector__note" style="margin-top:12px"><strong>Same contract everywhere.</strong> Tools, memory and provenance do not change when the model does.</div>
+    </div></div>
+</section>
+
+  <section class="feature-block" id="sandbox">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Execution boundary</span>
+    <h2>Agents can act. Within limits you set.</h2>
+    <p>Shell commands, file writes and network access are mediated by a tiered sandbox. Choose how much freedom each workspace gets, and require approval for the operations that matter.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Tier 1 — workspace-write: writes confined to the project, shell mediated</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Tier 2 — container: full process isolation for untrusted or generated code</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Approval policies for shell, writes, network and destructive commands</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Hardware guard: VRAM thresholds, GPU residency and overflow policy</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="card" style="padding:18px">
+      <div class="wb-panel__head"><h4>Sandbox tiers</h4><span>workspace setting</span></div>
+      <div class="wb-commit"><code>tier 1</code><span>Workspace-write · mediated shell</span><em>default</em></div>
+      <div class="wb-commit"><code>tier 2</code><span>Container isolation · no host writes</span><em>strict</em></div>
+      <div class="wb-commit"><code>approval</code><span>on-write · on-shell · on-network</span><em>policy</em></div>
+      <div class="wb-commit"><code>guard</code><span>VRAM threshold · GPU residency · overflow policy</span><em>hardware</em></div>
+      <div class="wb-inspector__note" style="margin-top:12px"><strong>Fail closed.</strong> If the sandbox cannot be established, the tool call is refused — not silently run on the host.</div>
+    </div></div>
+</section>
+
+  <section class="feature-block" id="memory">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Persistent memory</span>
+    <h2>Agents that remember what worked — and what didn’t.</h2>
+    <p>Matrix keeps a local knowledge graph of decisions, patterns, entities and dead-ends. Agents recall relevant context at the start of a turn, save durable facts as they learn them, and consolidate duplicates over time.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Search, save, relate and forget facts through a dedicated toolset</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Dead-end records stop agents from repeating failed approaches</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Consolidation, contradiction detection and graph repair</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Export and import the graph as portable JSON</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>memory tools — agent view</span>
+    <button class="copy-btn" type="button" data-copy="#code-hirlnp8" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-hirlnp8" class="language-json"><span class="tok-p">{</span>
+  <span class="tok-f">"tool"</span><span class="tok-p">:</span> <span class="tok-s">"memory_search"</span><span class="tok-p">,</span>
+  <span class="tok-f">"query"</span><span class="tok-p">:</span> <span class="tok-s">"docs search index build step"</span><span class="tok-p">,</span>
+  <span class="tok-f">"limit"</span><span class="tok-p">:</span> <span class="tok-n">5</span>
+<span class="tok-p">}</span>
+
+<span class="tok-c">// → returns decisions, patterns and active dead-ends</span>
+<span class="tok-c">//   ranked by relevance to the current workspace</span></code></pre>
+</div></div>
+</section>
+
+  <section class="feature-block" id="provenance">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Provenance</span>
+    <h2>Every line has a paper trail.</h2>
+    <p>Matrix records model, prompt hash, cost, turn and approval against every changed line, stored as git notes alongside your commits. Reviewers can see how code was produced without leaving the repository.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Per-line attribution via git notes — travels with the repo</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Prompt hashes and cost recorded per turn</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Approval records linked to the operations they authorized</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Exportable audit trail for compliance review</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>matrix blame</span>
+    <button class="copy-btn" type="button" data-copy="#code-5e8blbg" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-5e8blbg" class="language-bash"><span class="tok-f">$</span> matrix blame src/search/index.ts --lines 42-44
+
+<span class="tok-n">42</span>  <span class="tok-k">export function</span> <span class="tok-f">buildIndex</span>(docs) {
+<span class="tok-n">43</span>    <span class="tok-k">return</span> docs.<span class="tok-f">map</span>(toRecord);
+<span class="tok-n">44</span>  }
+
+<span class="tok-c">  model      claude-sonnet-4</span>
+<span class="tok-c">  turn       #14 · branch feat/docs-search</span>
+<span class="tok-c">  prompt     sha256:9f2c…a41e</span>
+<span class="tok-c">  cost       $0.42</span>
+<span class="tok-c">  approval   auto · policy on-write</span></code></pre>
+</div></div>
+</section>
+
+  <section class="feature-block" id="governance">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Governance &amp; FinOps</span>
+    <h2>Spend, access and risk — under one policy.</h2>
+    <p>Budgets are enforced before a request is dispatched. API tokens carry only the scopes they need. Sensitive data is scanned before it leaves the machine, and secrets stay in the vault.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Per-workspace, per-agent and per-turn budget caps</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>18 granular permission scopes for tokens and plugins</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>DLP scanning and secret vaulting before outbound calls</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Append-only audit log and webhook notifications</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="card" style="padding:18px">
+      <div class="wb-panel__head"><h4>Budget enforcement</h4><span>workspace · $10.00 cap</span></div>
+      <div class="wb-bars">
+        <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
+        <div class="wb-bar"><div class="wb-bar__top"><span>OpenAI · GPT</span><span>$0.46 · 25%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:25%;--pc:var(--provider-openai)"></div></div></div>
+        <div class="wb-bar"><div class="wb-bar__top"><span>Google · Gemini</span><span>$0.31 · 17%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:17%;--pc:var(--provider-gemini)"></div></div></div>
+      </div>
+      <div class="wb-inspector__note" style="margin-top:14px"><strong>Hard stop at the cap.</strong> Turns that would exceed the budget are rejected with a clear error, not queued silently.</div>
+    </div></div>
+</section>
+
+  <section class="feature-block" id="extensibility">
+  <div class="feature-block__copy">
+    <span class="eyebrow">Extensibility</span>
+    <h2>Script it, extend it, schedule it.</h2>
+    <p>Everything the desktop app can do is available through the CLI, the typed SDK and the local HTTP API. Add capabilities with MCP servers and plugins, and automate recurring work with schedules and webhooks.</p>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Typed TypeScript SDK with streaming turn events</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>OpenAPI 3.1 description at /v1/openapi.json</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>MCP servers and plugins with scoped permissions</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Automations: scheduled and event-triggered runs</span></li></ul>
+  </div>
+  <div class="feature-block__visual"><div class="code-block">
+  <div class="code-block__head">
+    <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>sdk — stream a turn</span>
+    <button class="copy-btn" type="button" data-copy="#code-0zuegut" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+  </div>
+  <pre><code id="code-0zuegut" class="language-ts"><span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
+
+<span class="tok-k">const</span> client = <span class="tok-k">new</span> <span class="tok-f">MatrixClient</span>({
+  baseUrl: <span class="tok-s">'http://127.0.0.1:4173'</span>,
+  token: process.env.<span class="tok-f">MATRIX_TOKEN</span>,
+});
+
+<span class="tok-k">const</span> [workspace] = <span class="tok-k">await</span> client.<span class="tok-f">listWorkspaces</span>();
+
+<span class="tok-k">const</span> turn = <span class="tok-k">await</span> client.<span class="tok-f">dispatchTurn</span>(workspace.id, {
+  prompt: <span class="tok-s">'Add a search index to the docs site'</span>,
+  agent: <span class="tok-s">'coder'</span>,
+});
+
+<span class="tok-k">for await</span> (<span class="tok-k">const</span> event <span class="tok-k">of</span> client.<span class="tok-f">subscribeEventsSse</span>({ workspaceId: workspace.id })) {
+  console.<span class="tok-f">log</span>(event.topic, event.type, event.data);
+}</code></pre>
+</div></div>
+</section>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <h2>See it running on your machine.</h2>
+      <p>Install the CLI, run onboarding, and explore the workbench. Every feature above is documented with commands, settings and examples.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="docs/installation.html">Install Matrix <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--secondary btn--lg" href="docs/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg> Documentation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand__mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg><span>Matrix</span></a>
+        <p>A local-first control plane for multi-model agentic coding. One harness, 14 provider adapters, and a verifiable trail for every change.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="compare.html">Compare</a>
+        <a href="docs/index.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="docs/installation.html">Installation</a>
+        <a href="docs/workflows.html">Workflows</a>
+        <a href="docs/providers.html">Providers &amp; models</a>
+        <a href="docs/api-reference.html">API reference</a>
+        <a href="docs/cli-reference.html">CLI reference</a>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="docs/memory.html">Memory</a>
+        <a href="docs/provenance.html">Provenance</a>
+        <a href="docs/governance.html">Governance</a>
+        <a href="docs/sdk.html">SDK</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Matrix. Prototype website — reflects the current implementation.</span>
+      <span class="footer-bottom__status"><span class="status-dot"></span>Local-first · no telemetry</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

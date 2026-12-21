@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix — The local-first agent harness</title>
+  <meta name="description" content="Matrix is the local-first control plane for multi-model agentic coding — one harness across Anthropic, Gemini, OpenAI, OpenRouter and local models, with sandboxed execution, persistent memory and git-native provenance.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="Matrix — The local-first agent harness">
+  <meta property="og:description" content="Matrix is the local-first control plane for multi-model agentic coding — one harness across Anthropic, Gemini, OpenAI, OpenRouter and local models, with sandboxed execution, persistent memory and git-native provenance.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%23818cf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/theme-map.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/marketing.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('matrix-theme');if(t==='graphite'||t==='mochi')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="Matrix home">
+      <svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg>
+      <span>Matrix</span>
+      <span class="brand__tag">prototype</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="features.html">Features</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="compare.html">Compare</a>
+      <a href="docs/index.html">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" data-open="false">
+    <button class="theme-switcher__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change color theme">
+      <span class="theme-switcher__swatch" data-theme-swatch></span>
+      <span class="theme-switcher__name" data-theme-name>Graphite</span>
+      <svg class="theme-switcher__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
+      <div class="theme-switcher__label">Appearance</div>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
+        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+      <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
+        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
+    </div>
+  </div>
+      <a class="btn btn--primary btn--sm" href="docs/installation.html">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav data-open="false" aria-label="Mobile navigation">
+  <div class="mobile-nav__group">Explore</div>
+  <a href="features.html">Features</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="compare.html">Compare</a>
+  <a href="docs/index.html">Docs</a>
+  <div class="mobile-nav__group">Documentation</div>
+  <a href="docs/installation.html">Installation</a>
+  <a href="docs/workflows.html">Workflows</a>
+  <a href="docs/api-reference.html">API reference</a>
+  <a href="docs/cli-reference.html">CLI reference</a>
+  <a class="btn btn--primary" href="docs/index.html">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<main id="main">
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="pill"><span class="pill__dot"></span>Local-first agent harness · v0.1 prototype</span>
+      <h1>
+        <span class="line">One harness.</span>
+        <span class="line">Every model.</span>
+        <span class="line gradient-text">Full provenance.</span>
+      </h1>
+      <p class="hero__lede">Matrix is the <strong>local-first control plane for agentic coding</strong>. Route work across Anthropic, Gemini, OpenAI, OpenRouter, local models and more inside one governed runtime — with sandboxed execution, persistent memory, and git-native provenance for every line changed.</p>
+      <div class="btn-row hero__cta">
+        <a class="btn btn--primary btn--lg" href="docs/installation.html">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--secondary btn--lg" href="architecture.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg> Explore the architecture</a>
+      </div>
+      <div class="hero__install"><div class="cmd-bar"><span class="cmd-bar__prompt">$</span><span class="cmd-bar__text">npm install -g @matrix/cli &amp;&amp; matrix -p "Explain this repo"</span><button class="copy-btn" type="button" data-copy aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button></div></div>
+      <div class="hero__stats">
+        <div><div class="stat__value">14</div><div class="stat__label">Provider adapters</div></div>
+        <div><div class="stat__value">2</div><div class="stat__label">Sandbox tiers</div></div>
+        <div><div class="stat__value">18</div><div class="stat__label">Scoped API permissions</div></div>
+        <div><div class="stat__value"><em>0</em></div><div class="stat__label">Telemetry by default</div></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="graph-card">
+        <div class="graph-card__head">
+          <span class="graph-card__title"><i></i>conversation DAG · matrix-website</span>
+          <span class="graph-card__meta">5 nodes · 6 edges · 2 aux</span>
+        </div>
+        <div class="graph-card__canvas">
+          <svg class="graph-svg" data-graph viewBox="0 0 680 380" role="img" aria-label="Interactive conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+        </div>
+        <dl class="graph-card__detail" data-graph-detail aria-live="polite"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="provider-strip" aria-label="Supported providers">
+  <div class="container provider-strip__inner">
+    <span class="provider-strip__label">One harness · 14 provider adapters</span>
+    <div class="provider-list">
+      <span class="provider" style="--pc:var(--provider-anthropic)"><i></i>Anthropic <small>Claude</small></span>
+      <span class="provider" style="--pc:var(--provider-gemini)"><i></i>Google <small>Gemini</small></span>
+      <span class="provider" style="--pc:var(--provider-openai)"><i></i>OpenAI <small>GPT</small></span>
+      <span class="provider" style="--pc:var(--provider-openrouter)"><i></i>OpenRouter <small>300+ models</small></span>
+      <span class="provider" style="--pc:var(--provider-local)"><i></i>Local <small>Ollama · LM Studio</small></span>
+      <span class="provider" style="--pc:var(--text-tertiary)"><i></i><small>+ Groq, DeepSeek, xAI, Mistral, Together, Cerebras, llama.cpp, vLLM</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Matrix exists</span>
+      <h2>Agentic coding is powerful. Unmanaged, it is also opaque.</h2>
+      <p>Every serious team hits the same three walls. Matrix was built to remove them — without asking you to hand your codebase to another cloud.</p>
+    </div>
+    <div class="bento">
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg></div>
+        <h3>Provider lock-in</h3>
+        <p>Your workflow should not reset when a better model ships. Matrix treats providers as interchangeable backends behind one agent runtime, one tool contract and one conversation model.</p>
+        <div class="card__meta"><span class="badge badge--implemented">Implemented</span></div>
+      </article>
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="16" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Invisible spend</h3>
+        <p>Multi-agent runs burn tokens in parallel. Matrix meters every turn, enforces per-workspace budgets, and shows cost per agent, per model and per task before the invoice arrives.</p>
+        <div class="card__meta"><span class="badge badge--implemented">Implemented</span></div>
+      </article>
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a2 2 0 0 1 2 2c0 3-.5 5.5-1.5 7.5M8.5 20c1-2 1.5-4.5 1.5-7a2 2 0 0 1 4 0M5 17c.8-1.5 1-3 1-4a6 6 0 0 1 12 0c0 1.5-.2 3-.5 4.5M3 12a9 9 0 0 1 18 0"/></svg></div>
+        <h3>Unverifiable changes</h3>
+        <p>When an agent edits forty files, “the model did it” is not an audit trail. Matrix records model, prompt hash, cost and approval against every changed line in git.</p>
+        <div class="card__meta"><span class="badge badge--implemented">Implemented</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The platform</span>
+      <h2>Everything an agent needs. Everything you need to trust it.</h2>
+      <p>Matrix is not a chat wrapper. It is a full runtime: orchestration, tools, sandboxes, memory, governance and observability — designed as one system.</p>
+    </div>
+    <div class="bento">
+      <article class="card card--hover span-3 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2h5.5M17.5 9v6"/></svg></div>
+        <h3>Conversation DAG &amp; orchestration</h3>
+        <p>Every conversation is a directed acyclic graph. Branch from any turn, run sub-agents in parallel, and merge results without losing context.</p>
+        <div class="feature-rows">
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Branch, rewind and compare alternative approaches</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Sub-agent delegation with inherited, never-expanded permissions</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Swarm sessions with shared contracts and conflict resolution</span></div>
+        </div>
+        <a class="card__link" href="docs/workflows.html">Workflow documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-3 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Multi-model routing</h3>
+        <p>Pick a model per agent, per turn or per task. Mix Claude for implementation, Gemini for planning, GPT for review and a local model for cheap classification.</p>
+        <div class="feature-rows">
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Anthropic, Gemini, OpenAI, OpenRouter and local endpoints</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Per-agent model overrides and fallback chains</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Streaming responses, tool calls and reasoning traces</span></div>
+        </div>
+        <a class="card__link" href="docs/providers.html">Provider documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Sandboxed execution</h3>
+        <p>Shell commands and file writes run inside a tiered sandbox. Tier 1 confines writes to the workspace; Tier 2 isolates execution in a container.</p>
+        <a class="card__link" href="docs/agents-and-tools.html">Tools &amp; sandbox <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></div>
+        <h3>Persistent memory</h3>
+        <p>A local knowledge graph of decisions, patterns and dead-ends. Agents recall what worked, avoid what failed, and carry context across sessions.</p>
+        <a class="card__link" href="docs/memory.html">Memory documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-2 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a2 2 0 0 1 2 2c0 3-.5 5.5-1.5 7.5M8.5 20c1-2 1.5-4.5 1.5-7a2 2 0 0 1 4 0M5 17c.8-1.5 1-3 1-4a6 6 0 0 1 12 0c0 1.5-.2 3-.5 4.5M3 12a9 9 0 0 1 18 0"/></svg></div>
+        <h3>Git-native provenance</h3>
+        <p>Every changed line is attributed to a model, a prompt hash and a cost. Ask <code>matrix blame</code> who wrote a line — and why.</p>
+        <a class="card__link" href="docs/provenance.html">Provenance documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-3 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Governance built in</h3>
+        <p>Scoped API tokens, approval gates, DLP scanning, secret vaulting, webhook notifications and an append-only audit log — all local to your machine.</p>
+        <div class="feature-rows">
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>18 granular permission scopes for API tokens and plugins</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Approval policies for shell, writes and network access</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Hardware guard: VRAM thresholds, GPU residency and overflow policy</span></div>
+        </div>
+        <a class="card__link" href="docs/governance.html">Governance documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="card card--hover span-3 reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
+        <h3>Desktop, CLI, SDK &amp; API</h3>
+        <p>Drive Matrix from the Electron workbench, a scriptable CLI, a typed TypeScript SDK, or the local HTTP API on <code>127.0.0.1:4173</code>.</p>
+        <div class="feature-rows">
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>OpenAPI 3.1 description at <code>/api/v1/openapi.json</code></span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>SSE streaming for turns, tool calls and approvals</span></div>
+          <div class="feature-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Plugin &amp; MCP ecosystem with scoped permissions</span></div>
+        </div>
+        <a class="card__link" href="docs/sdk.html">SDK &amp; API documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-divider">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The workbench</span>
+      <h2>Watch the run, not just the answer.</h2>
+      <p>The Matrix desktop workbench makes the agent runtime legible: the conversation DAG, the provenance trail and the cost ledger are first-class views — not logs you grep afterwards.</p>
+    </div>
+    <div class="workbench reveal" data-workbench>
+      <div class="workbench__bar">
+        <span class="code-block__dots"><i></i><i></i><i></i></span>
+        <span class="workbench__title">Matrix — matrix-website</span>
+        <span class="workbench__bar-right"><span class="status-dot"></span>control plane · 127.0.0.1:4173</span>
+      </div>
+      <div class="workbench__body">
+        <div class="wb-side" role="tablist" aria-label="Workbench views">
+          <div class="wb-side__label">Workspace</div>
+          <button class="wb-nav" type="button" role="tab" aria-selected="true" data-wb-target="dag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2h5.5M17.5 9v6"/></svg> Conversation DAG <span class="wb-nav__count">14</span></button>
+          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="provenance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a2 2 0 0 1 2 2c0 3-.5 5.5-1.5 7.5M8.5 20c1-2 1.5-4.5 1.5-7a2 2 0 0 1 4 0M5 17c.8-1.5 1-3 1-4a6 6 0 0 1 12 0c0 1.5-.2 3-.5 4.5M3 12a9 9 0 0 1 18 0"/></svg> Provenance <span class="wb-nav__count">42</span></button>
+          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="finops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="16" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg> FinOps <span class="wb-nav__count">$1.84</span></button>
+          <div class="wb-side__label" style="margin-top:10px">Configure</div>
+          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .8 3.5 2.9 3.5 5.6"/></svg> Agents <span class="wb-nav__count">3</span></button>
+        </div>
+        <div class="wb-main">
+          <div class="wb-panel is-active" data-wb-panel="dag">
+            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>5 nodes · 6 edges · 2 aux</span></div>
+            <div class="wb-dag" data-dag>
+              <div class="wb-dag__bar">
+                <span class="wb-dag__chip">Topology</span>
+                <span class="wb-dag__legend">
+                  <span><i class="wb-dag__swatch wb-dag__swatch--seq"></i>SEQUENTIAL</span>
+                  <span><i class="wb-dag__swatch wb-dag__swatch--hot"></i>HOT_SWAP_HANDOFF</span>
+                  <span><i class="wb-dag__swatch wb-dag__swatch--arena"></i>ARENA_FORK</span>
+                  <span><i class="wb-dag__swatch wb-dag__swatch--mem"></i>MEMORY_ANCHOR</span>
+                </span>
+              </div>
+              <div class="wb-dag__canvas">
+                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="img" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+              </div>
+              <dl class="wb-dag__detail" data-dag-detail aria-live="polite"></dl>
+            </div>
+          </div>
+          <div class="wb-panel" data-wb-panel="provenance">
+            <div class="wb-panel__head"><h4>Provenance</h4><span>git-native · per-line attribution</span></div>
+            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4 · $0.42</em></div>
+            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-5 · $0.18</em></div>
+            <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-pro · $0.11</em></div>
+            <div class="wb-commit"><code>e4f8b07</code><span>chore: regenerate search index</span><em>local/qwen3-coder · $0.00</em></div>
+            <div class="wb-inspector__note" style="margin-top:14px"><strong>matrix blame</strong> resolves any line to its turn, model, prompt hash and approval record.</div>
+          </div>
+          <div class="wb-panel" data-wb-panel="finops">
+            <div class="wb-panel__head"><h4>FinOps</h4><span>workspace budget · $10.00</span></div>
+            <div class="wb-bars">
+              <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
+              <div class="wb-bar"><div class="wb-bar__top"><span>OpenAI · GPT</span><span>$0.46 · 25%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:25%;--pc:var(--provider-openai)"></div></div></div>
+              <div class="wb-bar"><div class="wb-bar__top"><span>Google · Gemini</span><span>$0.31 · 17%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:17%;--pc:var(--provider-gemini)"></div></div></div>
+              <div class="wb-bar"><div class="wb-bar__top"><span>OpenRouter</span><span>$0.13 · 7%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:7%;--pc:var(--provider-openrouter)"></div></div></div>
+              <div class="wb-bar"><div class="wb-bar__top"><span>Local</span><span>$0.00 · 0%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:1%;--pc:var(--provider-local)"></div></div></div>
+            </div>
+            <div class="wb-inspector__note" style="margin-top:16px"><strong>18.4% of budget used.</strong> Per-turn and per-agent caps are enforced before a request is dispatched.</div>
+          </div>
+          <div class="wb-panel" data-wb-panel="agents">
+            <div class="wb-panel__head"><h4>Agents</h4><span>workspace roster</span></div>
+            <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>gemini-2.5-pro</em></div>
+            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4</em></div>
+            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-5</em></div>
+            <div class="wb-commit"><code>docs-audit</code><span>Sub-agent · scoped to docs/</span><em>openrouter/auto</em></div>
+            <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Sub-agents can never exceed the tool scope granted to their parent.</div>
+          </div>
+        </div>
+        <aside class="wb-inspector" aria-label="Workspace inspector">
+          <h5>Workspace</h5>
+          <div class="wb-inspector__row"><span>Branch</span><span>feat/docs-search</span></div>
+          <div class="wb-inspector__row"><span>Sandbox</span><span>tier 1</span></div>
+          <div class="wb-inspector__row"><span>Approval</span><span>on-write</span></div>
+          <div class="wb-inspector__row"><span>Budget</span><span>$1.84 / $10.00</span></div>
+          <div class="wb-inspector__row"><span>Memory</span><span>128 nodes</span></div>
+          <div class="wb-inspector__row"><span>Telemetry</span><span>off</span></div>
+          <div class="wb-inspector__note"><strong>Local by default.</strong> The control plane binds to 127.0.0.1 and never phones home.</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-divider">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Architecture</span>
+      <h2>Four layers. One local control plane.</h2>
+      <p>Clients talk to a loopback-only control plane. The core runtime owns orchestration, tools, memory and provenance. Providers are interchangeable adapters at the edge.</p>
+    </div>
+    <div class="arch reveal">
+      <div class="arch__layer">
+        <div class="arch__layer-head"><span class="arch__layer-title"><i></i>Clients</span><span class="arch__layer-sub">how you drive Matrix</span></div>
+        <div class="arch__nodes">
+          <div class="arch__node"><strong>Desktop workbench</strong><span>Electron · DAG, provenance, FinOps</span></div>
+          <div class="arch__node"><strong>CLI</strong><span>@matrix/cli · scriptable</span></div>
+          <div class="arch__node"><strong>SDK</strong><span>@matrix/sdk · typed TypeScript</span></div>
+          <div class="arch__node"><strong>HTTP API</strong><span>OpenAPI 3.1 · SSE streams</span></div>
+        </div>
+      </div>
+      <div class="arch__connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg> loopback · 127.0.0.1:4173 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="arch__layer arch__layer--accent">
+        <div class="arch__layer-head"><span class="arch__layer-title"><i></i>Core runtime</span><span class="arch__layer-sub">the harness itself</span></div>
+        <div class="arch__nodes">
+          <div class="arch__node"><strong>Orchestrator</strong><span>Conversation DAG · sub-agents · swarms</span></div>
+          <div class="arch__node"><strong>Tool runtime</strong><span>Files, shell, search, MCP, plugins</span></div>
+          <div class="arch__node"><strong>Sandbox</strong><span>Tier 1 workspace · Tier 2 container</span></div>
+          <div class="arch__node"><strong>Memory bridge</strong><span>Knowledge graph · recall · consolidation</span></div>
+          <div class="arch__node"><strong>Provenance</strong><span>Git notes · blame · audit log</span></div>
+          <div class="arch__node"><strong>Governance</strong><span>Approvals · DLP · vault · budgets</span></div>
+        </div>
+        <div class="arch__rail">
+          <div class="arch__rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.5"/></svg> Hardware guard</div>
+          <div class="arch__rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="16" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg> Metering &amp; FinOps</div>
+          <div class="arch__rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Automations &amp; schedules</div>
+          <div class="arch__rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Observability</div>
+        </div>
+      </div>
+      <div class="arch__connector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg> provider adapters <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="arch__layer">
+        <div class="arch__layer-head"><span class="arch__layer-title"><i></i>Providers</span><span class="arch__layer-sub">interchangeable model backends</span></div>
+        <div class="arch__nodes">
+          <div class="arch__node"><strong>Anthropic</strong><span>Claude family</span></div>
+          <div class="arch__node"><strong>Google</strong><span>Gemini family</span></div>
+          <div class="arch__node"><strong>OpenAI</strong><span>GPT family</span></div>
+          <div class="arch__node"><strong>OpenRouter</strong><span>Multi-vendor gateway</span></div>
+          <div class="arch__node"><strong>Local</strong><span>Ollama · LM Studio</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn--secondary" href="architecture.html">Read the architecture <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section section-divider">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who it is for</span>
+      <h2>Built for people who ship code with agents — and answer for it.</h2>
+    </div>
+    <div class="persona-grid">
+      <article class="persona reveal">
+        <div class="persona__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
+        <span class="persona__tag">Solo builders</span>
+        <h3>Move faster without losing the thread</h3>
+        <p>Run a planner, coder and reviewer on one task, switch models when one stalls, and keep memory of what worked across sessions.</p>
+      </article>
+      <article class="persona reveal">
+        <div class="persona__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .8 3.5 2.9 3.5 5.6"/></svg></div>
+        <span class="persona__tag">Platform teams</span>
+        <h3>Standardize how agents touch your repos</h3>
+        <p>One runtime, shared agent definitions, scoped tokens and budgets. Bring any provider without rewriting your workflow.</p>
+      </article>
+      <article class="persona reveal">
+        <div class="persona__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7ZM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7Z"/></svg></div>
+        <span class="persona__tag">Regulated engineering</span>
+        <h3>Prove who changed what, and why</h3>
+        <p>Per-line provenance, approval records, DLP scanning and an append-only audit log — all stored locally, exportable on demand.</p>
+      </article>
+      <article class="persona reveal">
+        <div class="persona__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></div>
+        <span class="persona__tag">OSS maintainers</span>
+        <h3>Automate the backlog on your own hardware</h3>
+        <p>Route routine work to local models, keep sensitive repos offline, and let agents triage issues and docs with a verifiable trail.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-divider">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it compares</span>
+      <h2>Not another wrapper. Not just a gateway.</h2>
+      <p>Most tools solve one slice: a chat UI, a proxy, a cost dashboard. Matrix is the harness that connects them under one local runtime.</p>
+    </div>
+    <div class="reveal">
+      <div class="table-wrap"><table class="table compare-table">
+  <thead><tr><th>Capability</th><th>Matrix</th><th>IDE agent</th><th>Model gateway</th><th>Fleet wrappers</th></tr></thead>
+  <tbody><tr><td>Multi-provider routing</td><td><span class="yes">Yes — 5 families</span></td><td><span class="partial">Usually 1–2</span></td><td><span class="yes">Yes</span></td><td><span class="partial">Varies</span></td></tr>
+  <tr><td>Conversation DAG &amp; branching</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="partial">Limited</span></td></tr>
+  <tr><td>Sandboxed execution tiers</td><td><span class="yes">Tier 1 + Tier 2</span></td><td><span class="partial">Editor-scoped</span></td><td><span class="no">No</span></td><td><span class="partial">Varies</span></td></tr>
+  <tr><td>Per-line provenance in git</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+  <tr><td>Persistent memory graph</td><td><span class="yes">Yes</span></td><td><span class="partial">Session rules</span></td><td><span class="no">No</span></td><td><span class="partial">Varies</span></td></tr>
+  <tr><td>Local-first, no telemetry</td><td><span class="yes">Yes</span></td><td><span class="partial">Varies</span></td><td><span class="partial">Cloud-hosted</span></td><td><span class="partial">Varies</span></td></tr>
+  <tr><td>Scoped API tokens &amp; audit log</td><td><span class="yes">18 scopes</span></td><td><span class="no">No</span></td><td><span class="partial">Keys only</span></td><td><span class="partial">Varies</span></td></tr></tbody>
+</table></div>
+    </div>
+    <div class="btn-row" style="margin-top:24px"><a class="btn btn--secondary" href="compare.html">See the full comparison <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section section-divider">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="eyebrow" style="justify-content:center">Start building</span>
+      <h2>Bring your own models. Keep your own machine.</h2>
+      <p>Install the CLI, run the onboarding wizard, and dispatch your first governed agent run in minutes. The full documentation covers every setting, tool and endpoint.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="docs/installation.html">Install Matrix <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--secondary btn--lg" href="docs/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg> Read the documentation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg class="brand__mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
+    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
+    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
+    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  </svg><span>Matrix</span></a>
+        <p>A local-first control plane for multi-model agentic coding. One harness, 14 provider adapters, and a verifiable trail for every change.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="compare.html">Compare</a>
+        <a href="docs/index.html">Documentation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="docs/installation.html">Installation</a>
+        <a href="docs/workflows.html">Workflows</a>
+        <a href="docs/providers.html">Providers &amp; models</a>
+        <a href="docs/api-reference.html">API reference</a>
+        <a href="docs/cli-reference.html">CLI reference</a>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="docs/memory.html">Memory</a>
+        <a href="docs/provenance.html">Provenance</a>
+        <a href="docs/governance.html">Governance</a>
+        <a href="docs/sdk.html">SDK</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Matrix. Prototype website — reflects the current implementation.</span>
+      <span class="footer-bottom__status"><span class="status-dot"></span>Local-first · no telemetry</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>
