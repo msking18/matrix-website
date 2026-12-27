@@ -143,7 +143,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 
 <h2 id="platform-notes">Platform notes</h2>
 <h3 id="windows">Windows</h3>
-<p>Install <code>Matrix-Setup-1.0.0-x64.exe</code> or use PowerShell / Windows Terminal for the CLI. Provider keys are protected by Windows DPAPI (OS Keychain Vault v2). Tier 2 sandboxing requires Docker Desktop with WSL 2.</p>
+<p>Install <code>Matrix-1.0.0-win-x64.exe</code> or use PowerShell / Windows Terminal for the CLI. Provider keys are protected by Windows DPAPI (OS Keychain Vault v2). Tier 2 sandboxing requires Docker Desktop with WSL 2.</p>
 <h3 id="macos">macOS</h3>
 <p>Install the Apple Silicon or Intel DMG. Keychain access uses macOS Login Keychain (<code>security</code>) to seal provider keys via OS Keychain Vault v2.</p>
 <h3 id="linux">Linux</h3>
@@ -154,6 +154,19 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</span> update -g @matrix/cli
 <span class="tok-f">npm</span> uninstall -g @matrix/cli` })}
 ${callout('warn', '<strong>Uninstalling removes the CLI and desktop app.</strong> Your workspaces, <code>~/.matrix</code> data and git notes are left in place. Remove them manually if you want a clean slate.')}
+
+<h3 id="full-uninstall">Full uninstall &amp; data cleanup</h3>
+<p>Uninstalling Matrix intentionally preserves <code>~/.matrix</code> and your OS Keychain / DPAPI vault master key so manual version upgrades and reinstalls do not wipe your API keys, conversations, or settings. To remove all local data and vault secrets completely:</p>
+${codeBlock({ title: 'Full data & vault cleanup', lang: 'bash', code: `<span class="tok-c"># Windows (PowerShell, after uninstalling via Installed Apps)</span>
+<span class="tok-f">Remove-Item</span> -Recurse -Force <span class="tok-s">"$env:USERPROFILE\\.matrix"</span>
+
+<span class="tok-c"># macOS</span>
+<span class="tok-f">rm</span> -rf /Applications/Matrix.app ~/.matrix
+<span class="tok-f">security</span> delete-generic-password -s matrix.agent.harness -a vault-master-key-v2
+
+<span class="tok-c"># Linux</span>
+<span class="tok-f">rm</span> -rf ~/.matrix
+<span class="tok-f">secret-tool</span> clear service matrix.agent.harness account vault-master-key-v2` })}
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 ${table(

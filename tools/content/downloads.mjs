@@ -51,7 +51,7 @@ export function downloadsPage(releasesData) {
 <span class="tok-f">sha256sum</span> -c SHA256SUMS.txt --ignore-missing
 
 <span class="tok-c"># Windows (PowerShell)</span>
-<span class="tok-f">Get-FileHash</span> .\\Matrix-Setup-${latest.version}-x64.exe -Algorithm SHA256` })}
+<span class="tok-f">Get-FileHash</span> .\\Matrix-${latest.version}-win-x64.exe -Algorithm SHA256` })}
   </div>
 </section>
 
