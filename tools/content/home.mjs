@@ -13,10 +13,10 @@ export function homePage() {
       </h1>
       <p class="hero__lede">Matrix is the <strong>local-first control plane for agentic coding</strong>. Route work across Anthropic, Gemini, OpenAI, OpenRouter, local models and more inside one governed runtime — with sandboxed execution, persistent memory, and git-native provenance for every line changed.</p>
       <div class="btn-row hero__cta">
-        <a class="btn btn--primary btn--lg" href="docs/installation.html">Get started ${icon('arrow')}</a>
+        <a class="btn btn--primary btn--lg" href="downloads.html">Download v1.0.0 ${icon('arrow')}</a>
         <a class="btn btn--secondary btn--lg" href="architecture.html">${icon('layers')} Explore the architecture</a>
       </div>
-      <div class="hero__install">${cmdBar('npm install -g @matrix/cli &amp;&amp; matrix -p "Explain this repo"')}</div>
+      <div class="hero__install">${cmdBar('matrix -p "Explain this repo" --permission-mode read-only')}</div>
       <div class="hero__stats">
         <div><div class="stat__value">14</div><div class="stat__label">Provider adapters</div></div>
         <div><div class="stat__value">2</div><div class="stat__label">Sandbox tiers</div></div>
@@ -28,7 +28,7 @@ export function homePage() {
       <div class="graph-card">
         <div class="graph-card__head">
           <span class="graph-card__title"><i></i>conversation DAG · matrix-website</span>
-          <span class="graph-card__meta">5 nodes · 6 edges · 2 aux</span>
+          <span class="graph-card__meta">7 nodes · 6 edges · 2 aux</span>
         </div>
         <div class="graph-card__canvas">
           <svg class="graph-svg" data-graph viewBox="0 0 680 380" role="img" aria-label="Interactive conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
@@ -173,15 +173,15 @@ export function homePage() {
       <div class="workbench__body">
         <div class="wb-side" role="tablist" aria-label="Workbench views" aria-orientation="vertical">
           <div class="wb-side__label">Workspace</div>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-dag" aria-selected="true" aria-controls="wb-panel-dag" data-wb-target="dag">${icon('workflow')} Conversation DAG <span class="wb-nav__count">7</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-dag" aria-selected="true" aria-controls="wb-panel-dag" data-wb-target="dag">${icon('workflow')} Graph <span class="wb-nav__count">7</span></button>
           <button class="wb-nav" type="button" role="tab" id="wb-tab-provenance" aria-selected="false" aria-controls="wb-panel-provenance" data-wb-target="provenance">${icon('fingerprint')} Provenance <span class="wb-nav__count">42</span></button>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-finops" aria-selected="false" aria-controls="wb-panel-finops" data-wb-target="finops">${icon('wallet')} FinOps <span class="wb-nav__count">$1.84</span></button>
-          <div class="wb-side__label" style="margin-top:10px">Configure</div>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-agents" aria-selected="false" aria-controls="wb-panel-agents" data-wb-target="agents">${icon('users')} Agents <span class="wb-nav__count">3</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-finops" aria-selected="false" aria-controls="wb-panel-finops" data-wb-target="finops">${icon('wallet')} Usage <span class="wb-nav__count">$1.84</span></button>
+          <div class="wb-side__label" style="margin-top:10px">Orchestrate</div>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-agents" aria-selected="false" aria-controls="wb-panel-agents" data-wb-target="agents">${icon('users')} Swarms <span class="wb-nav__count">4</span></button>
         </div>
         <div class="wb-main">
           <div class="wb-panel is-active" data-wb-panel="dag" id="wb-panel-dag" role="tabpanel" aria-labelledby="wb-tab-dag">
-            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>7 nodes · 6 edges · 2 aux</span></div>
+            <div class="wb-panel__head"><h4>Graph</h4><span>7 nodes · 6 edges · 2 aux</span></div>
             <div class="wb-dag" data-dag>
               <div class="wb-dag__bar">
                 <span class="wb-dag__chip">Topology</span>
@@ -202,12 +202,12 @@ export function homePage() {
             <div class="wb-panel__head"><h4>Provenance</h4><span>git-native · per-line attribution</span></div>
             <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4-5 · $0.42</em></div>
             <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-4.1 · $0.18</em></div>
-            <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-pro · $0.11</em></div>
+            <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-flash · $0.11</em></div>
             <div class="wb-commit"><code>e4f8b07</code><span>chore: regenerate search index</span><em>local/qwen3-coder · $0.00</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>matrix blame</strong> resolves any line to its turn, model, prompt hash and approval record.</div>
           </div>
           <div class="wb-panel" data-wb-panel="finops" id="wb-panel-finops" role="tabpanel" aria-labelledby="wb-tab-finops">
-            <div class="wb-panel__head"><h4>FinOps</h4><span>workspace budget · $10.00</span></div>
+            <div class="wb-panel__head"><h4>Usage &amp; FinOps</h4><span>workspace budget · $10.00</span></div>
             <div class="wb-bars">
               <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
               <div class="wb-bar"><div class="wb-bar__top"><span>OpenAI · GPT</span><span>$0.46 · 25%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:25%;--pc:var(--provider-openai)"></div></div></div>
@@ -218,9 +218,9 @@ export function homePage() {
             <div class="wb-inspector__note" style="margin-top:16px"><strong>18.4% of budget used.</strong> Per-turn and per-agent caps are enforced before a request is dispatched.</div>
           </div>
           <div class="wb-panel" data-wb-panel="agents" id="wb-panel-agents" role="tabpanel" aria-labelledby="wb-tab-agents">
-            <div class="wb-panel__head"><h4>Agents</h4><span>workspace roster</span></div>
-            <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>gemini-2.5-pro</em></div>
-            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4-5</em></div>
+            <div class="wb-panel__head"><h4>Swarms &amp; Roles</h4><span>4 active workers</span></div>
+            <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>claude-sonnet-4-5</em></div>
+            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>gemini-2.5-flash</em></div>
             <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-4.1</em></div>
             <div class="wb-commit"><code>docs-audit</code><span>Sub-agent · scoped to docs/</span><em>openrouter/auto</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Sub-agents can never exceed the tool scope granted to their parent.</div>
@@ -358,9 +358,9 @@ export function homePage() {
     <div class="cta-band reveal">
       <span class="eyebrow" style="justify-content:center">Start building</span>
       <h2>Bring your own models. Keep your own machine.</h2>
-      <p>Install the CLI, run the onboarding wizard, and dispatch your first governed agent run in minutes. The full documentation covers every setting, tool and endpoint.</p>
+      <p>Download Matrix Desktop or run the CLI, add a provider key, and dispatch your first governed agent run in minutes. The full documentation covers every setting, tool and endpoint.</p>
       <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="docs/installation.html">Install Matrix ${icon('arrow')}</a>
+        <a class="btn btn--primary btn--lg" href="downloads.html">Download Matrix ${icon('arrow')}</a>
         <a class="btn btn--secondary btn--lg" href="docs/index.html">${icon('book')} Read the documentation</a>
       </div>
     </div>

@@ -233,7 +233,7 @@
   .bento > *, .bento .span-3, .bento .span-4, .bento .span-2, .bento .span-6 { grid-column: span 1; }
   .persona-grid { grid-template-columns: 1fr; }
   .workbench__body { grid-template-columns: 1fr; }
-  .wb-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08)); padding: 8px; }
+  .wb-side { flex-direction: row; flex-wrap: wrap; gap: 6px; overflow-x: visible; border-right: 0; border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08)); padding: 8px; }
   .wb-side__label { display: none; }
   .wb-nav { white-space: nowrap; width: auto; }
   .wb-nav__count { display: none; }

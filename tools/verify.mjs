@@ -54,7 +54,7 @@ for (const file of htmlFiles) {
     linkCount++;
     const [pathPart, anchor] = raw.split('#');
     const cleanPath = pathPart.split('?')[0];
-    const target = resolve(dirname(file), cleanPath);
+    const target = cleanPath.startsWith('/') ? join(PUB, cleanPath.slice(1)) : resolve(dirname(file), cleanPath);
     let targetHtml;
     try { targetHtml = await getHtml(target); }
     catch { errors.push(`${rel}: broken link -> ${raw}`); continue; }

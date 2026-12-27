@@ -45,7 +45,7 @@ export function featuresPage() {
       lang: 'bash',
       code: `<span class="tok-c"># dispatch a governed run with a budget cap</span>
 <span class="tok-f">matrix</span> -p <span class="tok-s">"Add search to the docs site"</span> \\
-  --provider anthropic --model claude-sonnet-4 \\
+  --provider anthropic --model claude-sonnet-4-5 \\
   --permission-mode supervised \\
   --max-budget-usd 5
 
@@ -68,8 +68,8 @@ export function featuresPage() {
     ],
     visual: `<div class="card" style="padding:18px">
       <div class="wb-panel__head"><h4>Model assignment</h4><span>workspace defaults</span></div>
-      <div class="wb-commit"><code>planner</code><span>Decompose tasks · read-only</span><em>gemini-2.5-pro</em></div>
-      <div class="wb-commit"><code>coder</code><span>Implement changes · edit + shell</span><em>claude-sonnet-4</em></div>
+      <div class="wb-commit"><code>planner</code><span>Decompose tasks · read-only</span><em>claude-sonnet-4-5</em></div>
+      <div class="wb-commit"><code>coder</code><span>Implement changes · edit + shell</span><em>gemini-2.5-flash</em></div>
       <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-4.1</em></div>
       <div class="wb-commit"><code>classifier</code><span>Route cheap tasks locally</span><em>ollama/qwen3</em></div>
       <div class="wb-commit"><code>fallback</code><span>When primary is rate-limited</span><em>openrouter/auto</em></div>
@@ -143,7 +143,7 @@ export function featuresPage() {
 <span class="tok-n">43</span>    <span class="tok-k">return</span> docs.<span class="tok-f">map</span>(toRecord);
 <span class="tok-n">44</span>  }
 
-<span class="tok-c">  model      claude-sonnet-4</span>
+<span class="tok-c">  model      claude-sonnet-4-5</span>
 <span class="tok-c">  turn       #14 · branch feat/docs-search</span>
 <span class="tok-c">  prompt     sha256:9f2c…a41e</span>
 <span class="tok-c">  cost       $0.42</span>

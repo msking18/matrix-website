@@ -172,15 +172,15 @@ async function main() {
   const notFound = page({
     title: 'Page not found',
     description: 'The page you were looking for does not exist.',
-    base: '',
+    base: '/',
     active: '',
     body: `<section class="section"><div class="container" style="text-align:center;max-width:640px">
       <span class="eyebrow" style="justify-content:center">404</span>
       <h1 style="font-size:clamp(32px,5vw,52px);margin-top:16px;letter-spacing:-0.04em">This node isn’t in the graph.</h1>
       <p class="muted" style="margin-top:16px;font-size:17px">The page may have moved, or the link may be wrong. Try the documentation index or head back home.</p>
       <div class="btn-row" style="justify-content:center;margin-top:28px">
-        <a class="btn btn--primary" href="index.html">Back to home</a>
-        <a class="btn btn--secondary" href="docs/index.html">Documentation</a>
+        <a class="btn btn--primary" href="/index.html">Back to home</a>
+        <a class="btn btn--secondary" href="/docs/index.html">Documentation</a>
       </div>
     </div></section>`,
   });

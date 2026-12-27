@@ -109,7 +109,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</s
 <p>The self-contained desktop installers (<a href="../downloads.html">Downloads</a>) bundle a SHA-256 verified Node 24 runtime and launch the persistent control plane at <code>http://127.0.0.1:4173</code> automatically. For standalone CLI usage:</p>
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> daemon start
 <span class="tok-f">matrix</span> daemon status` })}
-<p>Then launch the desktop workbench from its own build. The <code>matrix desktop</code> launcher shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
+<p>For the GUI experience, install the self-contained desktop app from <a href="../downloads.html">Downloads</a> (it starts the control plane automatically). The <code>matrix desktop</code> launcher shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
 
 <h2 id="provider-keys">Configure providers</h2>
 <p>Keys are stored in the OS keychain through Matrix’s encrypted vault. They are never written to the repository or to plain-text config files.</p>
@@ -130,7 +130,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 <span class="tok-f">matrix</span> models list --provider anthropic
 
 <span class="tok-c"># set the default orchestrator model and thinking level</span>
-<span class="tok-f">matrix</span> models default anthropic claude-sonnet-4 --thinking medium` })}
+<span class="tok-f">matrix</span> models default anthropic claude-sonnet-4-5 --thinking medium` })}
 <p>Thinking levels are <code>auto</code>, <code>off</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> and <code>max</code>.</p>
 
 <h2 id="verify">Verify your setup</h2>
@@ -185,7 +185,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># 1. s
 
 <span class="tok-c"># 2. discover models and choose a default</span>
 <span class="tok-f">matrix</span> models discover --provider anthropic
-<span class="tok-f">matrix</span> models default anthropic claude-sonnet-4 --thinking medium
+<span class="tok-f">matrix</span> models default anthropic claude-sonnet-4-5 --thinking medium
 
 <span class="tok-c"># 3. choose a sandbox tier and start the control plane</span>
 <span class="tok-f">matrix</span> config set sandboxMode TIER1_KERNEL
@@ -207,7 +207,7 @@ ${callout('note', 'An interactive <code>matrix onboard</code> wizard is advertis
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> -p <span class="tok-s">"Map this repository: entry points, main modules, and how tests run"</span> \\
   --permission-mode read-only \\
   --output-format text` })}
-<p>Or start the control plane and open the desktop workbench from its own build to continue in the GUI:</p>
+<p>Or install the self-contained desktop app from <a href="../downloads.html">Downloads</a> to continue in the GUI (it launches the control plane automatically):</p>
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> daemon start` })}
 
 <h2 id="what-happens">What happens during a turn</h2>
