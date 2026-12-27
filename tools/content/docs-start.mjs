@@ -11,7 +11,7 @@ export const docsStart = [
     lede: 'Matrix is a local-first control plane for multi-model agentic coding. It gives you one governed runtime for planning, delegating, executing, remembering and auditing agent work across providers.',
     badges: ['implemented'],
     body: `
-${callout('note', '<strong>Prototype documentation.</strong> This site describes Matrix as currently implemented (v0.1, late-stage development). Interfaces may change before a stable release. Features that are planned but not yet available are marked ' + badge('roadmap', 'Roadmap') + '.')}
+${callout('note', '<strong>Release documentation (v1.0.0).</strong> This site documents Matrix v1.0.0, released under <a href="https://github.com/msking18/matrix/blob/master/LICENSE">AGPL-3.0</a>. Features planned for future releases are marked ' + badge('roadmap', 'Roadmap') + '.')}
 
 <h2 id="what-matrix-is">What Matrix is</h2>
 <p>Matrix sits between your workflow and your model providers. You describe a task; Matrix decomposes it, routes each part to the model you choose, mediates every tool call through a sandbox, records what happened, and keeps a memory of what worked.</p>
@@ -88,7 +88,7 @@ ${callout('tip', 'Looking for something specific? Press <kbd>Ctrl</kbd> + <kbd>K
 ${table(
   ['Requirement', 'Details'],
   [
-    ['Node.js', 'Version 20 or newer, with npm.'],
+    ['Node.js', 'Bundled (Node 24) in desktop installers. Standalone CLI / source builds require Node.js 24 or newer with npm.'],
     ['Git', 'Required for checkpoints, worktrees and provenance notes.'],
     ['Operating system', 'macOS, Linux, or Windows 10/11.'],
     ['Provider access', 'At least one API key (Anthropic, Gemini, OpenAI, OpenRouter and others) <em>or</em> a local runtime such as Ollama or LM Studio.'],
@@ -105,8 +105,8 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</s
 <span class="tok-f">matrix</span> --version` })}
 <p>If you prefer not to install globally, run the package with <code>npx @matrix/cli</code> wherever this guide uses <code>matrix</code>.</p>
 
-<h2 id="desktop">Start the control plane and workbench</h2>
-<p>The Electron workbench provides the conversation DAG, provenance browser, FinOps ledger, vault and settings UI. It connects to the local control plane at <code>http://127.0.0.1:4173</code>. Start the control plane from the CLI:</p>
+<h2 id="desktop">Install the Desktop app or start the control plane</h2>
+<p>The self-contained desktop installers (<a href="../downloads.html">Downloads</a>) bundle a SHA-256 verified Node 24 runtime and launch the persistent control plane at <code>http://127.0.0.1:4173</code> automatically. For standalone CLI usage:</p>
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> daemon start
 <span class="tok-f">matrix</span> daemon status` })}
 <p>Then launch the desktop workbench from its own build. The <code>matrix desktop</code> launcher shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
@@ -131,7 +131,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 
 <span class="tok-c"># set the default orchestrator model and thinking level</span>
 <span class="tok-f">matrix</span> models default anthropic claude-sonnet-4 --thinking medium` })}
-<p>Thinking levels are <code>auto</code>, <code>off</code>, <code>low</code>, <code>medium</code> and <code>high</code>.</p>
+<p>Thinking levels are <code>auto</code>, <code>off</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> and <code>max</code>.</p>
 
 <h2 id="verify">Verify your setup</h2>
 <p>Check that settings resolve and a model is available before running a turn.</p>
@@ -143,14 +143,14 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 
 <h2 id="platform-notes">Platform notes</h2>
 <h3 id="windows">Windows</h3>
-<p>Use PowerShell or Windows Terminal. If your execution policy blocks global npm shims, run commands through <code>npx @matrix/cli</code> or fix the npm prefix on your <code>PATH</code>. Tier 2 sandboxing requires Docker Desktop with WSL 2.</p>
+<p>Install <code>Matrix-Setup-1.0.0-x64.exe</code> or use PowerShell / Windows Terminal for the CLI. Provider keys are protected by Windows DPAPI (OS Keychain Vault v2). Tier 2 sandboxing requires Docker Desktop with WSL 2.</p>
 <h3 id="macos">macOS</h3>
-<p>Keychain access may prompt the first time Matrix stores a provider key. Approve the prompt for the <code>matrix</code> binary.</p>
+<p>Install the Apple Silicon or Intel DMG. Keychain access uses macOS Login Keychain (<code>security</code>) to seal provider keys via OS Keychain Vault v2.</p>
 <h3 id="linux">Linux</h3>
-<p>Matrix uses Secret Service (GNOME Keyring or KWallet) when available. On headless machines, provide a keyring or use environment variables for provider keys.</p>
+<p>Run the x64 AppImage. Matrix uses Secret Service (<code>libsecret</code> / GNOME Keyring / KWallet) when available, with a restricted <code>0600</code> keyfile fallback warning on headless machines.</p>
 
-<h2 id="updating">Updating and uninstalling</h2>
-<p>Update or remove the CLI with your package manager. The <code>matrix update</code> and <code>matrix uninstall</code> commands shown in <code>matrix --help</code> are not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
+<h2 id="updating">Updating, rollbacks, and bug reports</h2>
+<p>Matrix Desktop includes a zero-dependency update notifier in <strong>Settings → Updates &amp; Diagnostics</strong> backed by <code>data/releases.json</code> (12h cache, no telemetry). Before version upgrades, Matrix automatically snapshots <code>global.db</code> (retains last 5) with staged rollback. Report bugs using the DLP-scrubbed diagnostic bundle and <a href="https://github.com/msking18/matrix/issues/new/choose">GitHub Issue Forms</a>.</p>
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</span> update -g @matrix/cli
 <span class="tok-f">npm</span> uninstall -g @matrix/cli` })}
 ${callout('warn', '<strong>Uninstalling removes the CLI and desktop app.</strong> Your workspaces, <code>~/.matrix</code> data and git notes are left in place. Remove them manually if you want a clean slate.')}
@@ -296,7 +296,7 @@ ${table(
     ['<code>-c, --continue</code>', 'Continue the most recent non-archived conversation node.'],
     ['<code>--resume &lt;node-id&gt;</code>', 'Resume a specific conversation node.'],
     ['<code>--fork &lt;node-id&gt;</code>', 'Fork a node into a new branch before running.'],
-    ['<code>--impromptu</code>', 'Use a global impromptu conversation instead of a project node.'],
+    ['<code>--quick-chat</code>', 'Use a global Quick Chat conversation instead of a project node.'],
     ['<code>--provider &lt;id&gt;</code> / <code>-m, --model &lt;id&gt;</code>', 'Override the provider and model for this run.'],
     ['<code>--permission-mode &lt;mode&gt;</code>', '<code>read-only</code>, <code>supervised</code> or <code>autonomous</code>.'],
     ['<code>--allow-tool &lt;names&gt;</code>', 'Comma-separated tools that may run without prompting in headless mode.'],
@@ -306,7 +306,7 @@ ${table(
     ['<code>--output-format &lt;fmt&gt;</code>', '<code>text</code>, <code>json</code> or <code>stream-json</code>.'],
     ['<code>-f, --file &lt;path&gt;</code> / <code>-d, --dir &lt;path&gt;</code>', 'Attach files or directories to the prompt.'],
     ['<code>--show-thinking</code>', 'Include model reasoning traces when the provider supports them.'],
-    ['<code>--no-confidence-gate</code>', 'Skip the confidence gate for this run.'],
+    ['<code>--thinking &lt;level&gt;</code>', 'Thinking level: <code>auto|off|low|medium|high|xhigh|max</code>.'],
   ]
 )}
 

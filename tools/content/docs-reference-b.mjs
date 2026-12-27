@@ -59,13 +59,15 @@ ${table(
 ${table(
   ['Flag', 'Description'],
   [
+    ['<code>-v, --version</code>', 'Print the installed Matrix version (<code>matrix 1.0.0</code>).'],
     ['<code>-p, --print &lt;prompt&gt;</code>', 'Run a single headless prompt and exit.'],
     ['<code>-c, --continue</code>', 'Continue the most recent non-archived conversation node.'],
     ['<code>--resume &lt;node-id&gt;</code>', 'Resume a specific conversation node.'],
     ['<code>--fork &lt;node-id&gt;</code>', 'Fork a node into a new branch before running.'],
-    ['<code>--impromptu</code>', 'Use a global impromptu conversation instead of a project node.'],
+    ['<code>--quick-chat</code>', 'Use a global Quick Chat conversation instead of a project node.'],
     ['<code>--provider &lt;id&gt;</code>', 'Provider id for this run.'],
     ['<code>-m, --model &lt;id&gt;</code>', 'Model id for this run.'],
+    ['<code>--thinking &lt;level&gt;</code>', 'Thinking level: <code>auto|off|low|medium|high|xhigh|max</code>.'],
     ['<code>--permission-mode &lt;mode&gt;</code>', '<code>read-only</code>, <code>supervised</code> or <code>autonomous</code>.'],
     ['<code>--allow-tool &lt;names&gt;</code>', 'Comma-separated tools allowed without prompting in headless mode.'],
     ['<code>-y, --yes</code>', 'Auto-approve approval-gated tools.'],
@@ -75,7 +77,6 @@ ${table(
     ['<code>-f, --file &lt;path&gt;</code>', 'Attach a file to the prompt (repeatable).'],
     ['<code>-d, --dir &lt;path&gt;</code>', 'Attach a directory to the prompt (repeatable).'],
     ['<code>--show-thinking</code>', 'Include model reasoning traces when available.'],
-    ['<code>--no-confidence-gate</code>', 'Skip the confidence gate for this run.'],
   ]
 )}
 ${codeBlock({ title: 'examples', lang: 'bash', code: `<span class="tok-c"># read-only analysis, JSON output for scripts</span>
@@ -301,11 +302,11 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 <span class="tok-f">matrix</span> automation run nightly-deps-audit
 <span class="tok-f">matrix</span> automation inbox
 <span class="tok-f">matrix</span> automation schedule` })}
-<p>Automation runs are subject to the same sandbox, approval, budget and provenance rules as interactive turns. If an approval is required while nobody is watching, the run pauses and the approval is surfaced in the workbench and via webhooks.</p>
+<p>Automation runs support <code>CRON_TZ</code> timezone-aware schedules, per-step <code>thinkingLevel</code> overrides, and <strong>Continue in Chat</strong> handoff into an interactive conversation node. Scheduled and inbound webhook runs execute unattended under the same sandbox, approval, budget, and provenance rules — failing closed if the host lacks a required sandbox tier.</p>
 ${table(
   ['Setting', 'Default', 'Meaning'],
   [
-    ['<code>globalAutomationNoWorkspaceMode</code>', '<code>impromptu</code>', 'Where global automations run when no workspace is open: an impromptu conversation, or require a workspace.'],
+    ['<code>globalAutomationNoWorkspaceMode</code>', '<code>quick_chat</code>', 'Where global automations run when no workspace is open: a Quick Chat conversation, or require a workspace.'],
   ]
 )}
 

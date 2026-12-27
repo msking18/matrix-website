@@ -3,8 +3,8 @@
   'use strict';
 
   var THEMES = [
-    { id: 'graphite', name: 'Graphite', mode: 'Dark', swatch: '#818cf8' },
-    { id: 'mochi', name: 'Mochi', mode: 'Light', swatch: '#e879a6' }
+    { id: 'graphite', name: 'Graphite', mode: 'Dark', swatch: 'var(--mx-swatch-graphite)' },
+    { id: 'mochi', name: 'Mochi', mode: 'Light', swatch: 'var(--mx-swatch-mochi)' }
   ];
   var STORAGE_KEY = 'matrix-theme';
 
@@ -371,6 +371,47 @@
     });
   }
 
+  /* ---------- Workbench sidebar tablist keyboard support ---------- */
+  function initWbTablist() {
+    document.querySelectorAll('.wb-side').forEach(function (side) {
+      var list = side.matches('[role="tablist"]') ? side : side.querySelector('[role="tablist"]');
+      if (!list) return;
+      function tabsOf() {
+        return Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')).filter(function (t) {
+          return !t.closest('[data-tabs]');
+        });
+      }
+      function activate(tab) {
+        var tabs = tabsOf();
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        var targetId = tab.getAttribute('aria-controls');
+        var panels = document.querySelectorAll('[role="tabpanel"]');
+        Array.prototype.forEach.call(panels, function (p) {
+          if (p.closest('[data-tabs]')) return;
+          if (!targetId) return;
+          p.hidden = p.id !== targetId;
+        });
+      }
+      list.addEventListener('keydown', function (e) {
+        var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+        if (!tab || !list.contains(tab) || tab.closest('[data-tabs]')) return;
+        var tabs = tabsOf();
+        var i = tabs.indexOf(tab);
+        if (i < 0) return;
+        var next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+        activate(tabs[next]);
+      });
+    });
+  }
+
   function init() {
     initTheme();
     initMobileNav();
@@ -379,6 +420,7 @@
     initReveal();
     initGraph();
     initWorkbench();
+    initWbTablist();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

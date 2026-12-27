@@ -1,0 +1,5 @@
+.matrix/
+node_modules/
+public/
+*.log
+.DS_Store

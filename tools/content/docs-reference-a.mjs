@@ -54,6 +54,9 @@ ${table(
     ['<code>listMcpServers(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/mcp/servers</code>', '<code>mcp:invoke</code>'],
     ['<code>callMcpTool(workspaceId, serverId, toolName, args)</code>', '<code>POST /api/v1/workspaces/:id/mcp/servers/:serverId/tools/:toolName</code>', '<code>mcp:invoke</code>'],
     ['<code>callMatrixMcp(workspaceId, toolName, args)</code>', '<code>POST /api/v1/workspaces/:id/mcp/matrix/:toolName</code>', '<code>mcp:invoke</code>'],
+    ['<code>listAutomations(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/automations</code>', '<code>automations:trigger</code>'],
+    ['<code>runAutomation(workspaceId, workflowId, input?)</code>', '<code>POST /api/v1/workspaces/:id/automations/:workflowId/run</code>', '<code>automations:trigger</code>'],
+    ['<code>listPlugins()</code> / <code>installPlugin(...)</code> / <code>enablePlugin(id)</code> / <code>disablePlugin(id)</code> / <code>uninstallPlugin(id)</code>', '<code>/api/v1/plugins*</code>', 'session'],
     ['<code>listTokens()</code> / <code>createToken(input)</code> / <code>revokeToken(id)</code>', '<code>/api/v1/tokens</code>', 'session'],
     ['<code>listWebhooks()</code> / <code>createWebhook(input)</code> / <code>deleteWebhook(id)</code>', '<code>/api/v1/webhooks</code>', 'session'],
   ]
@@ -195,9 +198,11 @@ ${table(
     ['GET', '<code>/api/v1/workspaces/:id/mcp/servers</code>', '<code>mcp:invoke</code>', 'List MCP servers and tools.'],
     ['POST', '<code>/api/v1/workspaces/:id/mcp/servers/:serverId/tools/:toolName</code>', '<code>mcp:invoke</code>', 'Invoke an MCP server tool.'],
     ['POST', '<code>/api/v1/workspaces/:id/mcp/matrix/:toolName</code>', '<code>mcp:invoke</code>', 'Invoke a built-in Matrix MCP tool.'],
+    ['GET', '<code>/api/v1/workspaces/:id/automations</code>', '<code>automations:trigger</code>', 'List workspace automations.'],
+    ['POST', '<code>/api/v1/workspaces/:id/automations/:workflowId/run</code>', '<code>automations:trigger</code>', 'Trigger an automation run.'],
   ]
 )}
-<h3 id="admin-endpoints">Tokens and webhooks</h3>
+<h3 id="admin-endpoints">Tokens, webhooks and plugins</h3>
 ${table(
   ['Method', 'Path', 'Purpose'],
   [
@@ -206,7 +211,13 @@ ${table(
     ['DELETE', '<code>/api/v1/tokens/:id</code>', 'Revoke a token.'],
     ['GET', '<code>/api/v1/webhooks</code>', 'List webhook subscriptions.'],
     ['POST', '<code>/api/v1/webhooks</code>', 'Create a webhook subscription.'],
+    ['POST', '<code>/api/v1/webhooks/:id/trigger</code>', 'Inbound webhook trigger (runs unattended, fail-closed sandbox).'],
     ['DELETE', '<code>/api/v1/webhooks/:id</code>', 'Delete a webhook subscription.'],
+    ['GET', '<code>/api/v1/plugins</code>', 'List installed plugins.'],
+    ['POST', '<code>/api/v1/plugins/install</code>', 'Install a plugin.'],
+    ['POST', '<code>/api/v1/plugins/:id/enable</code>', 'Enable a plugin.'],
+    ['POST', '<code>/api/v1/plugins/:id/disable</code>', 'Disable a plugin.'],
+    ['DELETE', '<code>/api/v1/plugins/:id</code>', 'Uninstall a plugin.'],
   ]
 )}
 

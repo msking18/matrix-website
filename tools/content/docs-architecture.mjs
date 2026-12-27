@@ -69,7 +69,9 @@ ${table(
     ['Workspace governance', '<code>&lt;workspace&gt;/.matrix/workspace-settings.json</code>', 'Committed with the project and shared by the team.'],
     ['Rules, skills, macros', '<code>&lt;workspace&gt;/.matrix/rules</code>, <code>skills</code>, <code>macros</code>', 'Workspace-scoped customizations.'],
     ['MCP configuration', '<code>&lt;workspace&gt;/.matrix/mcp.json</code>', 'Workspace MCP servers; global servers live in <code>~/.matrix/mcp.json</code>.'],
-    ['Global preferences', 'Matrix settings store', 'Models, orchestration, sandbox mode, budgets, hardware guard, UI, shortcuts.'],
+    ['Global registry &amp; state', '<code>~/.matrix/global.db</code>', 'Workspace registry, quick chats, global settings, OS Keychain vault v2, plugins, webhooks, and automation inbox.'],
+    ['Pre-upgrade DB backups', '<code>~/.matrix/backups/</code>', 'Automatic <code>VACUUM INTO</code> snapshots before version upgrades (retains last 5, staged offline rollback).'],
+    ['Global preferences', '<code>user_settings</code> in <code>global.db</code>', 'Models, orchestration, sandbox mode, budgets, hardware guard, browser safety, updates, UI, and shortcuts.'],
     ['Global customizations', '<code>~/.matrix/rules</code>, <code>~/.matrix/skills</code>', 'Available in every workspace.'],
     ['Memory graph', 'Local SQLite database (built-in backend)', 'Scoped to the workspace; exportable as JSON.'],
     ['Provenance', 'Git notes under the <code>matrix</code> ref', 'Travels with the repository when notes are pushed.'],
@@ -118,9 +120,14 @@ ${codeBlock({ title: 'repository', lang: 'text', code: `<span class="tok-f">apps
   <span class="tok-f">desktop/</span>        Electron workbench + local control plane
   <span class="tok-f">cli/</span>            @matrix/cli — headless runner and commands
 <span class="tok-f">packages/</span>
-  <span class="tok-f">matrix-core/</span>     orchestrator, tools, sandbox, memory, provenance
+  <span class="tok-f">llm-gateway/</span>     14 provider adapters, discovery filtering, quirk normalization
+  <span class="tok-f">metering/</span>        token accounting, cost ledger, budget enforcement
+  <span class="tok-f">sandbox/</span>         Tier 1 kernel / Tier 2 container containment &amp; checkpoints
+  <span class="tok-f">security-vault/</span>  OS Keychain Vault v2, DLP firewall, domain-guard
+  <span class="tok-f">storage/</span>         SQLite WAL repositories &amp; DAG persistence
+  <span class="tok-f">vcs-provenance/</span>  git notes attribution &amp; blame engine
   <span class="tok-f">sdk/</span>             @matrix/sdk — typed TypeScript client
-  <span class="tok-f">shared-types/</span>    API types, permission scopes, shared contracts
+  <span class="tok-f">shared-types/</span>    API types, version constants, permission scopes, shared contracts
 <span class="tok-f">docs/</span>              architecture notes and design system` })}
 ${callout('note', 'This page describes the architecture at the level needed to operate and extend Matrix. The source tree is the authoritative reference for implementation details.')}
 `,

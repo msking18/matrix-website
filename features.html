@@ -54,11 +54,11 @@
     <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
       <div class="theme-switcher__label">Appearance</div>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
-        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-graphite)"></span>Graphite<span class="theme-option__mode">Dark</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
-        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-mochi)"></span>Mochi<span class="theme-option__mode">Light</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
     </div>
@@ -108,9 +108,9 @@
   <div class="feature-block__visual"><div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>matrix -p — governed run</span>
-    <button class="copy-btn" type="button" data-copy="#code-8z4pfm8" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-1kyhefc" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-8z4pfm8" class="language-bash"><span class="tok-c"># dispatch a governed run with a budget cap</span>
+  <pre><code id="code-1kyhefc" class="language-bash"><span class="tok-c"># dispatch a governed run with a budget cap</span>
 <span class="tok-f">matrix</span> -p <span class="tok-s">"Add search to the docs site"</span> \
   --provider anthropic --model claude-sonnet-4 \
   --permission-mode supervised \
@@ -133,7 +133,7 @@
       <div class="wb-panel__head"><h4>Model assignment</h4><span>workspace defaults</span></div>
       <div class="wb-commit"><code>planner</code><span>Decompose tasks · read-only</span><em>gemini-2.5-pro</em></div>
       <div class="wb-commit"><code>coder</code><span>Implement changes · edit + shell</span><em>claude-sonnet-4</em></div>
-      <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-5</em></div>
+      <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-4.1</em></div>
       <div class="wb-commit"><code>classifier</code><span>Route cheap tasks locally</span><em>ollama/qwen3</em></div>
       <div class="wb-commit"><code>fallback</code><span>When primary is rate-limited</span><em>openrouter/auto</em></div>
       <div class="wb-inspector__note" style="margin-top:12px"><strong>Same contract everywhere.</strong> Tools, memory and provenance do not change when the model does.</div>
@@ -167,9 +167,9 @@
   <div class="feature-block__visual"><div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>memory tools — agent view</span>
-    <button class="copy-btn" type="button" data-copy="#code-hirlnp8" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-8e2e0z" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-hirlnp8" class="language-json"><span class="tok-p">{</span>
+  <pre><code id="code-8e2e0z" class="language-json"><span class="tok-p">{</span>
   <span class="tok-f">"tool"</span><span class="tok-p">:</span> <span class="tok-s">"memory_search"</span><span class="tok-p">,</span>
   <span class="tok-f">"query"</span><span class="tok-p">:</span> <span class="tok-s">"docs search index build step"</span><span class="tok-p">,</span>
   <span class="tok-f">"limit"</span><span class="tok-p">:</span> <span class="tok-n">5</span>
@@ -190,9 +190,9 @@
   <div class="feature-block__visual"><div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>matrix blame</span>
-    <button class="copy-btn" type="button" data-copy="#code-5e8blbg" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-uuny3a" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-5e8blbg" class="language-bash"><span class="tok-f">$</span> matrix blame src/search/index.ts --lines 42-44
+  <pre><code id="code-uuny3a" class="language-bash"><span class="tok-f">$</span> matrix blame src/search/index.ts --lines 42-44
 
 <span class="tok-n">42</span>  <span class="tok-k">export function</span> <span class="tok-f">buildIndex</span>(docs) {
 <span class="tok-n">43</span>    <span class="tok-k">return</span> docs.<span class="tok-f">map</span>(toRecord);
@@ -234,9 +234,9 @@
   <div class="feature-block__visual"><div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>sdk — stream a turn</span>
-    <button class="copy-btn" type="button" data-copy="#code-0zuegut" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-kvqpk9" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-0zuegut" class="language-ts"><span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
+  <pre><code id="code-kvqpk9" class="language-ts"><span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
 
 <span class="tok-k">const</span> client = <span class="tok-k">new</span> <span class="tok-f">MatrixClient</span>({
   baseUrl: <span class="tok-s">'http://127.0.0.1:4173'</span>,

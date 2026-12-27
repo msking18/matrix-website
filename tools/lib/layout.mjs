@@ -7,8 +7,8 @@ export const SITE = {
 };
 
 export const THEMES = [
-  { id: 'graphite', name: 'Graphite', mode: 'Dark', swatch: '#818cf8' },
-  { id: 'mochi', name: 'Mochi', mode: 'Light', swatch: '#e879a6' },
+  { id: 'graphite', name: 'Graphite', mode: 'Dark', swatch: 'var(--mx-swatch-graphite)' },
+  { id: 'mochi', name: 'Mochi', mode: 'Light', swatch: 'var(--mx-swatch-mochi)' },
 ];
 
 export const ICONS = {
@@ -60,12 +60,16 @@ export function icon(name, cls = '') {
 }
 
 export function logoMark(size = 28) {
-  return `<svg class="brand__mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--highlight-muted, rgba(108,155,255,.14))" stroke="var(--highlight, #6C9BFF)" stroke-opacity=".45"/>
-    <path d="M8 22V10l8 7 8-7v12" stroke="var(--highlight, #6C9BFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="8" cy="10" r="2.2" fill="var(--highlight, #6C9BFF)"/>
-    <circle cx="16" cy="17" r="2.2" fill="var(--provider-gemini, #60a5fa)"/>
-    <circle cx="24" cy="10" r="2.2" fill="var(--provider-openai, #34d399)"/>
+  return `<svg class="brand__mark" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+    <rect x="2" y="2" width="124" height="124" rx="28" fill="#1B1E23" stroke="#3D434E" stroke-width="2"/>
+    <circle cx="64" cy="64" r="42.5206" fill="none" stroke="#DFBA76" stroke-width="6.5"/>
+    <path d="M 32 92 L 32 36 L 64 68 L 96 36 L 96 92" fill="none" stroke="#ECEAE5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="36" r="9" fill="#D08A62"/>
+    <circle cx="96" cy="36" r="9" fill="#6C9BFF"/>
+    <circle cx="96" cy="92" r="9" fill="#45B7B0"/>
+    <circle cx="32" cy="92" r="9" fill="#C8C2A8"/>
+    <circle cx="64" cy="21.48" r="8.25" fill="#A68BEF"/>
+    <circle cx="64" cy="68" r="11" fill="#ECEAE5"/>
   </svg>`;
 }
 
@@ -82,7 +86,7 @@ export function head({ title, description, base = '', extraCss = [], extraHead =
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%23818cf8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="${base}assets/img/matrix-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;450;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -102,6 +106,8 @@ const NAV = [
   { id: 'features', label: 'Features', href: 'features.html' },
   { id: 'architecture', label: 'Architecture', href: 'architecture.html' },
   { id: 'compare', label: 'Compare', href: 'compare.html' },
+  { id: 'downloads', label: 'Downloads', href: 'downloads.html' },
+  { id: 'changelog', label: 'Changelog', href: 'changelog.html' },
   { id: 'docs', label: 'Docs', href: 'docs/index.html' },
 ];
 
@@ -129,14 +135,14 @@ export function header({ base = '', active = '' }) {
     <a class="brand" href="${base}index.html" aria-label="Matrix home">
       ${logoMark(28)}
       <span>Matrix</span>
-      <span class="brand__tag">prototype</span>
+      <span class="brand__tag">v1.0.0</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       ${NAV.map((n) => `<a href="${base}${n.href}"${active === n.id ? ' aria-current="page"' : ''}>${n.label}</a>`).join('\n      ')}
     </nav>
     <div class="header-actions">
       ${themeSwitcher()}
-      <a class="btn btn--primary btn--sm" href="${base}docs/installation.html">Get started ${icon('arrow')}</a>
+      <a class="btn btn--primary btn--sm" href="${base}downloads.html">Download v1.0.0 ${icon('arrow')}</a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">${icon('menu')}</button>
     </div>
   </div>
@@ -166,6 +172,8 @@ export function footer({ base = '' }) {
         <a href="${base}features.html">Features</a>
         <a href="${base}architecture.html">Architecture</a>
         <a href="${base}compare.html">Compare</a>
+        <a href="${base}downloads.html">Downloads</a>
+        <a href="${base}changelog.html">Changelog</a>
         <a href="${base}docs/index.html">Documentation</a>
       </div>
       <div class="footer-col">
@@ -177,15 +185,15 @@ export function footer({ base = '' }) {
         <a href="${base}docs/cli-reference.html">CLI reference</a>
       </div>
       <div class="footer-col">
-        <h4>Platform</h4>
-        <a href="${base}docs/memory.html">Memory</a>
-        <a href="${base}docs/provenance.html">Provenance</a>
-        <a href="${base}docs/governance.html">Governance</a>
-        <a href="${base}docs/sdk.html">SDK</a>
+        <h4>Community</h4>
+        <a href="https://github.com/msking18/matrix">GitHub</a>
+        <a href="https://github.com/msking18/matrix/releases">Releases</a>
+        <a href="https://github.com/msking18/matrix/issues/new/choose">Report a Bug</a>
+        <a href="https://github.com/msking18/matrix/blob/master/LICENSE">AGPL-3.0 License</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ${SITE.year} Matrix. Prototype website — reflects the current implementation.</span>
+      <span>© ${SITE.year} Matrix · Released under AGPL-3.0.</span>
       <span class="footer-bottom__status"><span class="status-dot"></span>Local-first · no telemetry</span>
     </div>
   </div>
@@ -210,7 +218,13 @@ ${scripts.map((s) => `<script src="${base}${s}"></script>`).join('\n')}
 /* ---------- Small HTML helpers ---------- */
 
 export function codeBlock({ title = '', code, lang = '', copy = true, flush = false }) {
-  const id = 'code-' + Math.random().toString(36).slice(2, 9);
+  // Deterministic id: FNV-1a hash of the code content (keeps builds reproducible).
+  let h = 0x811c9dc5;
+  for (let i = 0; i < code.length; i++) {
+    h ^= code.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  const id = 'code-' + h.toString(36);
   return `<div class="code-block${flush ? ' code-block--flush' : ''}">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>${title || lang || 'code'}</span>

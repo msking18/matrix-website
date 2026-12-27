@@ -90,7 +90,7 @@ export function comparePage() {
       </article>
       <article class="card span-3">
         <h3>Not finished</h3>
-        <p>Matrix is in late-stage development. This prototype documents what exists today; interfaces may change before a stable release.</p>
+        <p>Matrix v1.0.0 is released under AGPL-3.0. Anything planned beyond v1.0.0 is marked as roadmap in the documentation.</p>
       </article>
     </div>
   </div>

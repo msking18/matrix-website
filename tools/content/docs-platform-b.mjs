@@ -252,10 +252,10 @@ ${callout('warn', '<strong>Treat tokens like passwords.</strong> They are shown 
 
 <h2 id="dlp">DLP scanning</h2>
 <p>Before content leaves the machine for a model provider, Matrix scans it for sensitive data — API keys, tokens, private keys, credentials and configured patterns. Matches are blocked or redacted according to policy, and the event is recorded.</p>
-<p>DLP status and scan results are available in the workbench under <strong>Governance → DLP</strong>, and blocked or redacted events are written to the audit log. The <code>matrix dlp</code> command shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
+<p>DLP status and scan results are available in the workbench under <strong>Governance → DLP</strong>, and blocked or redacted events are written to the audit log. In-app diagnostic bug report bundles generated from <strong>Settings → Updates &amp; Diagnostics</strong> pass through the same DLP firewall and anonymize home directory paths to <code>~</code>. The <code>matrix dlp</code> command shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
 
 <h2 id="vault">Secret vault</h2>
-<p>The vault stores provider keys and other secrets encrypted at rest, backed by the OS keychain. Agents never receive raw secret values; tools that need a credential request it through the runtime.</p>
+<p>OS Keychain Vault v2 stores provider keys and other secrets encrypted at rest using platform-native key protection: Windows DPAPI, macOS Login Keychain (<code>security</code>), or Linux <code>libsecret</code> (with a restricted <code>0600</code> keyfile fallback warning on headless machines). <code>domain-guard</code> blocks agent access to <code>global.db</code>, <code>global-*.db</code> backup snapshots, and <code>vault.key</code> files.</p>
 <p>Manage secrets in the workbench under <strong>Vault</strong>. Provider keys can also be added from the CLI with <code>matrix keys add &lt;provider&gt; &lt;label&gt; --stdin</code>. The <code>matrix vault</code> command shown in <code>matrix --help</code> is not yet wired in the CLI binary (${badge('roadmap', 'Roadmap')}).</p>
 
 <h2 id="webhooks">Webhooks</h2>

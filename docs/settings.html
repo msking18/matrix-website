@@ -54,11 +54,11 @@
     <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
       <div class="theme-switcher__label">Appearance</div>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
-        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-graphite)"></span>Graphite<span class="theme-option__mode">Dark</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
-        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-mochi)"></span>Mochi<span class="theme-option__mode">Light</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
     </div>
@@ -83,7 +83,7 @@
 </div>
 <main id="main">
 <div class="docs-shell">
-  <aside class="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
+  <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
   <button class="docs-search-trigger" type="button" data-search-open>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd>
   </button>
@@ -148,9 +148,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-atfavkq" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-ubcoiy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-atfavkq" class="language-bash"><span class="tok-f">matrix</span> config get
+  <pre><code id="code-ubcoiy" class="language-bash"><span class="tok-f">matrix</span> config get
 <span class="tok-f">matrix</span> config get sandboxMode
 <span class="tok-f">matrix</span> config set sandboxMode TIER2_CONTAINER
 <span class="tok-f">matrix</span> config set dailyBudgetUsd 25</code></pre>
@@ -272,9 +272,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>.matrix/workspace-settings.json</span>
-    <button class="copy-btn" type="button" data-copy="#code-jwoeb6y" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-143fme2" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-jwoeb6y" class="language-json"><span class="tok-p">{</span>
+  <pre><code id="code-143fme2" class="language-json"><span class="tok-p">{</span>
   <span class="tok-f">"version"</span><span class="tok-p">:</span> <span class="tok-n">1</span><span class="tok-p">,</span>
   <span class="tok-f">"preset"</span><span class="tok-p">:</span> <span class="tok-s">"supervised"</span><span class="tok-p">,</span>
   <span class="tok-f">"permissions"</span><span class="tok-p">:</span> <span class="tok-p">{</span>

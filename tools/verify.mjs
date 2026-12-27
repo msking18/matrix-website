@@ -1,13 +1,13 @@
-// Static verification: internal links, anchors, assets, and basic HTML sanity.
+// Static verification: internal links, anchors, assets, releases.json, and basic HTML sanity inside public/.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const PUB = join(ROOT, 'public');
 
 async function walk(dir, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'tools') continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) await walk(full, out);
     else out.push(full);
@@ -15,7 +15,7 @@ async function walk(dir, out = []) {
   return out;
 }
 
-const files = await walk(ROOT);
+const files = await walk(PUB);
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const htmlCache = new Map();
 async function getHtml(file) {
@@ -27,9 +27,20 @@ const errors = [];
 const warnings = [];
 let linkCount = 0;
 
+// Validate public/data/releases.json
+try {
+  const raw = await readFile(join(PUB, 'data', 'releases.json'), 'utf8');
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed?.releases) || parsed.releases.length === 0) {
+    errors.push('data/releases.json: expected non-empty releases array');
+  }
+} catch (err) {
+  errors.push(`data/releases.json: ${err.message}`);
+}
+
 for (const file of htmlFiles) {
   const html = await getHtml(file);
-  const rel = relative(ROOT, file).replace(/\\/g, '/');
+  const rel = relative(PUB, file).replace(/\\/g, '/');
   const attrRe = /\b(href|src)="([^"]+)"/g;
   let m;
   while ((m = attrRe.exec(html))) {
@@ -51,7 +62,6 @@ for (const file of htmlFiles) {
       errors.push(`${rel}: missing anchor -> ${raw}`);
     }
   }
-  // Basic sanity checks
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
   if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${rel}: missing meta description`);
   if (!/lang="en"/.test(html)) errors.push(`${rel}: missing lang attribute`);
@@ -59,22 +69,21 @@ for (const file of htmlFiles) {
   if (openMain !== 1) warnings.push(`${rel}: expected one <main>, found ${openMain}`);
 }
 
-// Check that every docs page appears in the sidebar of every other docs page.
 const docsFiles = htmlFiles.filter((f) => f.includes(`${join('docs', '')}`) || f.includes('/docs/'));
 for (const file of docsFiles) {
   const html = await getHtml(file);
-  const rel = relative(ROOT, file).replace(/\\/g, '/');
+  const rel = relative(PUB, file).replace(/\\/g, '/');
   for (const other of docsFiles) {
     const name = relative(dirname(file), other).replace(/\\/g, '/');
     if (!html.includes(`href="${name}"`)) errors.push(`${rel}: docs sidebar missing link to ${name}`);
   }
 }
 
-console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links.`);
+console.log(`Checked ${htmlFiles.length} HTML files in public/, ${linkCount} internal links.`);
 if (warnings.length) { console.log(`\nWarnings (${warnings.length}):`); warnings.forEach((w) => console.log('  ! ' + w)); }
 if (errors.length) {
   console.log(`\nErrors (${errors.length}):`);
   errors.forEach((e) => console.log('  x ' + e));
   process.exit(1);
 }
-console.log('All internal links, anchors and assets resolve.');
+console.log('All internal links, anchors, assets, and releases.json resolve.');

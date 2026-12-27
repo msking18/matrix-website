@@ -54,11 +54,11 @@
     <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
       <div class="theme-switcher__label">Appearance</div>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
-        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-graphite)"></span>Graphite<span class="theme-option__mode">Dark</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
-        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-mochi)"></span>Mochi<span class="theme-option__mode">Light</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
     </div>
@@ -252,17 +252,17 @@
         <span class="workbench__bar-right"><span class="status-dot"></span>control plane · 127.0.0.1:4173</span>
       </div>
       <div class="workbench__body">
-        <div class="wb-side" role="tablist" aria-label="Workbench views">
+        <div class="wb-side" role="tablist" aria-label="Workbench views" aria-orientation="vertical">
           <div class="wb-side__label">Workspace</div>
-          <button class="wb-nav" type="button" role="tab" aria-selected="true" data-wb-target="dag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2h5.5M17.5 9v6"/></svg> Conversation DAG <span class="wb-nav__count">14</span></button>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="provenance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a2 2 0 0 1 2 2c0 3-.5 5.5-1.5 7.5M8.5 20c1-2 1.5-4.5 1.5-7a2 2 0 0 1 4 0M5 17c.8-1.5 1-3 1-4a6 6 0 0 1 12 0c0 1.5-.2 3-.5 4.5M3 12a9 9 0 0 1 18 0"/></svg> Provenance <span class="wb-nav__count">42</span></button>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="finops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="16" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg> FinOps <span class="wb-nav__count">$1.84</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-dag" aria-selected="true" aria-controls="wb-panel-dag" data-wb-target="dag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2h5.5M17.5 9v6"/></svg> Conversation DAG <span class="wb-nav__count">7</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-provenance" aria-selected="false" aria-controls="wb-panel-provenance" data-wb-target="provenance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a2 2 0 0 1 2 2c0 3-.5 5.5-1.5 7.5M8.5 20c1-2 1.5-4.5 1.5-7a2 2 0 0 1 4 0M5 17c.8-1.5 1-3 1-4a6 6 0 0 1 12 0c0 1.5-.2 3-.5 4.5M3 12a9 9 0 0 1 18 0"/></svg> Provenance <span class="wb-nav__count">42</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-finops" aria-selected="false" aria-controls="wb-panel-finops" data-wb-target="finops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="16" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg> FinOps <span class="wb-nav__count">$1.84</span></button>
           <div class="wb-side__label" style="margin-top:10px">Configure</div>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .8 3.5 2.9 3.5 5.6"/></svg> Agents <span class="wb-nav__count">3</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-agents" aria-selected="false" aria-controls="wb-panel-agents" data-wb-target="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2 .8 3.5 2.9 3.5 5.6"/></svg> Agents <span class="wb-nav__count">3</span></button>
         </div>
         <div class="wb-main">
-          <div class="wb-panel is-active" data-wb-panel="dag">
-            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>5 nodes · 6 edges · 2 aux</span></div>
+          <div class="wb-panel is-active" data-wb-panel="dag" id="wb-panel-dag" role="tabpanel" aria-labelledby="wb-tab-dag">
+            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>7 nodes · 6 edges · 2 aux</span></div>
             <div class="wb-dag" data-dag>
               <div class="wb-dag__bar">
                 <span class="wb-dag__chip">Topology</span>
@@ -274,20 +274,20 @@
                 </span>
               </div>
               <div class="wb-dag__canvas">
-                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="img" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="group" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
               </div>
               <dl class="wb-dag__detail" data-dag-detail aria-live="polite"></dl>
             </div>
           </div>
-          <div class="wb-panel" data-wb-panel="provenance">
+          <div class="wb-panel" data-wb-panel="provenance" id="wb-panel-provenance" role="tabpanel" aria-labelledby="wb-tab-provenance">
             <div class="wb-panel__head"><h4>Provenance</h4><span>git-native · per-line attribution</span></div>
-            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4 · $0.42</em></div>
-            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-5 · $0.18</em></div>
+            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4-5 · $0.42</em></div>
+            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-4.1 · $0.18</em></div>
             <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-pro · $0.11</em></div>
             <div class="wb-commit"><code>e4f8b07</code><span>chore: regenerate search index</span><em>local/qwen3-coder · $0.00</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>matrix blame</strong> resolves any line to its turn, model, prompt hash and approval record.</div>
           </div>
-          <div class="wb-panel" data-wb-panel="finops">
+          <div class="wb-panel" data-wb-panel="finops" id="wb-panel-finops" role="tabpanel" aria-labelledby="wb-tab-finops">
             <div class="wb-panel__head"><h4>FinOps</h4><span>workspace budget · $10.00</span></div>
             <div class="wb-bars">
               <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
@@ -298,11 +298,11 @@
             </div>
             <div class="wb-inspector__note" style="margin-top:16px"><strong>18.4% of budget used.</strong> Per-turn and per-agent caps are enforced before a request is dispatched.</div>
           </div>
-          <div class="wb-panel" data-wb-panel="agents">
+          <div class="wb-panel" data-wb-panel="agents" id="wb-panel-agents" role="tabpanel" aria-labelledby="wb-tab-agents">
             <div class="wb-panel__head"><h4>Agents</h4><span>workspace roster</span></div>
             <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>gemini-2.5-pro</em></div>
-            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4</em></div>
-            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-5</em></div>
+            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4-5</em></div>
+            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-4.1</em></div>
             <div class="wb-commit"><code>docs-audit</code><span>Sub-agent · scoped to docs/</span><em>openrouter/auto</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Sub-agents can never exceed the tool scope granted to their parent.</div>
           </div>
@@ -418,7 +418,7 @@
     <div class="reveal">
       <div class="table-wrap"><table class="table compare-table">
   <thead><tr><th>Capability</th><th>Matrix</th><th>IDE agent</th><th>Model gateway</th><th>Fleet wrappers</th></tr></thead>
-  <tbody><tr><td>Multi-provider routing</td><td><span class="yes">Yes — 5 families</span></td><td><span class="partial">Usually 1–2</span></td><td><span class="yes">Yes</span></td><td><span class="partial">Varies</span></td></tr>
+  <tbody><tr><td>Multi-provider routing</td><td><span class="yes">Yes — 14 adapters</span></td><td><span class="partial">Usually 1–2</span></td><td><span class="yes">Yes</span></td><td><span class="partial">Varies</span></td></tr>
   <tr><td>Conversation DAG &amp; branching</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="partial">Limited</span></td></tr>
   <tr><td>Sandboxed execution tiers</td><td><span class="yes">Tier 1 + Tier 2</span></td><td><span class="partial">Editor-scoped</span></td><td><span class="no">No</span></td><td><span class="partial">Varies</span></td></tr>
   <tr><td>Per-line provenance in git</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>

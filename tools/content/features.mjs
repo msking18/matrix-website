@@ -70,7 +70,7 @@ export function featuresPage() {
       <div class="wb-panel__head"><h4>Model assignment</h4><span>workspace defaults</span></div>
       <div class="wb-commit"><code>planner</code><span>Decompose tasks · read-only</span><em>gemini-2.5-pro</em></div>
       <div class="wb-commit"><code>coder</code><span>Implement changes · edit + shell</span><em>claude-sonnet-4</em></div>
-      <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-5</em></div>
+      <div class="wb-commit"><code>reviewer</code><span>Verify diffs · tests</span><em>gpt-4.1</em></div>
       <div class="wb-commit"><code>classifier</code><span>Route cheap tasks locally</span><em>ollama/qwen3</em></div>
       <div class="wb-commit"><code>fallback</code><span>When primary is rate-limited</span><em>openrouter/auto</em></div>
       <div class="wb-inspector__note" style="margin-top:12px"><strong>Same contract everywhere.</strong> Tools, memory and provenance do not change when the model does.</div>
@@ -180,7 +180,7 @@ export function featuresPage() {
     text: 'Everything the desktop app can do is available through the CLI, the typed SDK and the local HTTP API. Add capabilities with MCP servers and plugins, and automate recurring work with schedules and webhooks.',
     bullets: [
       'Typed TypeScript SDK with streaming turn events',
-      'OpenAPI 3.1 description at /v1/openapi.json',
+      'OpenAPI 3.1 description at /api/v1/openapi.json',
       'MCP servers and plugins with scoped permissions',
       'Automations: scheduled and event-triggered runs',
     ],
@@ -214,7 +214,7 @@ export function featuresPage() {
       <h2>See it running on your machine.</h2>
       <p>Install the CLI, run onboarding, and explore the workbench. Every feature above is documented with commands, settings and examples.</p>
       <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="docs/installation.html">Install Matrix ${icon('arrow')}</a>
+        <a class="btn btn--primary btn--lg" href="downloads.html">Download Matrix ${icon('arrow')}</a>
         <a class="btn btn--secondary btn--lg" href="docs/index.html">${icon('book')} Documentation</a>
       </div>
     </div>

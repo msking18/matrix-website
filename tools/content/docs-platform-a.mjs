@@ -28,7 +28,7 @@ ${table(
     ['<code>cerebras</code>', 'Cerebras', 'High-throughput inference.'],
     ['<code>ollama</code>', 'Local', 'Default endpoint <code>http://127.0.0.1:11434</code>.'],
     ['<code>lm-studio</code>', 'Local', 'Default endpoint <code>http://127.0.0.1:1234</code>.'],
-    ['<code>llama-cpp</code>', 'Local', 'Default endpoint <code>http://127.0.0.1:8080</code>.'],
+    ['<code>llama-cpp</code>', 'Local', 'Default endpoint <code>http://127.0.0.1:9931</code>.'],
     ['<code>vllm</code>', 'Local', 'Default endpoint <code>http://127.0.0.1:8000</code>.'],
   ]
 )}
@@ -62,7 +62,7 @@ ${table(
     ['<code>matrix models default &lt;provider&gt; &lt;modelId&gt; [--thinking &lt;level&gt;]</code>', 'Set the default orchestrator model and thinking level.'],
   ]
 )}
-<p>Thinking levels are <code>auto</code>, <code>off</code>, <code>low</code>, <code>medium</code>, <code>high</code> and <code>max</code>. Not every model supports every level; unsupported levels fall back to the provider default.</p>
+<p>Thinking levels are <code>auto</code>, <code>off</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> and <code>max</code>. Not every model supports every level; unsupported levels fall back to the provider default. Non-chat and media-generation models (image, video, TTS, embeddings) are filtered out of chat switchers by default, and provider-specific quirks such as OpenRouter <code>reasoning_details</code> replay and Mistral message normalization are handled automatically.</p>
 
 <h2 id="routing">Model routing</h2>
 <p>Routing is configured in settings. There are three layers, applied in order:</p>
@@ -86,7 +86,7 @@ ${table(
     ['<code>defaultRoles.coder</code>', '<code>gemini / gemini-2.5-flash</code>', 'Implementation role default.'],
     ['<code>defaultRoles.reviewer</code>', '<code>openai / gpt-4.1</code>', 'Review role default.'],
     ['<code>orchestration.maxSubAgentDepth</code>', '<code>1</code>', 'How deep sub-agents may delegate (0–3).'],
-    ['<code>orchestration.maxSubAgentSteps</code>', '<code>25</code>', 'Step cap per sub-agent (1–100).'],
+    ['<code>orchestration.maxSubAgentSteps</code>', '<code>50</code>', 'Step cap per sub-agent (1–250).'],
     ['<code>orchestration.defaultSwarmBudgetTokens</code>', '<code>null</code>', 'Optional token cap for swarms.'],
   ]
 )}
@@ -117,7 +117,7 @@ ${table(
   [
     ['Ollama', '<code>http://127.0.0.1:11434</code>', '<code>localRuntimeUrls.ollama</code>'],
     ['LM Studio', '<code>http://127.0.0.1:1234</code>', '<code>localRuntimeUrls.lm-studio</code>'],
-    ['llama.cpp', '<code>http://127.0.0.1:8080</code>', '<code>localRuntimeUrls.llama-cpp</code>'],
+    ['llama.cpp', '<code>http://127.0.0.1:9931</code>', '<code>localRuntimeUrls.llama-cpp</code>'],
     ['vLLM', '<code>http://127.0.0.1:8000</code>', '<code>localRuntimeUrls.vllm</code>'],
   ]
 )}
@@ -299,7 +299,9 @@ ${table(
   ['Key', 'Default', 'Range / values', 'Purpose'],
   [
     ['<code>defaultTemperature</code>', '<code>0.2</code>', '0 – 2', 'Sampling temperature for model calls.'],
-    ['<code>maxOutputTokens</code>', '<code>16384</code>', '256 – 131072', 'Maximum tokens per response.'],
+    ['<code>maxOutputTokens</code>', '<code>0</code> (Auto)', '0 (Auto) or 256 – 131072', 'Maximum tokens per response (<code>high</code>/<code>max</code> thinking enforces a 16384 floor).'],
+    ['<code>coldResumeMode</code>', '<code>compact</code>', '<code>compact</code> · <code>ask</code> · <code>full</code>', 'How idle conversations are resumed when reopened.'],
+    ['<code>compactionModel</code>', '<code>null</code>', 'role model config', 'Optional model override used for context compaction.'],
     ['<code>thinkingVerbosity</code>', '<code>concise</code>', '<code>concise</code> · <code>verbose</code>', 'How much reasoning detail is surfaced.'],
     ['<code>contextWindowCapMode</code>', '<code>auto</code>', '<code>auto</code> · <code>full</code> · <code>custom</code>', 'How the context window is capped.'],
     ['<code>contextWindowCapTokens</code>', '<code>200000</code>', '16000 – 2000000', 'Cap used when mode is <code>custom</code>.'],
@@ -321,7 +323,7 @@ ${table(
     ['<code>orchestration.subAgent</code>', '<code>gemini / gemini-2.5-flash</code>', 'Default sub-agent model.'],
     ['<code>orchestration.roleOverrides</code>', '<code>{}</code>', 'Per-role overrides for planner, coder and reviewer.'],
     ['<code>orchestration.maxSubAgentDepth</code>', '<code>1</code>', 'Delegation depth (0 – 3).'],
-    ['<code>orchestration.maxSubAgentSteps</code>', '<code>25</code>', 'Step cap per sub-agent (1 – 100).'],
+    ['<code>orchestration.maxSubAgentSteps</code>', '<code>50</code>', 'Step cap per sub-agent (1 – 250).'],
     ['<code>orchestration.defaultSwarmBudgetTokens</code>', '<code>null</code>', 'Token cap for swarms; <code>null</code> means no default cap.'],
     ['<code>defaultRoles.planner</code>', '<code>anthropic / claude-sonnet-4-5</code>', 'Planner role default.'],
     ['<code>defaultRoles.coder</code>', '<code>gemini / gemini-2.5-flash</code>', 'Coder role default.'],
@@ -334,7 +336,8 @@ ${table(
   ['Key', 'Default', 'Range / values', 'Purpose'],
   [
     ['<code>sandboxMode</code>', '<code>TIER1_KERNEL</code>', '<code>TIER1_KERNEL</code> · <code>TIER2_CONTAINER</code>', 'Execution boundary for tool calls.'],
-    ['<code>maxAgentSteps</code>', '<code>50</code>', '0 – 250', 'Maximum steps per agent run.'],
+    ['<code>sandboxContainerImage</code>', 'default image', 'container image ref', 'OCI image used when running Tier 2 container sandboxes.'],
+    ['<code>maxAgentSteps</code>', '<code>50</code>', '0 – 500', 'Maximum steps per agent run.'],
     ['<code>approvedShellPrefixes</code>', 'See below', 'string[]', 'Shell command prefixes that may run without prompting.'],
     ['<code>preTurnCheckpointsEnabled</code>', '<code>true</code>', 'boolean', 'Create a checkpoint before each turn that may write.'],
     ['<code>checkpointRetentionCount</code>', '<code>50</code>', '0 – 1000', 'How many checkpoints to keep.'],
@@ -349,13 +352,10 @@ ${table(
 ${table(
   ['Key', 'Default', 'Range', 'Purpose'],
   [
-    ['<code>confidenceGateEnabled</code>', '<code>true</code>', 'boolean', 'Require a confidence check before an agent declares completion.'],
-    ['<code>confidenceThresholdPct</code>', '<code>95</code>', '50 – 100', 'Confidence required to pass the gate.'],
     ['<code>threeStrikeEnabled</code>', '<code>true</code>', 'boolean', 'Stop repeating an approach after three failed attempts.'],
     ['<code>planRigidityEnabled</code>', '<code>true</code>', 'boolean', 'Keep execution aligned with the approved plan.'],
   ]
 )}
-<p>Workspace settings can override the confidence gate with <code>confidenceGateOverride</code> (<code>enabled</code>, <code>thresholdPct</code>). Headless runs can bypass it with <code>--no-confidence-gate</code>.</p>
 
 <h2 id="hardware-guard">Hardware guard</h2>
 ${table(
@@ -404,7 +404,9 @@ ${table(
     ['<code>localProxyEnabled</code>', '<code>true</code>', 'boolean', 'Enable the local model proxy.'],
     ['<code>localProxyPort</code>', '<code>11435</code>', '1024 – 65535', 'Port for the local proxy.'],
     ['<code>daemonProxyEnabled</code>', '<code>false</code>', 'boolean', 'Route daemon traffic through the proxy.'],
-    ['<code>globalAutomationNoWorkspaceMode</code>', '<code>impromptu</code>', '<code>impromptu</code> · <code>require_workspace</code>', 'Where global automations run when no workspace is open.'],
+    ['<code>globalAutomationNoWorkspaceMode</code>', '<code>quick_chat</code>', '<code>quick_chat</code> · <code>require_workspace</code>', 'Where global automations run when no workspace is open.'],
+    ['<code>updateCheckEnabled</code>', '<code>true</code>', 'boolean', 'Automatic 12h release-feed update check (zero telemetry).'],
+    ['<code>browserSafety</code>', '<code>auto</code> / ephemeral', 'object', 'Browser engine preference, domain allowlist/blocklist, ephemeral sessions, and headless preview.'],
   ]
 )}
 
@@ -413,12 +415,20 @@ ${table(
   ['Action', 'Shortcut', 'Setting key'],
   [
     ['Launchpad', '<kbd>Ctrl</kbd> + <kbd>0</kbd>', '<code>shortcuts.launchpad</code>'],
+    ['Chats', '<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>', '<code>shortcuts.chats</code>'],
     ['Conversation DAG', '<kbd>Ctrl</kbd> + <kbd>1</kbd>', '<code>shortcuts.dag</code>'],
     ['Provenance', '<kbd>Ctrl</kbd> + <kbd>2</kbd>', '<code>shortcuts.provenance</code>'],
     ['FinOps', '<kbd>Ctrl</kbd> + <kbd>3</kbd>', '<code>shortcuts.finops</code>'],
-    ['Vault', '<kbd>Ctrl</kbd> + <kbd>4</kbd>', '<code>shortcuts.vault</code>'],
+    ['Vault / Tools', '<kbd>Ctrl</kbd> + <kbd>4</kbd>', '<code>shortcuts.vault</code>'],
+    ['Swarms', '<kbd>Ctrl</kbd> + <kbd>5</kbd>', '<code>shortcuts.swarms</code>'],
+    ['Automations', '<kbd>Ctrl</kbd> + <kbd>6</kbd>', '<code>shortcuts.automations</code>'],
+    ['Keys', '<kbd>Ctrl</kbd> + <kbd>7</kbd>', '<code>shortcuts.keys</code>'],
     ['Settings', '<kbd>Ctrl</kbd> + <kbd>,</kbd>', '<code>shortcuts.settings</code>'],
     ['Command palette', '<kbd>Ctrl</kbd> + <kbd>K</kbd>', '<code>shortcuts.palette</code>'],
+    ['Toggle sidebar', '<kbd>Ctrl</kbd> + <kbd>B</kbd>', '<code>shortcuts.sidebar</code>'],
+    ['Terminal dock', '<kbd>Ctrl</kbd> + <kbd>`</kbd>', '<code>shortcuts.terminal</code>'],
+    ['Navigate back', '<kbd>Alt</kbd> + <kbd>Left</kbd>', '<code>shortcuts.navBack</code>'],
+    ['Navigate forward', '<kbd>Alt</kbd> + <kbd>Right</kbd>', '<code>shortcuts.navForward</code>'],
   ]
 )}
 

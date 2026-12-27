@@ -1,0 +1,46 @@
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "headline": "Matrix v1.0.0 — General Availability",
+      "highlights": [
+        "14 provider adapters with non-chat/media-gen filtering, OpenRouter reasoning_details replay, and Mistral message normalization",
+        "OS Keychain Vault v2 (Windows DPAPI, macOS Keychain, Linux libsecret) with automatic zero-data-loss migration from v1",
+        "Self-contained desktop installers for Windows, macOS, and Linux bundling a SHA256-verified Node 24 runtime",
+        "Conversation DAG, parallel Swarm Mission Control, and Automations Studio with thinking-level controls",
+        "Zero-dependency release notifier, What's New modal, pre-upgrade global.db backups with staged rollback, and DLP-scrubbed bug reporting"
+      ],
+      "breakingChanges": [],
+      "releaseUrl": "https://github.com/msking18/matrix/releases/tag/v1.0.0",
+      "checksumsUrl": "https://github.com/msking18/matrix/releases/download/v1.0.0/SHA256SUMS.txt",
+      "assets": [
+        {
+          "platform": "win32",
+          "arch": "x64",
+          "filename": "Matrix-Setup-1.0.0-x64.exe",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-Setup-1.0.0-x64.exe"
+        },
+        {
+          "platform": "darwin",
+          "arch": "arm64",
+          "filename": "Matrix-1.0.0-arm64.dmg",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-arm64.dmg"
+        },
+        {
+          "platform": "darwin",
+          "arch": "x64",
+          "filename": "Matrix-1.0.0-x64.dmg",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-x64.dmg"
+        },
+        {
+          "platform": "linux",
+          "arch": "x64",
+          "filename": "Matrix-1.0.0-x86_64.AppImage",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-x86_64.AppImage"
+        }
+      ]
+    }
+  ]
+}

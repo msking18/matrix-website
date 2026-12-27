@@ -54,11 +54,11 @@
     <div class="theme-switcher__menu" role="menu" aria-label="Color themes">
       <div class="theme-switcher__label">Appearance</div>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-id="graphite">
-        <span class="theme-option__dot" style="background:#818cf8"></span>Graphite<span class="theme-option__mode">Dark</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-graphite)"></span>Graphite<span class="theme-option__mode">Dark</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
       <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-id="mochi">
-        <span class="theme-option__dot" style="background:#e879a6"></span>Mochi<span class="theme-option__mode">Light</span>
+        <span class="theme-option__dot" style="background:var(--mx-swatch-mochi)"></span>Mochi<span class="theme-option__mode">Light</span>
         <svg class="theme-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
       </button>
     </div>
@@ -83,7 +83,7 @@
 </div>
 <main id="main">
 <div class="docs-shell">
-  <aside class="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
+  <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar data-open="false" aria-label="Documentation navigation">
   <button class="docs-search-trigger" type="button" data-search-open>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search docs</span><kbd>Ctrl K</kbd>
   </button>
@@ -142,9 +142,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-0bj7gmo" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-1kybtmd" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-0bj7gmo" class="language-bash"><span class="tok-f">matrix</span> [options] [command]
+  <pre><code id="code-1kybtmd" class="language-bash"><span class="tok-f">matrix</span> [options] [command]
 
 <span class="tok-c"># headless prompt</span>
 <span class="tok-f">matrix</span> -p <span class="tok-s">"Explain this repository"</span> --output-format text
@@ -210,9 +210,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>examples</span>
-    <button class="copy-btn" type="button" data-copy="#code-broej5g" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-3og11d" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-broej5g" class="language-bash"><span class="tok-c"># read-only analysis, JSON output for scripts</span>
+  <pre><code id="code-3og11d" class="language-bash"><span class="tok-c"># read-only analysis, JSON output for scripts</span>
 <span class="tok-f">matrix</span> -p <span class="tok-s">"List the public API surface"</span> \
   --permission-mode read-only --output-format json
 
@@ -229,9 +229,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-bi6umtg" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-to37dv" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-bi6umtg" class="language-bash"><span class="tok-f">matrix</span> config get                 <span class="tok-c"># print all settings</span>
+  <pre><code id="code-to37dv" class="language-bash"><span class="tok-f">matrix</span> config get                 <span class="tok-c"># print all settings</span>
 <span class="tok-f">matrix</span> config get sandboxMode     <span class="tok-c"># print one key</span>
 <span class="tok-f">matrix</span> config set sandboxMode TIER2_CONTAINER
 <span class="tok-f">matrix</span> config set dailyBudgetUsd 25</code></pre>
@@ -242,9 +242,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-oj7jy3r" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-1kzo29x" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-oj7jy3r" class="language-bash"><span class="tok-f">matrix</span> keys add anthropic work --stdin
+  <pre><code id="code-1kzo29x" class="language-bash"><span class="tok-f">matrix</span> keys add anthropic work --stdin
 <span class="tok-f">matrix</span> keys list
 <span class="tok-f">matrix</span> keys remove &lt;key-id&gt;
 
@@ -257,9 +257,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-vwk4pcy" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-zmfsuh" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-vwk4pcy" class="language-bash"><span class="tok-f">matrix</span> memory status
+  <pre><code id="code-zmfsuh" class="language-bash"><span class="tok-f">matrix</span> memory status
 <span class="tok-f">matrix</span> memory search <span class="tok-s">"docs search index"</span> --scope project --limit 20
 <span class="tok-f">matrix</span> memory search <span class="tok-s">"quota"</span> --json</code></pre>
 </div>
@@ -269,9 +269,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-2f15w2g" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-9f9aze" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-2f15w2g" class="language-bash"><span class="tok-f">matrix</span> mcp list
+  <pre><code id="code-9f9aze" class="language-bash"><span class="tok-f">matrix</span> mcp list
 <span class="tok-f">matrix</span> mcp import filesystem npx -y @modelcontextprotocol/server-filesystem ./docs --scope workspace
 <span class="tok-f">matrix</span> mcp inspect filesystem
 <span class="tok-f">matrix</span> mcp enable filesystem
@@ -289,9 +289,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-troax8h" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-14ir19z" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-troax8h" class="language-bash"><span class="tok-f">matrix</span> nodes
+  <pre><code id="code-14ir19z" class="language-bash"><span class="tok-f">matrix</span> nodes
 <span class="tok-f">matrix</span> diff
 <span class="tok-f">matrix</span> revert &lt;nodeId&gt; &lt;turnId&gt;
 <span class="tok-f">matrix</span> reconcile
@@ -304,9 +304,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-hoyytts" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-1cj60sa" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-hoyytts" class="language-bash"><span class="tok-f">matrix</span> daemon start
+  <pre><code id="code-1cj60sa" class="language-bash"><span class="tok-f">matrix</span> daemon start
 <span class="tok-f">matrix</span> daemon start --port 4173 --foreground
 <span class="tok-f">matrix</span> daemon status
 <span class="tok-f">matrix</span> daemon stop
@@ -322,9 +322,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-llse5qk" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-1ijm9uo" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-llse5qk" class="language-bash"><span class="tok-f">matrix</span> tokens create <span class="tok-s">"ci-reader"</span> --scopes turns:read,provenance:read
+  <pre><code id="code-1ijm9uo" class="language-bash"><span class="tok-f">matrix</span> tokens create <span class="tok-s">"ci-reader"</span> --scopes turns:read,provenance:read
 <span class="tok-f">matrix</span> tokens list
 <span class="tok-f">matrix</span> tokens revoke &lt;token-id&gt;
 
@@ -339,9 +339,9 @@
 <div class="code-block">
   <div class="code-block__head">
     <span class="code-block__title"><span class="code-block__dots"><i></i><i></i><i></i></span>terminal</span>
-    <button class="copy-btn" type="button" data-copy="#code-lokrw1u" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
+    <button class="copy-btn" type="button" data-copy="#code-a37fyg" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>Copy</span></button>
   </div>
-  <pre><code id="code-lokrw1u" class="language-bash"><span class="tok-f">matrix</span> plugin list
+  <pre><code id="code-a37fyg" class="language-bash"><span class="tok-f">matrix</span> plugin list
 <span class="tok-f">matrix</span> plugin install ./my-plugin
 <span class="tok-f">matrix</span> plugin enable my-plugin
 <span class="tok-f">matrix</span> plugin inspect my-plugin

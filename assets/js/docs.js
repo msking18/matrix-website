@@ -52,8 +52,25 @@
     });
   }
 
+  var lastOpener = null;
+  function modalFocusables() {
+    return Array.prototype.slice.call(modal.querySelectorAll('input, button, a[href], textarea, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
+  function trapTab(e) {
+    if (e.key !== 'Tab' || modal.getAttribute('data-open') !== 'true') return;
+    var items = modalFocusables();
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0], last = items[items.length - 1];
+    var active = document.activeElement;
+    if (e.shiftKey && (active === first || !modal.contains(active))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (active === last || !modal.contains(active))) { e.preventDefault(); first.focus(); }
+  }
+
   function openSearch() {
     if (!modal) buildModal();
+    lastOpener = document.activeElement;
+    if (!modal.__trap) { modal.__trap = true; document.addEventListener('keydown', trapTab, true); }
     modal.setAttribute('data-open', 'true');
     document.body.style.overflow = 'hidden';
     input.value = '';
@@ -64,6 +81,8 @@
     if (!modal) return;
     modal.setAttribute('data-open', 'false');
     document.body.style.overflow = '';
+    if (lastOpener && typeof lastOpener.focus === 'function') lastOpener.focus();
+    lastOpener = null;
   }
 
   function scoreEntry(entry, terms) {

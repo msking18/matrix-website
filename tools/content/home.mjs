@@ -5,7 +5,7 @@ export function homePage() {
 <section class="hero">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <span class="pill"><span class="pill__dot"></span>Local-first agent harness · v0.1 prototype</span>
+      <span class="pill"><span class="pill__dot"></span>Local-first agent harness · v1.0.0</span>
       <h1>
         <span class="line">One harness.</span>
         <span class="line">Every model.</span>
@@ -171,17 +171,17 @@ export function homePage() {
         <span class="workbench__bar-right"><span class="status-dot"></span>control plane · 127.0.0.1:4173</span>
       </div>
       <div class="workbench__body">
-        <div class="wb-side" role="tablist" aria-label="Workbench views">
+        <div class="wb-side" role="tablist" aria-label="Workbench views" aria-orientation="vertical">
           <div class="wb-side__label">Workspace</div>
-          <button class="wb-nav" type="button" role="tab" aria-selected="true" data-wb-target="dag">${icon('workflow')} Conversation DAG <span class="wb-nav__count">14</span></button>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="provenance">${icon('fingerprint')} Provenance <span class="wb-nav__count">42</span></button>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="finops">${icon('wallet')} FinOps <span class="wb-nav__count">$1.84</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-dag" aria-selected="true" aria-controls="wb-panel-dag" data-wb-target="dag">${icon('workflow')} Conversation DAG <span class="wb-nav__count">7</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-provenance" aria-selected="false" aria-controls="wb-panel-provenance" data-wb-target="provenance">${icon('fingerprint')} Provenance <span class="wb-nav__count">42</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-finops" aria-selected="false" aria-controls="wb-panel-finops" data-wb-target="finops">${icon('wallet')} FinOps <span class="wb-nav__count">$1.84</span></button>
           <div class="wb-side__label" style="margin-top:10px">Configure</div>
-          <button class="wb-nav" type="button" role="tab" aria-selected="false" data-wb-target="agents">${icon('users')} Agents <span class="wb-nav__count">3</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-agents" aria-selected="false" aria-controls="wb-panel-agents" data-wb-target="agents">${icon('users')} Agents <span class="wb-nav__count">3</span></button>
         </div>
         <div class="wb-main">
-          <div class="wb-panel is-active" data-wb-panel="dag">
-            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>5 nodes · 6 edges · 2 aux</span></div>
+          <div class="wb-panel is-active" data-wb-panel="dag" id="wb-panel-dag" role="tabpanel" aria-labelledby="wb-tab-dag">
+            <div class="wb-panel__head"><h4>Conversation DAG</h4><span>7 nodes · 6 edges · 2 aux</span></div>
             <div class="wb-dag" data-dag>
               <div class="wb-dag__bar">
                 <span class="wb-dag__chip">Topology</span>
@@ -193,20 +193,20 @@ export function homePage() {
                 </span>
               </div>
               <div class="wb-dag__canvas">
-                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="img" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="group" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
               </div>
               <dl class="wb-dag__detail" data-dag-detail aria-live="polite"></dl>
             </div>
           </div>
-          <div class="wb-panel" data-wb-panel="provenance">
+          <div class="wb-panel" data-wb-panel="provenance" id="wb-panel-provenance" role="tabpanel" aria-labelledby="wb-tab-provenance">
             <div class="wb-panel__head"><h4>Provenance</h4><span>git-native · per-line attribution</span></div>
-            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4 · $0.42</em></div>
-            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-5 · $0.18</em></div>
+            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4-5 · $0.42</em></div>
+            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-4.1 · $0.18</em></div>
             <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-pro · $0.11</em></div>
             <div class="wb-commit"><code>e4f8b07</code><span>chore: regenerate search index</span><em>local/qwen3-coder · $0.00</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>matrix blame</strong> resolves any line to its turn, model, prompt hash and approval record.</div>
           </div>
-          <div class="wb-panel" data-wb-panel="finops">
+          <div class="wb-panel" data-wb-panel="finops" id="wb-panel-finops" role="tabpanel" aria-labelledby="wb-tab-finops">
             <div class="wb-panel__head"><h4>FinOps</h4><span>workspace budget · $10.00</span></div>
             <div class="wb-bars">
               <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
@@ -217,11 +217,11 @@ export function homePage() {
             </div>
             <div class="wb-inspector__note" style="margin-top:16px"><strong>18.4% of budget used.</strong> Per-turn and per-agent caps are enforced before a request is dispatched.</div>
           </div>
-          <div class="wb-panel" data-wb-panel="agents">
+          <div class="wb-panel" data-wb-panel="agents" id="wb-panel-agents" role="tabpanel" aria-labelledby="wb-tab-agents">
             <div class="wb-panel__head"><h4>Agents</h4><span>workspace roster</span></div>
             <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>gemini-2.5-pro</em></div>
-            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4</em></div>
-            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-5</em></div>
+            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>claude-sonnet-4-5</em></div>
+            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-4.1</em></div>
             <div class="wb-commit"><code>docs-audit</code><span>Sub-agent · scoped to docs/</span><em>openrouter/auto</em></div>
             <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Sub-agents can never exceed the tool scope granted to their parent.</div>
           </div>
@@ -338,7 +338,7 @@ export function homePage() {
       ${table(
         ['Capability', 'Matrix', 'IDE agent', 'Model gateway', 'Fleet wrappers'],
         [
-          ['Multi-provider routing', '<span class="yes">Yes — 5 families</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
+          ['Multi-provider routing', '<span class="yes">Yes — 14 adapters</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
           ['Conversation DAG &amp; branching', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="partial">Limited</span>'],
           ['Sandboxed execution tiers', '<span class="yes">Tier 1 + Tier 2</span>', '<span class="partial">Editor-scoped</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
           ['Per-line provenance in git', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="no">No</span>'],

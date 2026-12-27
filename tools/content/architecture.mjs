@@ -121,7 +121,7 @@ export function architecturePage() {
         ]
       )}
     </div>
-    ${callout('note', '<strong>Prototype status.</strong> This site documents the current implementation of Matrix (v0.1). Interfaces may evolve before a stable release; anything not yet implemented is marked as roadmap in the documentation.')}
+    ${callout('note', '<strong>Release documentation.</strong> This site documents Matrix v1.0.0. Anything planned for future releases is explicitly marked as roadmap in the documentation.')}
   </div>
 </section>
 

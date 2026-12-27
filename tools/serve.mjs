@@ -1,10 +1,13 @@
 // Minimal static file server for local preview: node tools/serve.mjs [port]
 import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { join, resolve, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const PUB_ROOT = join(REPO_ROOT, 'public');
+const ROOT = existsSync(PUB_ROOT) ? PUB_ROOT : REPO_ROOT;
 const PORT = Number(process.argv[2] || process.env.PORT || 4180);
 
 const TYPES = {
@@ -34,7 +37,6 @@ const server = createServer(async (req, res) => {
       const s = await stat(target);
       if (s.isDirectory()) target = join(target, 'index.html');
     } catch {
-      // Try .html extension for clean URLs
       try { await stat(target + '.html'); target += '.html'; }
       catch {
         const notFound = await readFile(join(ROOT, '404.html'), 'utf8').catch(() => 'Not found');
@@ -56,5 +58,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Matrix website preview: http://127.0.0.1:${PORT}`);
+  console.log(`Matrix website preview (${ROOT === PUB_ROOT ? 'public/' : 'root'}): http://127.0.0.1:${PORT}`);
 });
