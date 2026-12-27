@@ -1,0 +1,92 @@
+name: Sync Release Metadata
+
+on:
+  repository_dispatch:
+    types: [matrix-release-published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Update data/releases.json & verify site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.1'
+
+      - name: Upsert release entry
+        if: github.event_name == 'repository_dispatch'
+        env:
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync, writeFileSync } from "node:fs";
+            const ev = JSON.parse(readFileSync(process.env.EVENT_PATH, "utf8"));
+            const p = ev.client_payload || {};
+            const tag = String(p.tag || "").trim();
+            const version = String(p.version || tag.replace(/^v/i, "")).trim();
+            if (!version) process.exit(0);
+
+            const infer = (filename) => {
+              const l = filename.toLowerCase();
+              const platform = l.endsWith(".exe") || l.includes("win") ? "win32"
+                : l.endsWith(".dmg") || l.includes("mac") || l.includes("darwin") ? "darwin"
+                  : l.endsWith(".appimage") || l.includes("linux") ? "linux" : "unknown";
+              const arch = l.includes("arm64") || l.includes("aarch64") ? "arm64"
+                : l.includes("x64") || l.includes("x86_64") || l.includes("amd64") ? "x64" : "any";
+              return { platform, arch };
+            };
+
+            const rawAssets = Array.isArray(p.assets) ? p.assets : [];
+            const checksumAsset = rawAssets.find((a) => String(a.name || "").toUpperCase().includes("SHA256SUMS"));
+            const assets = rawAssets
+              .filter((a) => !String(a.name || "").toUpperCase().includes("SHA256SUMS"))
+              .map((a) => {
+                const { platform, arch } = infer(String(a.name || ""));
+                return { platform, arch, filename: a.name, url: a.browser_download_url, sizeBytes: a.size };
+              });
+
+            const highlights = String(p.body || "")
+              .split(/\r?\n/)
+              .map((l) => l.match(/^\s*[-*]\s+(.+)$/)?.[1]?.trim() || "")
+              .filter(Boolean)
+              .slice(0, 12);
+
+            const entry = {
+              version,
+              tag: tag || `v${version}`,
+              publishedAt: p.published_at || new Date().toISOString(),
+              headline: p.name || `Matrix ${tag || `v${version}`}`,
+              highlights,
+              breakingChanges: [],
+              releaseUrl: p.html_url || `https://github.com/msking18/matrix/releases/tag/${encodeURIComponent(tag || `v${version}`)}`,
+              ...(checksumAsset ? { checksumsUrl: checksumAsset.browser_download_url } : {}),
+              assets,
+            };
+
+            const file = "data/releases.json";
+            const data = JSON.parse(readFileSync(file, "utf8"));
+            const rest = (Array.isArray(data.releases) ? data.releases : []).filter((r) => r.version !== version);
+            data.releases = [entry, ...rest];
+            writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+          '
+
+      - name: Build and verify website
+        run: npm run check
+
+      - name: Commit updated releases.json
+        run: |
+          if git diff --quiet data/releases.json; then
+            echo "No changes to data/releases.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/releases.json
+          git commit -m "chore(release): sync ${GITHUB_EVENT_NAME} metadata"
+          git push
