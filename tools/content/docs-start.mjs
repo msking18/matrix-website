@@ -98,12 +98,25 @@ ${table(
 )}
 
 <h2 id="install-cli">Install the CLI</h2>
-<p>The CLI is published as <code>@matrix/cli</code> and exposes the <code>matrix</code> command.</p>
-${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</span> install -g @matrix/cli
+<p>The <code>matrix</code> CLI is bundled inside every desktop installer with its own Node 24 runtime (<code>resources/app/cli/</code>). Add it to your <code>PATH</code> on Windows/macOS, or link the standalone CLI from source on Linux and headless machines.</p>
+${tabs('install-cli-tabs', [
+  { label: 'From Desktop Installer', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Windows — add this folder to PATH (uses bundled Node 24)</span>
+%LOCALAPPDATA%\\Programs\\Matrix\\resources\\app\\cli
+
+<span class="tok-c"># macOS — symlink the bundled CLI shim</span>
+<span class="tok-f">sudo</span> ln -sf /Applications/Matrix.app/Contents/Resources/app/cli/matrix /usr/local/bin/matrix
 
 <span class="tok-c"># verify the install</span>
-<span class="tok-f">matrix</span> --version` })}
-<p>If you prefer not to install globally, run the package with <code>npx @matrix/cli</code> wherever this guide uses <code>matrix</code>.</p>
+<span class="tok-f">matrix</span> --version` }) },
+  { label: 'Standalone / Linux (Source)', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">git</span> clone https://github.com/msking18/matrix.git
+<span class="tok-f">cd</span> matrix
+<span class="tok-f">npm</span> ci --ignore-scripts
+<span class="tok-f">npm</span> run build:dist
+<span class="tok-f">npm</span> link
+
+<span class="tok-c"># verify the install</span>
+<span class="tok-f">matrix</span> --version` }) },
+])}
 
 <h2 id="desktop">Install the Desktop app or start the control plane</h2>
 <p>The self-contained desktop installers (<a href="../downloads.html">Downloads</a>) bundle a SHA-256 verified Node 24 runtime and launch the persistent control plane at <code>http://127.0.0.1:4173</code> automatically. For standalone CLI usage:</p>
@@ -151,8 +164,11 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 
 <h2 id="updating">Updating, rollbacks, and bug reports</h2>
 <p>Matrix Desktop includes a zero-dependency update notifier in <strong>Settings → Updates &amp; Diagnostics</strong> backed by <code>data/releases.json</code> (12h cache, no telemetry). Before version upgrades, Matrix automatically snapshots <code>global.db</code> (retains last 5) with staged rollback. Report bugs using the DLP-scrubbed diagnostic bundle and <a href="https://github.com/msking18/matrix/issues/new/choose">GitHub Issue Forms</a>.</p>
-${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</span> update -g @matrix/cli
-<span class="tok-f">npm</span> uninstall -g @matrix/cli` })}
+${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Bundled CLI — re-run the latest desktop installer to update</span>
+
+<span class="tok-c"># Source install — pull &amp; rebuild, or unlink</span>
+<span class="tok-f">git</span> pull &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm run build:dist
+<span class="tok-f">npm</span> unlink -g matrix` })}
 ${callout('warn', '<strong>Uninstalling removes the CLI and desktop app.</strong> Your workspaces, <code>~/.matrix</code> data and git notes are left in place. Remove them manually if you want a clean slate.')}
 
 <h3 id="full-uninstall">Full uninstall &amp; data cleanup</h3>

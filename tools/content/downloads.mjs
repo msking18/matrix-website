@@ -61,9 +61,19 @@ export function downloadsPage(releasesData) {
     <div class="section-head">
       <span class="eyebrow">CLI &amp; Verification</span>
       <h2>Prefer the terminal?</h2>
-      <p>Standalone CLI and source builds require Node.js 24+ and Git.</p>
+      <p>Every desktop installer already bundles the <code>matrix</code> CLI and Node 24 shims inside <code>resources/app/cli/</code>. Add it to your <code>PATH</code> with no separate Node install, or build the standalone CLI from source (Node.js 24+ and Git).</p>
     </div>
-    ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">npm</span> install -g @matrix/cli
+    ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Windows (add bundled CLI folder to PATH)</span>
+%LOCALAPPDATA%\\Programs\\Matrix\\resources\\app\\cli
+
+<span class="tok-c"># macOS (symlink bundled CLI)</span>
+<span class="tok-f">sudo</span> ln -sf /Applications/Matrix.app/Contents/Resources/app/cli/matrix /usr/local/bin/matrix
+
+<span class="tok-c"># Standalone / Linux (from source)</span>
+<span class="tok-f">git</span> clone https://github.com/msking18/matrix.git &amp;&amp; cd matrix
+<span class="tok-f">npm</span> ci --ignore-scripts &amp;&amp; npm run build:dist &amp;&amp; npm link
+
+<span class="tok-c"># Verify</span>
 <span class="tok-f">matrix</span> --version
 <span class="tok-f">matrix</span> daemon start` })}
     ${table(
