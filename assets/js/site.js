@@ -213,24 +213,137 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Conversation DAG (mirrors Matrix's ConversationNodeRecord / ConversationEdgeRecord) ---------- */
+  /* ---------- Unifying Ring Hero ("One Ring to Rule Them All") ---------- */
+  var RING_ROUTES = [
+    { id: 'anthropic', name: 'Anthropic', model: 'claude-sonnet-5-6', color: 'var(--provider-anthropic)', sandbox: 'Tier 1 / Tier 2', vault: 'OS Keychain v2', prov: 'refs/notes/matrix', x: 86, y: 122 },
+    { id: 'openrouter', name: 'OpenRouter', model: '300+ models', color: 'var(--provider-openrouter)', sandbox: 'Tier 1 / Tier 2', vault: 'OS Keychain v2', prov: 'refs/notes/matrix', x: 260, y: 48 },
+    { id: 'gemini', name: 'Gemini', model: 'gemini-2.5-pro', color: 'var(--provider-gemini)', sandbox: 'Tier 1 / Tier 2', vault: 'OS Keychain v2', prov: 'refs/notes/matrix', x: 434, y: 122 },
+    { id: 'openai', name: 'OpenAI', model: 'gpt-4.1', color: 'var(--provider-openai)', sandbox: 'Tier 1 / Tier 2', vault: 'OS Keychain v2', prov: 'refs/notes/matrix', x: 410, y: 318 },
+    { id: 'local', name: 'Local', model: 'Ollama · LM Studio', color: 'var(--provider-local)', sandbox: 'Offline · $0.00', vault: 'No key needed', prov: 'refs/notes/matrix', x: 110, y: 318 }
+  ];
+
+  function initRingHero() {
+    var svg = document.querySelector('[data-ring-svg]');
+    var tel = document.querySelector('[data-ring-telemetry]');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var CX = 260, CY = 200;
+    function el(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // Calibration outer ring
+    svg.appendChild(el('circle', { cx: CX, cy: CY, r: 158, fill: 'none', stroke: 'var(--border-subtle)', 'stroke-width': 1, 'stroke-dasharray': '3 7' }));
+
+    // Route lines behind nodes
+    var routeLayer = el('g', { 'aria-hidden': 'true' });
+    var routesById = {};
+    RING_ROUTES.forEach(function (r) {
+      var d = 'M ' + r.x + ' ' + r.y + ' L ' + CX + ' ' + CY;
+      var base = el('path', { d: d, class: 'ring-route' });
+      var dash = el('path', { d: d, class: 'ring-route-dash', stroke: r.color });
+      routeLayer.appendChild(base);
+      routeLayer.appendChild(dash);
+      routesById[r.id] = { base: base, dash: dash };
+    });
+    svg.appendChild(routeLayer);
+
+    // Central Warm-Gold Unifying Ring
+    svg.appendChild(el('circle', { cx: CX, cy: CY, r: 76, fill: 'var(--ring-gold-soft)', opacity: 0.45 }));
+    svg.appendChild(el('circle', { cx: CX, cy: CY, r: 64, fill: 'none', stroke: 'var(--ring-gold)', 'stroke-width': 5.5 }));
+    svg.appendChild(el('circle', {
+      cx: CX, cy: CY, r: 74, fill: 'none', stroke: 'var(--ring-gold)',
+      'stroke-width': 1.4, 'stroke-dasharray': '42 180', opacity: 0.8, class: 'ring-orbit-spin'
+    }));
+    // Central Matrix core emblem
+    svg.appendChild(el('circle', { cx: CX, cy: CY, r: 48, fill: 'var(--bg-surface)', stroke: 'var(--border-default)', 'stroke-width': 1.5 }));
+    svg.appendChild(el('path', {
+      d: 'M ' + (CX - 22) + ' ' + (CY + 19) + ' L ' + (CX - 22) + ' ' + (CY - 19) + ' L ' + CX + ' ' + (CY + 4) + ' L ' + (CX + 22) + ' ' + (CY - 19) + ' L ' + (CX + 22) + ' ' + (CY + 19),
+      fill: 'none', stroke: 'var(--text-primary)', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+    }));
+    svg.appendChild(el('circle', { cx: CX, cy: CY + 4, r: 6.5, fill: 'var(--ring-gold)' }));
+
+    // Interactive provider satellites
+    var nodeLayer = el('g', {});
+    var nodesById = {};
+    var activeIdx = 0;
+    var paused = false;
+
+    function updateTelemetry(r) {
+      if (!tel) return;
+      tel.innerHTML =
+        '<div class="ring-tel-item"><span class="ring-tel-k">Active Route</span><span class="ring-tel-v" style="color:' + r.color + '">' + r.name + ' · ' + r.model + '</span></div>' +
+        '<div class="ring-tel-item"><span class="ring-tel-k">Sandbox</span><span class="ring-tel-v">' + r.sandbox + '</span></div>' +
+        '<div class="ring-tel-item"><span class="ring-tel-k">Vault</span><span class="ring-tel-v">' + r.vault + '</span></div>' +
+        '<div class="ring-tel-item"><span class="ring-tel-k">Provenance</span><span class="ring-tel-v">' + r.prov + '</span></div>';
+    }
+
+    function setActive(idx) {
+      activeIdx = idx;
+      var active = RING_ROUTES[idx];
+      RING_ROUTES.forEach(function (r) {
+        var isAct = r.id === active.id;
+        nodesById[r.id].classList.toggle('is-active', isAct);
+        routesById[r.id].base.classList.toggle('is-active', isAct);
+        routesById[r.id].base.setAttribute('stroke', isAct ? r.color : 'var(--border-default)');
+        routesById[r.id].dash.classList.toggle('is-active', isAct);
+      });
+      updateTelemetry(active);
+    }
+
+    RING_ROUTES.forEach(function (r, idx) {
+      var w = 132, h = 44;
+      var gx = r.x - w / 2, gy = r.y - h / 2;
+      var g = el('g', {
+        class: 'ring-node', tabindex: '0', role: 'button',
+        'aria-label': 'Inspect ' + r.name + ' (' + r.model + ') route'
+      });
+      g.appendChild(el('rect', { class: 'ring-node__bg', x: gx, y: gy, width: w, height: h, rx: 10 }));
+      g.appendChild(el('circle', { cx: gx + 14, cy: r.y, r: 4.5, fill: r.color }));
+      g.appendChild(el('text', { x: gx + 26, y: r.y - 3, class: 'ring-node__label' }, r.name));
+      g.appendChild(el('text', { x: gx + 26, y: r.y + 11, class: 'ring-node__sub' }, r.model));
+      g.addEventListener('click', function () { paused = true; setActive(idx); });
+      g.addEventListener('mouseenter', function () { paused = true; setActive(idx); });
+      g.addEventListener('focus', function () { paused = true; setActive(idx); });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); paused = true; setActive(idx); }
+      });
+      nodesById[r.id] = g;
+      nodeLayer.appendChild(g);
+    });
+    svg.appendChild(nodeLayer);
+    svg.addEventListener('mouseleave', function () { paused = false; });
+
+    setActive(0);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(function () {
+        if (!paused && !document.hidden) setActive((activeIdx + 1) % RING_ROUTES.length);
+      }, 3600);
+    }
+  }
+
+  /* ---------- Conversation DAG (authentic Matrix v1.0.0 nodes) ---------- */
   var DAG_W = 200, DAG_H = 84;
   var DAG_NODES = [
-    { id: 'node-plan-1', type: 'ROOT', title: 'Architecture & ADR Spec', role: 'planner', provider: 'anthropic', model: 'claude-sonnet-4-5', status: 'COMPLETED', cost: 0.048, memory: ['adr-d10-vault'], x: 134, y: 16 },
-    { id: 'node-route-2', type: 'AGENT_BRANCH', title: 'Gateway Router Core', role: 'coder', provider: 'gemini', model: 'gemini-2.5-pro', status: 'COMPLETED', cost: 0.036, memory: ['adr-d10-vault'], x: 16, y: 148 },
-    { id: 'node-vault-3', type: 'AGENT_BRANCH', title: 'Enclave Hot-Swap', role: 'coder', provider: 'openrouter', model: 'anthropic/claude-sonnet-4', status: 'RUNNING', cost: 0.041, handoff: 'Switched to OpenRouter after Anthropic 80% daily quota alert. Preserve the enclave API contract.', x: 16, y: 280 },
-    { id: 'node-arena-4', type: 'ARENA_FORK', title: 'Arena #1: Local Qwen Coder', role: 'coder', provider: 'ollama', model: 'qwen2.5-coder:14b', status: 'IDLE', cost: 0, worktree: '.matrix/worktrees/arena-qwen', x: 252, y: 280 },
-    { id: 'node-dead-5', type: 'DEAD_END', title: 'Sync Keyring Dead-End', role: 'reviewer', provider: 'openai', model: 'gpt-4.1', status: 'DEAD_END', cost: 0.022, x: 252, y: 148 },
-    { id: 'adr-d10-vault', type: 'MemoryADRNode', title: 'ADR D10: Zero-Trust Vault', role: 'memory', provider: 'memory', model: 'ADR', status: 'COMPLETED', cost: 0, aux: true, x: 464, y: 16 },
-    { id: 'commit-rev-demo-01', type: 'CommitProvenanceNode', title: 'rev-demo-01', role: 'provenance', provider: 'commit', model: 'span-3', status: 'COMPLETED', cost: 0, aux: true, x: 464, y: 124 }
+    { id: 'node-design-1', type: 'DESIGN', title: 'Release v1.0.0 Architecture', role: 'planner', provider: 'anthropic', model: 'claude-sonnet-5-6', status: 'COMPLETED', cost: 0.044, memory: ['mem-vault-v2'], x: 134, y: 16 },
+    { id: 'node-impl-2', type: 'IMPLEMENTATION', title: 'OS Keychain Vault v2', role: 'coder', provider: 'gemini', model: 'gemini-2.5-pro', status: 'COMPLETED', cost: 0.031, memory: ['mem-vault-v2'], x: 16, y: 148 },
+    { id: 'node-impl-3', type: 'IMPLEMENTATION', title: 'Swarm Worktree Pool', role: 'coder', provider: 'openai', model: 'gpt-4.1', status: 'RUNNING', cost: 0.028, x: 16, y: 280 },
+    { id: 'node-local-5', type: 'IMPLEMENTATION', title: 'Offline Docs Indexer', role: 'coder', provider: 'ollama', model: 'qwen3-coder', status: 'COMPLETED', cost: 0, worktree: '.matrix/worktrees/docs-idx', x: 252, y: 280 },
+    { id: 'node-rev-4', type: 'REVIEW', title: 'Cross-Impact & DLP Audit', role: 'reviewer', provider: 'openrouter', model: 'deepseek-v4.1', status: 'COMPLETED', cost: 0.014, x: 252, y: 148 },
+    { id: 'mem-vault-v2', type: 'MemoryNode', title: 'Vault v2 Keychain Invariant', role: 'memory', provider: 'memory', model: 'invariant', status: 'COMPLETED', cost: 0, aux: true, x: 464, y: 16 },
+    { id: 'commit-7f3f2bb', type: 'CommitProvenanceNode', title: '7f3f2bb · 142 lines', role: 'provenance', provider: 'commit', model: 'refs/notes', status: 'COMPLETED', cost: 0, aux: true, x: 464, y: 124 }
   ];
   var DAG_EDGES = [
-    { source: 'node-plan-1', target: 'node-route-2', kind: 'SEQUENTIAL' },
-    { source: 'node-route-2', target: 'node-vault-3', kind: 'HOT_SWAP_HANDOFF', reason: '80% daily quota alert' },
-    { source: 'node-route-2', target: 'node-arena-4', kind: 'ARENA_FORK' },
-    { source: 'node-plan-1', target: 'node-dead-5', kind: 'SEQUENTIAL' },
-    { source: 'node-plan-1', target: 'adr-d10-vault', kind: 'MEMORY_ANCHOR' },
-    { source: 'node-plan-1', target: 'commit-rev-demo-01', kind: 'SEQUENTIAL' }
+    { source: 'node-design-1', target: 'node-impl-2', kind: 'SEQUENTIAL' },
+    { source: 'node-impl-2', target: 'node-impl-3', kind: 'SEQUENTIAL' },
+    { source: 'node-impl-2', target: 'node-local-5', kind: 'WORKTREE_FORK' },
+    { source: 'node-design-1', target: 'node-rev-4', kind: 'SEQUENTIAL' },
+    { source: 'node-design-1', target: 'mem-vault-v2', kind: 'MEMORY_ANCHOR' },
+    { source: 'node-design-1', target: 'commit-7f3f2bb', kind: 'PROVENANCE' }
   ];
   var DAG_PROVIDER = {
     anthropic: 'var(--provider-anthropic)',
@@ -287,22 +400,21 @@
       var tx = b.x + DAG_W / 2, ty = b.y;
       var dy = Math.max(44, Math.abs(ty - sy) * 0.5);
       var d = 'M ' + sx + ' ' + sy + ' C ' + sx + ' ' + (sy + dy) + ', ' + tx + ' ' + (ty - dy) + ', ' + tx + ' ' + ty;
-      var isHot = e.kind === 'HOT_SWAP_HANDOFF';
+      var isProv = e.kind === 'PROVENANCE';
       var isMem = e.kind === 'MEMORY_ANCHOR';
-      var isArena = e.kind === 'ARENA_FORK';
-      var stroke = isMem ? 'var(--provider-openrouter)' : isArena ? 'var(--provider-gemini)' : 'var(--mx-line-strong)';
-      if (isHot) {
-        edgeLayer.appendChild(el('path', { d: d, fill: 'none', stroke: 'var(--mx-line-strong)', 'stroke-width': 7, opacity: 0.22 }));
+      var isFork = e.kind === 'WORKTREE_FORK';
+      var stroke = isMem ? 'var(--provider-openrouter)' : isFork ? 'var(--provider-gemini)' : isProv ? 'var(--ring-gold)' : 'var(--mx-line-strong)';
+      if (isProv) {
+        edgeLayer.appendChild(el('path', { d: d, fill: 'none', stroke: 'var(--ring-gold)', 'stroke-width': 5, opacity: 0.14 }));
       }
       edgeLayer.appendChild(el('path', {
         d: d, fill: 'none', stroke: stroke,
-        'stroke-width': isHot ? 2 : 1.6,
-        'stroke-dasharray': isHot ? '6 4' : isMem ? '2 4' : 'none'
+        'stroke-width': isProv ? 2 : 1.6,
+        'stroke-dasharray': isProv ? '6 4' : isMem ? '2 4' : 'none'
       }));
       var mx = (sx + tx) / 2, my = (sy + ty) / 2;
-      if (isHot) {
-        edgeLayer.appendChild(el('circle', { cx: mx, cy: my, r: 9, fill: 'var(--mx-panel)', stroke: 'var(--mx-ink-1)', 'stroke-width': 1.2 }));
-        edgeLayer.appendChild(el('text', { x: mx + 14, y: my + 3, class: 'dag-edge-label' }, 'Hot-Swap ⚡'));
+      if (isProv) {
+        edgeLayer.appendChild(el('text', { x: mx, y: my - 8, class: 'dag-edge-label', 'text-anchor': 'middle' }, 'refs/notes'));
       } else if (isMem) {
         edgeLayer.appendChild(el('circle', { cx: mx - 4, cy: my, r: 3.5, fill: 'var(--provider-openrouter)' }));
         edgeLayer.appendChild(el('circle', { cx: mx + 4, cy: my, r: 3.5, fill: 'var(--mx-ink-1)' }));
@@ -333,7 +445,7 @@
       var st = DAG_STATUS[n.status] || DAG_STATUS.IDLE;
       g.appendChild(el('circle', { cx: n.x + 15, cy: n.y + 17, r: 3, fill: st.color }));
       g.appendChild(el('text', { x: n.x + 23, y: n.y + 20, class: 'dag-node__status', fill: st.color }, st.label));
-      var typeLabel = n.type === 'MemoryADRNode' ? 'MEMORY' : n.type === 'CommitProvenanceNode' ? 'COMMIT' : n.type;
+      var typeLabel = n.type === 'MemoryNode' ? 'MEMORY' : n.type === 'CommitProvenanceNode' ? 'COMMIT' : n.type;
       g.appendChild(el('text', { x: n.x + DAG_W - 12, y: n.y + 20, class: 'dag-node__type', 'text-anchor': 'end' }, typeLabel));
       g.appendChild(el('text', { x: n.x + 14, y: n.y + 42, class: 'dag-node__title' }, n.title));
       g.appendChild(el('text', { x: n.x + 14, y: n.y + 58, class: 'dag-node__sub' }, n.role + ' · ' + n.model));
@@ -346,13 +458,13 @@
       nodeLayer.appendChild(g);
     });
 
-    select(activeId || 'node-vault-3');
+    select(activeId || 'node-impl-3');
   }
 
   function initGraph() {
-    renderDag(document.querySelector('[data-graph]'), document.querySelector('[data-graph-detail]'), 'node-vault-3');
+    renderDag(document.querySelector('[data-graph]'), document.querySelector('[data-graph-detail]'), 'node-impl-3');
     document.querySelectorAll('[data-dag]').forEach(function (root) {
-      renderDag(root.querySelector('[data-dag-svg]'), root.querySelector('[data-dag-detail]'), 'node-vault-3');
+      renderDag(root.querySelector('[data-dag-svg]'), root.querySelector('[data-dag-detail]'), 'node-impl-3');
     });
   }
 
@@ -418,6 +530,7 @@
     initCopy();
     initTabs();
     initReveal();
+    initRingHero();
     initGraph();
     initWorkbench();
     initWbTablist();

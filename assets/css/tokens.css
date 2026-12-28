@@ -29,8 +29,8 @@
   --mx-prov-local: #C8C2A8;
 
   /* Theme switcher swatches (preserve existing appearance) */
-  --mx-swatch-graphite: #6C9BFF;
-  --mx-swatch-mochi: #3B6FD4;
+  --mx-swatch-graphite: #DFBA76;
+  --mx-swatch-mochi: #9A742B;
 
   /* Semantic */
   --mx-ok: #3FB27F;
@@ -61,13 +61,16 @@
   --mx-ink-inverse: #0F1113;
   --mx-accent: #E8ECEF;
   --mx-accent-ink: #0F1113;
-  --mx-focus: #6C9BFF;
+  --mx-gold: #DFBA76;
+  --mx-gold-soft: rgba(223, 186, 118, 0.14);
+  --mx-gold-glow: rgba(223, 186, 118, 0.34);
+  --mx-focus: #DFBA76;
   --mx-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
   --mx-overlay: rgba(8, 10, 12, 0.72);
-  --site-grid-dot: rgba(232, 236, 239, 0.07);
-  --site-glow-a: rgba(108, 155, 255, 0.16);
-  --site-glow-b: rgba(69, 183, 176, 0.12);
-  --site-glow-c: rgba(166, 139, 239, 0.12);
+  --site-grid-dot: rgba(232, 236, 239, 0.06);
+  --site-glow-a: rgba(223, 186, 118, 0.11);
+  --site-glow-b: rgba(108, 155, 255, 0.08);
+  --site-glow-c: rgba(166, 139, 239, 0.09);
   color-scheme: dark;
 }
 
@@ -86,12 +89,15 @@
   --mx-ink-inverse: #FBF8F3;
   --mx-accent: #2B2620;
   --mx-accent-ink: #FBF8F3;
-  --mx-focus: #3B6FD4;
+  --mx-gold: #9A742B;
+  --mx-gold-soft: rgba(154, 116, 43, 0.12);
+  --mx-gold-glow: rgba(154, 116, 43, 0.24);
+  --mx-focus: #9A742B;
   --mx-shadow-float: 0 12px 32px rgba(60, 45, 30, 0.14);
   --mx-overlay: rgba(40, 32, 24, 0.45);
   --site-grid-dot: rgba(43, 38, 32, 0.08);
-  --site-glow-a: rgba(59, 111, 212, 0.1);
-  --site-glow-b: rgba(208, 138, 98, 0.12);
-  --site-glow-c: rgba(166, 139, 239, 0.1);
+  --site-glow-a: rgba(154, 116, 43, 0.08);
+  --site-glow-b: rgba(208, 138, 98, 0.09);
+  --site-glow-c: rgba(166, 139, 239, 0.08);
   color-scheme: light;
 }

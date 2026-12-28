@@ -47,6 +47,7 @@ export function downloadsPage(releasesData) {
       ${assetCards || `<article class="card span-6"><h3>Releases on GitHub</h3><p>Download the latest installers directly from <a href="${latest.releaseUrl}">GitHub Releases</a>.</p></article>`}
     </div>
     ${callout('note', `<strong>Verify your download.</strong> Every release publishes signed checksums in <a href="${latest.checksumsUrl || latest.releaseUrl}">SHA256SUMS.txt</a>. Matrix never sends telemetry — the in-app update notifier only checks this site's static <code>data/releases.json</code> feed (12h cache).`)}
+    ${callout('tip', `<strong>Unsigned installer notes (v1.0.0).</strong> Installers are not yet code-signed: on <strong>Windows</strong> click <em>More info → Run anyway</em> if SmartScreen prompts; on <strong>macOS</strong> run <code>xattr -cr /Applications/Matrix.app</code> or use <em>System Settings → Privacy &amp; Security → Open Anyway</em>; on <strong>Linux</strong> run <code>chmod +x Matrix-${latest.version}.AppImage &amp;&amp; ./Matrix-${latest.version}.AppImage</code> (static FUSE3-compatible runtime).`)}
     ${codeBlock({ title: 'Verify SHA-256 checksum', lang: 'bash', code: `<span class="tok-c"># macOS / Linux</span>
 <span class="tok-f">sha256sum</span> -c SHA256SUMS.txt --ignore-missing
 

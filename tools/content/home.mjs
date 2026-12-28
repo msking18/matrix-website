@@ -25,15 +25,15 @@ export function homePage() {
       </div>
     </div>
     <div class="hero__visual">
-      <div class="graph-card">
-        <div class="graph-card__head">
-          <span class="graph-card__title"><i></i>conversation DAG · matrix-website</span>
-          <span class="graph-card__meta">7 nodes · 6 edges · 2 aux</span>
+      <div class="ring-stage" data-ring-hero>
+        <div class="ring-stage__head">
+          <span class="ring-stage__title"><i></i>control plane · 127.0.0.1:4173</span>
+          <span class="ring-stage__meta">14 adapters · vault v2</span>
         </div>
-        <div class="graph-card__canvas">
-          <svg class="graph-svg" data-graph viewBox="0 0 680 380" role="img" aria-label="Interactive conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+        <div class="ring-stage__canvas">
+          <svg class="ring-svg" data-ring-svg viewBox="0 0 520 400" role="img" aria-label="Interactive Matrix Unifying Ring routing schematic connecting Anthropic, Google Gemini, OpenAI, OpenRouter, and Local runtimes through one governed local control plane."></svg>
         </div>
-        <dl class="graph-card__detail" data-graph-detail aria-live="polite"></dl>
+        <div class="ring-stage__telemetry" data-ring-telemetry aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -174,10 +174,10 @@ export function homePage() {
         <div class="wb-side" role="tablist" aria-label="Workbench views" aria-orientation="vertical">
           <div class="wb-side__label">Workspace</div>
           <button class="wb-nav" type="button" role="tab" id="wb-tab-dag" aria-selected="true" aria-controls="wb-panel-dag" data-wb-target="dag">${icon('workflow')} Graph <span class="wb-nav__count">7</span></button>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-provenance" aria-selected="false" aria-controls="wb-panel-provenance" data-wb-target="provenance">${icon('fingerprint')} Provenance <span class="wb-nav__count">42</span></button>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-finops" aria-selected="false" aria-controls="wb-panel-finops" data-wb-target="finops">${icon('wallet')} Usage <span class="wb-nav__count">$1.84</span></button>
-          <div class="wb-side__label" style="margin-top:10px">Orchestrate</div>
-          <button class="wb-nav" type="button" role="tab" id="wb-tab-agents" aria-selected="false" aria-controls="wb-panel-agents" data-wb-target="agents">${icon('users')} Swarms <span class="wb-nav__count">4</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-swarms" aria-selected="false" aria-controls="wb-panel-swarms" data-wb-target="swarms">${icon('users')} Swarms <span class="wb-nav__count">4</span></button>
+          <div class="wb-side__label" style="margin-top:10px">Operate</div>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-automations" aria-selected="false" aria-controls="wb-panel-automations" data-wb-target="automations">${icon('clock')} Automations <span class="wb-nav__count">3</span></button>
+          <button class="wb-nav" type="button" role="tab" id="wb-tab-provenance" aria-selected="false" aria-controls="wb-panel-provenance" data-wb-target="provenance">${icon('fingerprint')} Provenance &amp; Usage <span class="wb-nav__count">$1.84</span></button>
         </div>
         <div class="wb-main">
           <div class="wb-panel is-active" data-wb-panel="dag" id="wb-panel-dag" role="tabpanel" aria-labelledby="wb-tab-dag">
@@ -187,50 +187,65 @@ export function homePage() {
                 <span class="wb-dag__chip">Topology</span>
                 <span class="wb-dag__legend">
                   <span><i class="wb-dag__swatch wb-dag__swatch--seq"></i>SEQUENTIAL</span>
-                  <span><i class="wb-dag__swatch wb-dag__swatch--hot"></i>HOT_SWAP_HANDOFF</span>
-                  <span><i class="wb-dag__swatch wb-dag__swatch--arena"></i>ARENA_FORK</span>
+                  <span><i class="wb-dag__swatch wb-dag__swatch--arena"></i>WORKTREE_FORK</span>
                   <span><i class="wb-dag__swatch wb-dag__swatch--mem"></i>MEMORY_ANCHOR</span>
+                  <span><i class="wb-dag__swatch wb-dag__swatch--hot"></i>PROVENANCE</span>
                 </span>
               </div>
               <div class="wb-dag__canvas">
-                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="group" aria-label="Conversation DAG of the seeded Matrix workspace: a root planning node branches to a gateway router and a dead-end, the router hot-swaps to an OpenRouter branch and forks a local arena, with memory ADR and commit provenance nodes."></svg>
+                <svg class="wb-dag__svg" data-dag-svg viewBox="0 0 680 380" role="group" aria-label="Interactive Matrix v1.0.0 conversation DAG with Design, OS Keychain Vault v2, Swarm Worktree Pool, Cross-Impact Audit, Offline Docs Indexer, Memory invariant, and Git commit provenance nodes."></svg>
               </div>
               <dl class="wb-dag__detail" data-dag-detail aria-live="polite"></dl>
             </div>
           </div>
-          <div class="wb-panel" data-wb-panel="provenance" id="wb-panel-provenance" role="tabpanel" aria-labelledby="wb-tab-provenance">
-            <div class="wb-panel__head"><h4>Provenance</h4><span>git-native · per-line attribution</span></div>
-            <div class="wb-commit"><code>a3f9c21</code><span>feat: add docs search index</span><em>claude-sonnet-4-5 · $0.42</em></div>
-            <div class="wb-commit"><code>7b2e0d4</code><span>fix: correct TOC scrollspy offset</span><em>gpt-4.1 · $0.18</em></div>
-            <div class="wb-commit"><code>c91d5aa</code><span>docs: provider configuration matrix</span><em>gemini-2.5-flash · $0.11</em></div>
-            <div class="wb-commit"><code>e4f8b07</code><span>chore: regenerate search index</span><em>local/qwen3-coder · $0.00</em></div>
-            <div class="wb-inspector__note" style="margin-top:14px"><strong>matrix blame</strong> resolves any line to its turn, model, prompt hash and approval record.</div>
+          <div class="wb-panel" data-wb-panel="swarms" id="wb-panel-swarms" role="tabpanel" aria-labelledby="wb-tab-swarms">
+            <div class="wb-panel__head"><h4>Swarm Mission Control</h4><span>4 workers · isolated worktrees</span></div>
+            <div class="wb-commit"><code>planner</code><span>Strict coordinator · contract lock active</span><em>claude-sonnet-5-6</em></div>
+            <div class="wb-commit"><code>coder-vault</code><span>OS Keychain Vault v2 · worktree/vault</span><em>gemini-2.5-pro</em></div>
+            <div class="wb-commit"><code>coder-ui</code><span>Approval card polish · worktree/ui</span><em>gpt-4.1</em></div>
+            <div class="wb-commit"><code>reviewer</code><span>Cross-impact &amp; DLP audit · read-only</span><em>openrouter/deepseek-v4.1</em></div>
+            <div class="wb-bars" style="margin-top:14px">
+              <div class="wb-bar"><div class="wb-bar__top"><span>Shared Swarm Token Budget</span><span>42,600 / 120,000 tok · 35%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:35%;--pc:var(--ring-gold)"></div></div></div>
+            </div>
+            <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Workers run in serialized git worktrees and can never exceed their parent’s tool scope.</div>
           </div>
-          <div class="wb-panel" data-wb-panel="finops" id="wb-panel-finops" role="tabpanel" aria-labelledby="wb-tab-finops">
-            <div class="wb-panel__head"><h4>Usage &amp; FinOps</h4><span>workspace budget · $10.00</span></div>
-            <div class="wb-bars">
+          <div class="wb-panel" data-wb-panel="automations" id="wb-panel-automations" role="tabpanel" aria-labelledby="wb-tab-automations">
+            <div class="wb-panel__head"><h4>Automations Studio</h4><span>3 workflows · unattended fail-closed</span></div>
+            <div class="wb-auto-list">
+              <div class="wb-auto-row">
+                <div><strong>Nightly Security &amp; DLP Audit</strong><div class="wb-auto-meta"><span>CRON · 02:00 UTC</span><span>thinking: high</span><span>Tier 2 container</span></div></div>
+                <span class="wb-auto-badge">Active</span>
+              </div>
+              <div class="wb-auto-row">
+                <div><strong>PR Provenance &amp; Cost Digest</strong><div class="wb-auto-meta"><span>WEBHOOK · push</span><span>thinking: medium</span><span>Continue in Chat</span></div></div>
+                <span class="wb-auto-badge">Verified</span>
+              </div>
+              <div class="wb-auto-row">
+                <div><strong>Dependency &amp; Build Gate</strong><div class="wb-auto-meta"><span>MANUAL · shell + agent</span><span>thinking: low</span><span>$0.04 last run</span></div></div>
+                <span class="wb-auto-badge">Ready</span>
+              </div>
+            </div>
+            <div class="wb-inspector__note" style="margin-top:14px"><strong>Thread handoff.</strong> Any automation run opens directly into chat with full tool transcript and step outputs.</div>
+          </div>
+          <div class="wb-panel" data-wb-panel="provenance" id="wb-panel-provenance" role="tabpanel" aria-labelledby="wb-tab-provenance">
+            <div class="wb-panel__head"><h4>Provenance &amp; Usage</h4><span>refs/notes/matrix · $1.84 / $10.00</span></div>
+            <div class="wb-commit"><code>7f3f2bb</code><span>fix(models): restore Anthropic 5.x catalog</span><em>claude-sonnet-5-6 · $0.42</em></div>
+            <div class="wb-commit"><code>e03bfe2</code><span>fix(desktop): Quick Chat approvals &amp; hub</span><em>gemini-2.5-pro · $0.31</em></div>
+            <div class="wb-commit"><code>ca5011b</code><span>feat(vault): write-only Replace Key flow</span><em>gpt-4.1 · $0.18</em></div>
+            <div class="wb-commit"><code>a2a89a8</code><span>fix(packaging): static AppImage 1.0.3</span><em>ollama/qwen3-coder · $0.00</em></div>
+            <div class="wb-bars" style="margin-top:14px">
               <div class="wb-bar"><div class="wb-bar__top"><span>Anthropic · Claude</span><span>$0.94 · 51%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:51%;--pc:var(--provider-anthropic)"></div></div></div>
               <div class="wb-bar"><div class="wb-bar__top"><span>OpenAI · GPT</span><span>$0.46 · 25%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:25%;--pc:var(--provider-openai)"></div></div></div>
               <div class="wb-bar"><div class="wb-bar__top"><span>Google · Gemini</span><span>$0.31 · 17%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:17%;--pc:var(--provider-gemini)"></div></div></div>
               <div class="wb-bar"><div class="wb-bar__top"><span>OpenRouter</span><span>$0.13 · 7%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:7%;--pc:var(--provider-openrouter)"></div></div></div>
-              <div class="wb-bar"><div class="wb-bar__top"><span>Local</span><span>$0.00 · 0%</span></div><div class="wb-bar__track"><div class="wb-bar__fill" style="width:1%;--pc:var(--provider-local)"></div></div></div>
             </div>
-            <div class="wb-inspector__note" style="margin-top:16px"><strong>18.4% of budget used.</strong> Per-turn and per-agent caps are enforced before a request is dispatched.</div>
-          </div>
-          <div class="wb-panel" data-wb-panel="agents" id="wb-panel-agents" role="tabpanel" aria-labelledby="wb-tab-agents">
-            <div class="wb-panel__head"><h4>Swarms &amp; Roles</h4><span>4 active workers</span></div>
-            <div class="wb-commit"><code>planner</code><span>Read-only planning · decomposes tasks</span><em>claude-sonnet-4-5</em></div>
-            <div class="wb-commit"><code>coder</code><span>Implementation · edit, write, shell</span><em>gemini-2.5-flash</em></div>
-            <div class="wb-commit"><code>reviewer</code><span>Verification · diff, tests</span><em>gpt-4.1</em></div>
-            <div class="wb-commit"><code>docs-audit</code><span>Sub-agent · scoped to docs/</span><em>openrouter/auto</em></div>
-            <div class="wb-inspector__note" style="margin-top:14px"><strong>Inherited permissions.</strong> Sub-agents can never exceed the tool scope granted to their parent.</div>
           </div>
         </div>
         <aside class="wb-inspector" aria-label="Workspace inspector">
           <h5>Workspace</h5>
-          <div class="wb-inspector__row"><span>Branch</span><span>feat/docs-search</span></div>
-          <div class="wb-inspector__row"><span>Sandbox</span><span>tier 1</span></div>
-          <div class="wb-inspector__row"><span>Approval</span><span>on-write</span></div>
+          <div class="wb-inspector__row"><span>Branch</span><span>master</span></div>
+          <div class="wb-inspector__row"><span>Sandbox</span><span>tier 1 / tier 2</span></div>
+          <div class="wb-inspector__row"><span>Vault</span><span>OS keychain v2</span></div>
           <div class="wb-inspector__row"><span>Budget</span><span>$1.84 / $10.00</span></div>
           <div class="wb-inspector__row"><span>Memory</span><span>128 nodes</span></div>
           <div class="wb-inspector__row"><span>Telemetry</span><span>off</span></div>

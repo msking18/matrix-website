@@ -26,15 +26,20 @@
   --text-primary: var(--mx-ink-1);
   --text-secondary: var(--mx-ink-2);
   /* Slightly stronger than --mx-ink-3 so small meta text meets WCAG AA in every theme */
-  --text-tertiary: color-mix(in srgb, var(--mx-ink-3) 62%, var(--mx-ink-2));
+  --text-tertiary: color-mix(in srgb, var(--mx-ink-3) 35%, var(--mx-ink-2));
   --text-inverse: var(--mx-ink-inverse);
 
   /* Primary action — ink-like, per the Matrix design system */
   --accent: var(--mx-accent);
-  --accent-hover: color-mix(in srgb, var(--mx-accent) 86%, var(--mx-focus));
+  --accent-hover: color-mix(in srgb, var(--mx-accent) 78%, var(--mx-gold));
   --accent-contrast: var(--mx-accent-ink);
   --accent-muted: color-mix(in srgb, var(--mx-accent) 10%, transparent);
-  --accent-glow: color-mix(in srgb, var(--mx-focus) 42%, transparent);
+  --accent-glow: color-mix(in srgb, var(--mx-gold) 36%, transparent);
+
+  /* Signature brand ring — Warm Gold */
+  --ring-gold: var(--mx-gold);
+  --ring-gold-soft: var(--mx-gold-soft);
+  --ring-gold-glow: var(--mx-gold-glow);
 
   /* Highlight — interactive and attention color (theme focus color) */
   --highlight: var(--mx-focus);
