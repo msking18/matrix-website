@@ -3,42 +3,53 @@
     {
       "version": "1.0.0",
       "tag": "v1.0.0",
-      "publishedAt": "2026-12-28T00:00:00Z",
-      "headline": "Matrix v1.0.0 — General Availability",
+      "publishedAt": "2026-12-29T07:42:14Z",
+      "headline": "Matrix v1.0.0",
       "highlights": [
-        "14 provider adapters with non-chat/media-gen filtering, OpenRouter reasoning_details replay, and Mistral message normalization",
-        "OS Keychain Vault v2 (Windows DPAPI, macOS Keychain, Linux libsecret) with automatic zero-data-loss migration from v1",
-        "Self-contained desktop installers for Windows, macOS, and Linux bundling a SHA256-verified Node 24 runtime",
-        "Conversation DAG, parallel Swarm Mission Control, and Automations Studio with thinking-level controls",
-        "Zero-dependency release notifier, What's New modal, pre-upgrade global.db backups with staged rollback, and DLP-scrubbed bug reporting"
+        "**14 Provider Adapters:** Anthropic, Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, xAI, Mistral, Together, Cerebras, Ollama, LM Studio, llama.cpp, and vLLM — with non-chat/media-gen discovery filtering, OpenRouter `reasoning_details` replay, live pricing catalog sync, and Mistral message normalization.",
+        "**OS Keychain Vault v2:** Cross-process encrypted key storage backed by Windows DPAPI, macOS Login Keychain (`security`), and Linux `libsecret` (with a warned `0600` keyfile fallback on headless systems), plus write-only **Replace Key** rotation and automatic zero-data-loss migration from v1.",
+        "**Self-Contained Desktop Installers & Bundled CLI:** Windows NSIS, macOS Apple Silicon & Intel DMGs, and Linux static AppImage (`toolset 1.0.3`), each bundling a SHA-256 verified Node `24.13.1` runtime, all 7 hardened Electron Fuses, and the `matrix` CLI under `resources/app/cli/`.",
+        "**Conversation DAG, Quick Chat & Swarm Mission Control:** Branch, rewind, compare approaches, run isolated Quick Chats, delegate scoped sub-agents, and coordinate parallel workers with file leases and worktree merges.",
+        "**Automations Studio:** Manual, scheduled (`CRON_TZ`), and inbound webhook workflows with per-step thinking-level overrides, `Continue in Chat` handoff, and fail-closed unattended sandboxing.",
+        "**Tiered Sandboxing, DLP & Provenance:** Tier 1 kernel / workspace-write and Tier 2 container isolation, approval gates, bidirectional DLP firewall, `domain-guard` vault protection, Git-native per-line attribution (`refs/notes/matrix`), and FinOps cost/cache analytics.",
+        "**Updates, Rollback & Diagnostics:** Zero-dependency update notifier (`releases.json` + GitHub Releases fallback, 12h cache, no telemetry), automatic pre-upgrade `global.db` backups (retains last 5) with staged rollback, and DLP-scrubbed diagnostic bundles with recent-error capture.",
+        "**Platform API, MCP Server & SDK:** Loopback control plane (`127.0.0.1:4173`) with `/api/v1` OpenAPI specs, Matrix-as-MCP-Server, `@matrix/sdk`, and two-tier plugin system.",
+        "**Windows:** Click **More info → Run anyway** if SmartScreen prompts.",
+        "**macOS:** Run `xattr -cr /Applications/Matrix.app` (or use **System Settings → Privacy & Security → Open Anyway**).",
+        "**Linux:** Run `chmod +x Matrix-1.0.0.AppImage && ./Matrix-1.0.0.AppImage`.",
+        "**Website & Docs:** https://matrix-website-4s7.pages.dev"
       ],
       "breakingChanges": [],
       "releaseUrl": "https://github.com/msking18/matrix/releases/tag/v1.0.0",
       "checksumsUrl": "https://github.com/msking18/matrix/releases/download/v1.0.0/SHA256SUMS.txt",
       "assets": [
         {
-          "platform": "win32",
-          "arch": "x64",
-          "filename": "Matrix-1.0.0-win-x64.exe",
-          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-win-x64.exe"
-        },
-        {
           "platform": "darwin",
           "arch": "arm64",
           "filename": "Matrix-1.0.0-arm64.dmg",
-          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-arm64.dmg"
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-arm64.dmg",
+          "sizeBytes": 165695758
         },
         {
-          "platform": "darwin",
+          "platform": "win32",
           "arch": "x64",
-          "filename": "Matrix-1.0.0.dmg",
-          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0.dmg"
+          "filename": "Matrix-1.0.0-win-x64.exe",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0-win-x64.exe",
+          "sizeBytes": 147552896
         },
         {
           "platform": "linux",
-          "arch": "x64",
+          "arch": "any",
           "filename": "Matrix-1.0.0.AppImage",
-          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0.AppImage"
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0.AppImage",
+          "sizeBytes": 162556197
+        },
+        {
+          "platform": "darwin",
+          "arch": "any",
+          "filename": "Matrix-1.0.0.dmg",
+          "url": "https://github.com/msking18/matrix/releases/download/v1.0.0/Matrix-1.0.0.dmg",
+          "sizeBytes": 170908643
         }
       ]
     }
