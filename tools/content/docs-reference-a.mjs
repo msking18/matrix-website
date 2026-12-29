@@ -31,8 +31,8 @@ ${codeBlock({ title: 'client.ts', lang: 'ts', code: `<span class="tok-k">import<
 ${table(
   ['Method', 'HTTP endpoint', 'Scope'],
   [
-    ['<code>getHealth()</code>', '<code>GET /api/v1/health</code>', '—'],
-    ['<code>getOpenApiSpec()</code>', '<code>GET /api/v1/openapi.json</code>', '—'],
+    ['<code>getHealth()</code>', '<code>GET /api/v1/health</code>', 'none'],
+    ['<code>getOpenApiSpec()</code>', '<code>GET /api/v1/openapi.json</code>', 'none'],
     ['<code>listWorkspaces()</code>', '<code>GET /api/v1/workspaces</code>', '<code>workspaces:read</code>'],
     ['<code>listNodes(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/nodes</code>', '<code>turns:read</code>'],
     ['<code>createNode(workspaceId, input)</code>', '<code>POST /api/v1/workspaces/:id/nodes</code>', '<code>turns:write</code>'],
@@ -48,7 +48,7 @@ ${table(
     ['<code>listApprovals(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/approvals</code>', '<code>turns:read</code>'],
     ['<code>resolveApproval(workspaceId, approvalId, decision)</code>', '<code>POST /api/v1/workspaces/:id/approvals/:approvalId/resolve</code>', '<code>approvals:resolve</code>'],
     ['<code>getFinOps(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/finops</code>', '<code>finops:read</code>'],
-    ['<code>getHardware()</code>', '<code>GET /api/v1/hardware</code>', '—'],
+    ['<code>getHardware()</code>', '<code>GET /api/v1/hardware</code>', 'none'],
     ['<code>getProvenanceTreemap(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/provenance/treemap</code>', '<code>provenance:read</code>'],
     ['<code>getProvenanceBlame(workspaceId, file, range)</code>', '<code>GET /api/v1/workspaces/:id/provenance/blame</code>', '<code>provenance:read</code>'],
     ['<code>listMcpServers(workspaceId)</code>', '<code>GET /api/v1/workspaces/:id/mcp/servers</code>', '<code>mcp:invoke</code>'],
@@ -98,12 +98,12 @@ ${table(
     ['<code>lastEventId</code>', 'Header <code>last-event-id</code>', 'Resume an SSE stream after a reconnect.'],
   ]
 )}
-${codeBlock({ title: 'events.ts', lang: 'ts', code: `<span class="tok-c">// SSE — async generator</span>
+${codeBlock({ title: 'events.ts', lang: 'ts', code: `<span class="tok-c">// SSE (async generator)</span>
 <span class="tok-k">for await</span> (<span class="tok-k">const</span> event <span class="tok-k">of</span> client.<span class="tok-f">subscribeEventsSse</span>({ topics: [<span class="tok-s">'*'</span>] })) {
   <span class="tok-f">handle</span>(event);
 }
 
-<span class="tok-c">// WebSocket — callback</span>
+<span class="tok-c">// WebSocket (callback)</span>
 <span class="tok-k">const</span> ws = client.<span class="tok-f">connectEventsWs</span>(
   { workspaceId: workspace.id },
   (event) =&gt; console.<span class="tok-f">log</span>(event.topic, event.type),
@@ -127,7 +127,7 @@ ${table(
     ['<code>401</code>', 'Missing or invalid token.'],
     ['<code>403</code>', 'Token lacks the required scope, or the workspace policy denies the action.'],
     ['<code>404</code>', 'Workspace, turn, task, swarm or approval not found.'],
-    ['<code>409</code>', 'Conflict — for example a swarm in a conflicting state.'],
+    ['<code>409</code>', 'Conflict, such as a swarm in a conflicting state.'],
     ['<code>429</code>', 'Rate limited or budget exhausted.'],
   ]
 )}

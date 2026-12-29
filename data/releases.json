@@ -6,7 +6,7 @@
       "publishedAt": "2026-12-29T07:42:14Z",
       "headline": "Matrix v1.0.0",
       "highlights": [
-        "**14 Provider Adapters:** Anthropic, Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, xAI, Mistral, Together, Cerebras, Ollama, LM Studio, llama.cpp, and vLLM — with non-chat/media-gen discovery filtering, OpenRouter `reasoning_details` replay, live pricing catalog sync, and Mistral message normalization.",
+        "**14 Provider Adapters:** Anthropic, Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, xAI, Mistral, Together, Cerebras, Ollama, LM Studio, llama.cpp, and vLLM, with non-chat/media-gen discovery filtering, OpenRouter `reasoning_details` replay, live pricing catalog sync, and Mistral message normalization.",
         "**OS Keychain Vault v2:** Cross-process encrypted key storage backed by Windows DPAPI, macOS Login Keychain (`security`), and Linux `libsecret` (with a warned `0600` keyfile fallback on headless systems), plus write-only **Replace Key** rotation and automatic zero-data-loss migration from v1.",
         "**Self-Contained Desktop Installers & Bundled CLI:** Windows NSIS, macOS Apple Silicon & Intel DMGs, and Linux static AppImage (`toolset 1.0.3`), each bundling a SHA-256 verified Node `24.13.1` runtime, all 7 hardened Electron Fuses, and the `matrix` CLI under `resources/app/cli/`.",
         "**Conversation DAG, Quick Chat & Swarm Mission Control:** Branch, rewind, compare approaches, run isolated Quick Chats, delegate scoped sub-agents, and coordinate parallel workers with file leases and worktree merges.",

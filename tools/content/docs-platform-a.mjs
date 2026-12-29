@@ -44,7 +44,7 @@ ${tabs('provider-keys', [
   { label: 'List', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> keys list` }) },
   { label: 'Remove', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix</span> keys remove &lt;key-id&gt;` }) },
 ])}
-<p>Each key has a provider, a label and an id. Multiple keys per provider are supported — for example a work key and a personal key — and the vault UI shows which one is active.</p>
+<p>Each key has a provider, a label, and an id. You can store multiple keys per provider (such as a work key and a personal key), and the vault UI shows which one is active.</p>
 ${callout('tip', 'You can also manage keys in the desktop workbench under <strong>Vault</strong>. The vault is encrypted at rest and unlocked for the current session.')}
 
 <h2 id="discovering-models">Discovering models</h2>
@@ -67,9 +67,9 @@ ${table(
 <h2 id="routing">Model routing</h2>
 <p>Routing is configured in settings. There are three layers, applied in order:</p>
 <ol>
-  <li><strong>Orchestrator and sub-agent defaults</strong> — <code>orchestration.orchestrator</code> and <code>orchestration.subAgent</code>.</li>
-  <li><strong>Role defaults</strong> — <code>defaultRoles.planner</code>, <code>defaultRoles.coder</code> and <code>defaultRoles.reviewer</code>.</li>
-  <li><strong>Role overrides</strong> — <code>orchestration.roleOverrides</code>, which take precedence when set.</li>
+  <li><strong>Orchestrator and sub-agent defaults:</strong> <code>orchestration.orchestrator</code> and <code>orchestration.subAgent</code>.</li>
+  <li><strong>Role defaults:</strong> <code>defaultRoles.planner</code>, <code>defaultRoles.coder</code>, and <code>defaultRoles.reviewer</code>.</li>
+  <li><strong>Role overrides:</strong> <code>orchestration.roleOverrides</code>, which take precedence when set.</li>
 </ol>
 ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># inspect current routing</span>
 <span class="tok-f">matrix</span> config get orchestration.orchestrator
@@ -146,7 +146,7 @@ ${table(
     badges: ['implemented'],
     body: `
 <h2 id="agents">Agents</h2>
-<p>An agent definition combines a role, a model configuration, instructions and a tool scope. Matrix has three core execution roles — <code>planner</code>, <code>coder</code> and <code>reviewer</code> — plus the <code>orchestrator</code> and the default <code>subAgent</code>.</p>
+<p>An agent definition combines a role, a model configuration, instructions, and a tool scope. Matrix has three core execution roles (<code>planner</code>, <code>coder</code>, and <code>reviewer</code>) plus the <code>orchestrator</code> and the default <code>subAgent</code>.</p>
 ${table(
   ['Role', 'Typical job', 'Default model', 'Typical tools'],
   [
@@ -169,7 +169,7 @@ ${table(
   ]
 )}
 <ul>
-  <li>File names must match <code>^[a-z0-9-]+$</code> — lowercase letters, digits and hyphens.</li>
+  <li>File names must match <code>^[a-z0-9-]+$</code> (lowercase letters, digits, and hyphens).</li>
   <li>Rules are plain Markdown. Keep each rule focused; smaller files are easier to enable, disable and review.</li>
   <li>Workspace rules can be disabled per project in <code>.matrix/workspace-settings.json</code> via <code>disabledRules</code>.</li>
   <li>Plugin-provided and legacy root rule files are read-only in the rules manager.</li>
@@ -227,11 +227,11 @@ ${table(
 ${table(
   ['Tier', 'Setting value', 'Boundary'],
   [
-    ['Tier 1 — workspace-write', '<code>TIER1_KERNEL</code> (default)', 'File writes are confined to the workspace. Shell commands are mediated and checked against protected paths and approved prefixes.'],
-    ['Tier 2 — container', '<code>TIER2_CONTAINER</code>', 'Execution runs inside an isolated container. Requires Docker. Host writes are not permitted from inside the container.'],
+    ['Tier 1 (workspace-write)', '<code>TIER1_KERNEL</code> (default)', 'File writes are confined to the workspace. Shell commands are mediated and checked against protected paths and approved prefixes.'],
+    ['Tier 2 (container)', '<code>TIER2_CONTAINER</code>', 'Execution runs inside an isolated container. Requires Docker. Host writes are not permitted from inside the container.'],
   ]
 )}
-${callout('warn', '<strong>Fail closed.</strong> If the requested sandbox cannot be established — for example Docker is unavailable for Tier 2 — the tool call is refused rather than run on the host.')}
+${callout('warn', '<strong>Fail closed.</strong> If the requested sandbox cannot start (for example, Docker is unavailable for Tier 2), the tool call is refused instead of running on the host.')}
 
 <h2 id="approvals">Approval policies</h2>
 <p>Workspace permissions are stored in <code>.matrix/workspace-settings.json</code>. Each capability has a mode: <code>allow</code>, <code>ask</code> or <code>deny</code>.</p>
@@ -255,7 +255,7 @@ ${table(
   ]
 )}
 <p>For headless runs, the CLI accepts <code>--permission-mode read-only|supervised|autonomous</code>, plus <code>--allow-tool</code> and <code>--yes</code> for non-interactive approval.</p>
-<p>Shell commands whose prefix appears in <code>approvedShellPrefixes</code> (for example <code>git status</code>, <code>npm test</code>, <code>pytest</code>) can run without prompting. Protected paths and commands — such as <code>.git/hooks</code>, <code>.git/config</code> and Matrix’s own vault — are always refused.</p>
+<p>Shell commands whose prefix appears in <code>approvedShellPrefixes</code> (for example <code>git status</code>, <code>npm test</code>, <code>pytest</code>) can run without prompting. Protected paths and commands such as <code>.git/hooks</code>, <code>.git/config</code>, and Matrix’s own vault are always refused.</p>
 
 <h2 id="folders">Included, excluded and external folders</h2>
 <p>Workspace folder configuration controls what agents can see:</p>

@@ -74,7 +74,7 @@ export function logoMark(size = 28) {
 }
 
 export function head({ title, description, base = '', extraCss = [], extraHead = '' }) {
-  const fullTitle = title === 'Matrix' ? 'Matrix — The local-first agent harness' : `${title} · Matrix`;
+  const fullTitle = title === 'Matrix' ? 'Matrix | Local-first agent harness' : `${title} · Matrix`;
   return `<!doctype html>
 <html lang="en" data-theme="graphite">
 <head>

@@ -11,7 +11,7 @@ export function homePage() {
         <span class="line">Every model.</span>
         <span class="line gradient-text">Full provenance.</span>
       </h1>
-      <p class="hero__lede">Matrix is the <strong>local-first control plane for agentic coding</strong>. Route work across Anthropic, Gemini, OpenAI, OpenRouter, local models and more inside one governed runtime — with sandboxed execution, persistent memory, and git-native provenance for every line changed.</p>
+      <p class="hero__lede">Matrix is a <strong>local-first control plane for agentic coding</strong>. Route work across Anthropic, Gemini, OpenAI, OpenRouter, and local models inside one governed runtime, with sandboxed execution, persistent memory, and git-native provenance for every line changed.</p>
       <div class="btn-row hero__cta">
         <a class="btn btn--primary btn--lg" href="downloads.html">Download v1.0.0 ${icon('arrow')}</a>
         <a class="btn btn--secondary btn--lg" href="architecture.html">${icon('layers')} Explore the architecture</a>
@@ -57,8 +57,8 @@ export function homePage() {
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Why Matrix exists</span>
-      <h2>Agentic coding is powerful. Unmanaged, it is also opaque.</h2>
-      <p>Every serious team hits the same three walls. Matrix was built to remove them — without asking you to hand your codebase to another cloud.</p>
+      <h2>Run coding agents without losing visibility.</h2>
+      <p>Most teams run into the same three problems as soon as agents touch real repositories. Matrix solves them locally, without sending your codebase through another hosted service.</p>
     </div>
     <div class="bento">
       <article class="card card--hover span-2 reveal">
@@ -76,7 +76,7 @@ export function homePage() {
       <article class="card card--hover span-2 reveal">
         <div class="card__icon">${icon('fingerprint')}</div>
         <h3>Unverifiable changes</h3>
-        <p>When an agent edits forty files, “the model did it” is not an audit trail. Matrix records model, prompt hash, cost and approval against every changed line in git.</p>
+        <p>When an agent edits forty files, you need a real audit trail. Matrix records the model, prompt hash, cost, and approval state against every changed line in git.</p>
         <div class="card__meta">${badge('implemented', 'Implemented')}</div>
       </article>
     </div>
@@ -87,8 +87,8 @@ export function homePage() {
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">The platform</span>
-      <h2>Everything an agent needs. Everything you need to trust it.</h2>
-      <p>Matrix is not a chat wrapper. It is a full runtime: orchestration, tools, sandboxes, memory, governance and observability — designed as one system.</p>
+      <h2>One runtime for orchestration, sandboxing, and auditability.</h2>
+      <p>Orchestration, tools, sandboxes, memory, governance, and observability share a single local runtime and data model.</p>
     </div>
     <div class="bento">
       <article class="card card--hover span-3 reveal">
@@ -128,13 +128,13 @@ export function homePage() {
       <article class="card card--hover span-2 reveal">
         <div class="card__icon">${icon('fingerprint')}</div>
         <h3>Git-native provenance</h3>
-        <p>Every changed line is attributed to a model, a prompt hash and a cost. Ask <code>matrix blame</code> who wrote a line — and why.</p>
+        <p>Every changed line is attributed to a model, prompt hash, and cost. Run <code>matrix blame</code> to see what wrote a line and which turn produced it.</p>
         <a class="card__link" href="docs/provenance.html">Provenance documentation ${icon('arrow')}</a>
       </article>
       <article class="card card--hover span-3 reveal">
         <div class="card__icon">${icon('lock')}</div>
         <h3>Governance built in</h3>
-        <p>Scoped API tokens, approval gates, DLP scanning, secret vaulting, webhook notifications and an append-only audit log — all local to your machine.</p>
+        <p>Scoped API tokens, approval gates, DLP scanning, OS keychain vaulting, webhooks, and an append-only audit log all run locally on your machine.</p>
         <div class="feature-rows">
           <div class="feature-row">${icon('check')}<span>18 granular permission scopes for API tokens and plugins</span></div>
           <div class="feature-row">${icon('check')}<span>Approval policies for shell, writes and network access</span></div>
@@ -161,13 +161,13 @@ export function homePage() {
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">The workbench</span>
-      <h2>Watch the run, not just the answer.</h2>
-      <p>The Matrix desktop workbench makes the agent runtime legible: the conversation DAG, the provenance trail and the cost ledger are first-class views — not logs you grep afterwards.</p>
+      <h2>Inspect the run as it happens.</h2>
+      <p>The desktop workbench surfaces the conversation DAG, swarm workers, provenance trail, and cost ledger directly alongside your chat session.</p>
     </div>
     <div class="workbench reveal" data-workbench>
       <div class="workbench__bar">
         <span class="code-block__dots"><i></i><i></i><i></i></span>
-        <span class="workbench__title">Matrix — matrix-website</span>
+        <span class="workbench__title">Matrix · matrix-website</span>
         <span class="workbench__bar-right"><span class="status-dot"></span>control plane · 127.0.0.1:4173</span>
       </div>
       <div class="workbench__body">
@@ -311,7 +311,7 @@ export function homePage() {
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Who it is for</span>
-      <h2>Built for people who ship code with agents — and answer for it.</h2>
+      <h2>Built for engineers who ship agent-written code.</h2>
     </div>
     <div class="persona-grid">
       <article class="persona reveal">
@@ -330,7 +330,7 @@ export function homePage() {
         <div class="persona__icon">${icon('scale')}</div>
         <span class="persona__tag">Regulated engineering</span>
         <h3>Prove who changed what, and why</h3>
-        <p>Per-line provenance, approval records, DLP scanning and an append-only audit log — all stored locally, exportable on demand.</p>
+        <p>Per-line provenance, approval records, DLP scanning, and an append-only audit log stay on disk and export cleanly for review.</p>
       </article>
       <article class="persona reveal">
         <div class="persona__icon">${icon('code')}</div>
@@ -346,14 +346,14 @@ export function homePage() {
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">How it compares</span>
-      <h2>Not another wrapper. Not just a gateway.</h2>
-      <p>Most tools solve one slice: a chat UI, a proxy, a cost dashboard. Matrix is the harness that connects them under one local runtime.</p>
+      <h2>How Matrix compares across the stack.</h2>
+      <p>Existing tools usually cover a single layer: an editor chat panel, an API proxy, or a spend dashboard. Matrix combines orchestration, sandboxing, and accounting in one local runtime.</p>
     </div>
     <div class="reveal">
       ${table(
         ['Capability', 'Matrix', 'IDE agent', 'Model gateway', 'Fleet wrappers'],
         [
-          ['Multi-provider routing', '<span class="yes">Yes — 14 adapters</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
+          ['Multi-provider routing', '<span class="yes">Yes (14 adapters)</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
           ['Conversation DAG &amp; branching', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="partial">Limited</span>'],
           ['Sandboxed execution tiers', '<span class="yes">Tier 1 + Tier 2</span>', '<span class="partial">Editor-scoped</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
           ['Per-line provenance in git', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="no">No</span>'],
@@ -384,7 +384,7 @@ export function homePage() {
 `;
   return {
     title: 'Matrix',
-    description: 'Matrix is the local-first control plane for multi-model agentic coding — one harness across Anthropic, Gemini, OpenAI, OpenRouter and local models, with sandboxed execution, persistent memory and git-native provenance.',
+    description: 'Matrix is a local-first control plane for multi-model agentic coding. One harness across Anthropic, Gemini, OpenAI, OpenRouter, and local models with sandboxed execution, persistent memory, and git-native provenance.',
     active: 'home',
     body,
   };

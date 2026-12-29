@@ -18,13 +18,13 @@ export function comparePage() {
       ${table(
         ['Capability', 'Matrix', 'IDE agent', 'Model gateway', 'Fleet wrappers'],
         [
-          ['Multi-provider routing', '<span class="yes">Yes — 14 adapters</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
+          ['Multi-provider routing', '<span class="yes">Yes (14 adapters)</span>', '<span class="partial">Usually 1–2</span>', '<span class="yes">Yes</span>', '<span class="partial">Varies</span>'],
           ['Conversation DAG &amp; branching', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="partial">Limited</span>'],
           ['Parallel sub-agents', '<span class="yes">Yes, scoped</span>', '<span class="partial">Task runners</span>', '<span class="no">No</span>', '<span class="yes">Yes</span>'],
           ['Swarm coordination &amp; conflict resolution', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
           ['Sandboxed execution tiers', '<span class="yes">Tier 1 + Tier 2</span>', '<span class="partial">Editor-scoped</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
           ['Approval policies', '<span class="yes">Shell · write · network</span>', '<span class="partial">Per-action prompts</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
-          ['Per-line provenance in git', '<span class="yes">Yes — git notes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="no">No</span>'],
+          ['Per-line provenance in git', '<span class="yes">Yes (git notes)</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="no">No</span>'],
           ['Persistent memory graph', '<span class="yes">Yes</span>', '<span class="partial">Session rules</span>', '<span class="no">No</span>', '<span class="partial">Varies</span>'],
           ['Dead-end tracking', '<span class="yes">Yes</span>', '<span class="no">No</span>', '<span class="no">No</span>', '<span class="no">No</span>'],
           ['Budget enforcement before dispatch', '<span class="yes">Workspace · agent · turn</span>', '<span class="no">No</span>', '<span class="partial">Account limits</span>', '<span class="partial">Varies</span>'],
@@ -82,7 +82,7 @@ export function comparePage() {
       </article>
       <article class="card span-3">
         <h3>Not a model vendor</h3>
-        <p>Matrix does not train or serve foundation models. It is the harness around them — which is exactly why it can stay neutral across providers.</p>
+        <p>Matrix does not train or serve foundation models. It is the local harness around them, so it stays neutral across providers.</p>
       </article>
       <article class="card span-3">
         <h3>Not a code review replacement</h3>
@@ -99,8 +99,8 @@ export function comparePage() {
 <section class="section section-divider">
   <div class="container">
     <div class="cta-band">
-      <h2>Evaluate it against your own workflow.</h2>
-      <p>Install the CLI, point it at a repository, and compare the run — not the marketing.</p>
+      <h2>Test it on a real repository.</h2>
+      <p>Install the CLI, point it at a workspace, and judge the workflow on an actual task.</p>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href="docs/installation.html">Install Matrix ${icon('arrow')}</a>
         <a class="btn btn--secondary btn--lg" href="docs/workflows.html">See workflows</a>
@@ -111,7 +111,7 @@ export function comparePage() {
 `;
   return {
     title: 'Compare',
-    description: 'How Matrix compares with IDE agents, model gateways and fleet wrappers — and where it fits alongside the tools you already use.',
+    description: 'How Matrix compares with IDE agents, model gateways, and fleet wrappers, and where it fits alongside existing tools.',
     active: 'compare',
     body,
   };

@@ -18,8 +18,8 @@ export function featuresPage() {
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Features</span>
-      <h2>One runtime for the whole agentic loop.</h2>
-      <p>Matrix covers the full lifecycle of an agent run — planning, delegation, execution, memory, verification and accounting — so you stop stitching together five tools and a prayer.</p>
+      <h2>One runtime for the full agent loop.</h2>
+      <p>Matrix handles planning, delegation, tool execution, memory, verification, and cost tracking in one local runtime.</p>
     </div>
     <div class="btn-row">
       <a class="btn btn--primary" href="docs/index.html">Read the docs ${icon('arrow')}</a>
@@ -32,16 +32,16 @@ export function featuresPage() {
   ${featureBlock({
     id: 'dag',
     eyebrow: 'Orchestration',
-    title: 'Conversations are graphs, not transcripts.',
-    text: 'Every turn is a node. Branch from any point to explore an alternative, rewind without losing the original path, and merge the result you trust. Sub-agents run as child branches with their own model and tool scope.',
+    title: 'Graph-based conversations with branching and checkpoints.',
+    text: 'Every turn is a node in a DAG. Branch from any turn to test an alternative, rewind without losing the original path, and merge the result you want. Sub-agents run as child branches with their own model and tool scope.',
     bullets: [
-      'Branch, rewind and compare alternative approaches side by side',
-      'Parallel sub-agents with inherited — never expanded — permissions',
+      'Branch, rewind, and compare alternative approaches side by side',
+      'Parallel sub-agents with inherited permissions that never expand',
       'Swarm sessions with shared contract files and conflict resolution',
-      'Checkpoints before every write, so any turn can be restored',
+      'Automatic git checkpoints before every write so any turn can be restored',
     ],
     visual: codeBlock({
-      title: 'matrix -p — governed run',
+      title: 'matrix -p (governed run)',
       lang: 'bash',
       code: `<span class="tok-c"># dispatch a governed run with a budget cap</span>
 <span class="tok-f">matrix</span> -p <span class="tok-s">"Add search to the docs site"</span> \\
@@ -58,13 +58,13 @@ export function featuresPage() {
   ${featureBlock({
     id: 'routing',
     eyebrow: 'Multi-model routing',
-    title: 'The right model for each job — not one model for everything.',
-    text: 'Matrix treats providers as interchangeable adapters behind one runtime. Assign a model per agent, per turn or per task; fall back automatically when a provider is unavailable; keep the same tools, memory and provenance regardless of who answers.',
+    title: 'Pick the right model per agent or turn.',
+    text: 'Matrix treats providers as interchangeable adapters behind one runtime. Assign a model per agent, per turn, or per task, fall back automatically when a provider is unavailable, and keep the same tools, memory, and provenance.',
     bullets: [
-      'Anthropic, Google Gemini, OpenAI, OpenRouter and local endpoints',
+      'Anthropic, Google Gemini, OpenAI, OpenRouter, and local endpoints',
       'Per-agent model overrides with fallback chains',
-      'Streaming responses, tool calls and reasoning traces',
-      'Bring your own keys — stored in the OS keychain, never in the repo',
+      'Streaming responses, tool calls, and reasoning traces',
+      'Bring your own keys, stored in the OS keychain and never in the repo',
     ],
     visual: `<div class="card" style="padding:18px">
       <div class="wb-panel__head"><h4>Model assignment</h4><span>workspace defaults</span></div>
@@ -80,13 +80,13 @@ export function featuresPage() {
   ${featureBlock({
     id: 'sandbox',
     eyebrow: 'Execution boundary',
-    title: 'Agents can act. Within limits you set.',
-    text: 'Shell commands, file writes and network access are mediated by a tiered sandbox. Choose how much freedom each workspace gets, and require approval for the operations that matter.',
+    title: 'Sandboxed execution with explicit approval gates.',
+    text: 'Shell commands, file writes, and network access run through a tiered sandbox. Set workspace boundaries once and require approval for sensitive actions.',
     bullets: [
-      'Tier 1 — workspace-write: writes confined to the project, shell mediated',
-      'Tier 2 — container: full process isolation for untrusted or generated code',
-      'Approval policies for shell, writes, network and destructive commands',
-      'Hardware guard: VRAM thresholds, GPU residency and overflow policy',
+      'Tier 1 (workspace-write): writes stay inside the project and shell commands are mediated',
+      'Tier 2 (container): full process isolation for untrusted or generated code',
+      'Approval policies for shell, writes, network, and destructive commands',
+      'Hardware guard for VRAM thresholds, GPU residency, and overflow policy',
     ],
     visual: `<div class="card" style="padding:18px">
       <div class="wb-panel__head"><h4>Sandbox tiers</h4><span>workspace setting</span></div>
@@ -94,23 +94,23 @@ export function featuresPage() {
       <div class="wb-commit"><code>tier 2</code><span>Container isolation · no host writes</span><em>strict</em></div>
       <div class="wb-commit"><code>approval</code><span>on-write · on-shell · on-network</span><em>policy</em></div>
       <div class="wb-commit"><code>guard</code><span>VRAM threshold · GPU residency · overflow policy</span><em>hardware</em></div>
-      <div class="wb-inspector__note" style="margin-top:12px"><strong>Fail closed.</strong> If the sandbox cannot be established, the tool call is refused — not silently run on the host.</div>
+      <div class="wb-inspector__note" style="margin-top:12px"><strong>Fail closed.</strong> If the sandbox cannot start, the tool call is rejected instead of falling back to the host.</div>
     </div>`,
   })}
 
   ${featureBlock({
     id: 'memory',
     eyebrow: 'Persistent memory',
-    title: 'Agents that remember what worked — and what didn’t.',
-    text: 'Matrix keeps a local knowledge graph of decisions, patterns, entities and dead-ends. Agents recall relevant context at the start of a turn, save durable facts as they learn them, and consolidate duplicates over time.',
+    title: 'Keep decisions and dead-ends across sessions.',
+    text: 'Matrix maintains a local knowledge graph of decisions, patterns, entities, and dead-ends. Agents query relevant context at the start of a turn, save new facts as they work, and consolidate duplicates over time.',
     bullets: [
-      'Search, save, relate and forget facts through a dedicated toolset',
+      'Search, save, relate, and forget facts through a dedicated toolset',
       'Dead-end records stop agents from repeating failed approaches',
-      'Consolidation, contradiction detection and graph repair',
+      'Consolidation, contradiction detection, and graph repair',
       'Export and import the graph as portable JSON',
     ],
     visual: codeBlock({
-      title: 'memory tools — agent view',
+      title: 'memory tools (agent view)',
       lang: 'json',
       code: `<span class="tok-p">{</span>
   <span class="tok-f">"tool"</span><span class="tok-p">:</span> <span class="tok-s">"memory_search"</span><span class="tok-p">,</span>
@@ -129,7 +129,7 @@ export function featuresPage() {
     title: 'Every line has a paper trail.',
     text: 'Matrix records model, prompt hash, cost, turn and approval against every changed line, stored as git notes alongside your commits. Reviewers can see how code was produced without leaving the repository.',
     bullets: [
-      'Per-line attribution via git notes — travels with the repo',
+      'Per-line attribution stored in git notes alongside your commits',
       'Prompt hashes and cost recorded per turn',
       'Approval records linked to the operations they authorized',
       'Exportable audit trail for compliance review',
@@ -154,7 +154,7 @@ export function featuresPage() {
   ${featureBlock({
     id: 'governance',
     eyebrow: 'Governance &amp; FinOps',
-    title: 'Spend, access and risk — under one policy.',
+    title: 'Spend, access, and risk under one policy.',
     text: 'Budgets are enforced before a request is dispatched. API tokens carry only the scopes they need. Sensitive data is scanned before it leaves the machine, and secrets stay in the vault.',
     bullets: [
       'Per-workspace, per-agent and per-turn budget caps',
@@ -185,7 +185,7 @@ export function featuresPage() {
       'Automations: scheduled and event-triggered runs',
     ],
     visual: codeBlock({
-      title: 'sdk — stream a turn',
+      title: 'sdk: stream a turn',
       lang: 'ts',
       code: `<span class="tok-k">import</span> { MatrixClient } <span class="tok-k">from</span> <span class="tok-s">'@matrix/sdk'</span>;
 

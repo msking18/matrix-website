@@ -18,7 +18,7 @@ export const docsArchitecture = [
   <li><strong>Fail closed.</strong> If a sandbox, approval or DLP check cannot be completed, the operation is refused.</li>
   <li><strong>Least privilege.</strong> Agents get scoped tools; sub-agents inherit the intersection of parent scopes; API tokens carry only granted scopes.</li>
   <li><strong>Git-native.</strong> Provenance is stored as git notes so attribution travels with the repository.</li>
-  <li><strong>Legible.</strong> Every run is visible as a DAG, a cost ledger and an audit trail — not just a transcript.</li>
+  <li><strong>Inspectable.</strong> Every run is recorded as a DAG, a cost ledger, and an audit trail alongside the conversation transcript.</li>
 </ul>
 
 <h2 id="process-model">Process model</h2>
@@ -56,7 +56,7 @@ ${table(
   <div class="step"><h4>Authenticate and scope</h4><p>The caller’s token is validated and the required scope is checked. Missing scopes fail before any model is contacted.</p></div>
   <div class="step"><h4>Assemble context</h4><p>The orchestrator loads the conversation DAG, workspace rules, agent definition, relevant memory and attachments.</p></div>
   <div class="step"><h4>Budget and DLP gate</h4><p>Estimated cost is checked against workspace, agent and turn budgets. Outbound content is scanned for secrets and sensitive data.</p></div>
-  <div class="step"><h4>Dispatch to provider</h4><p>The provider adapter streams the response. Tool calls are parsed and routed to the tool runtime — never executed directly by the model.</p></div>
+  <div class="step"><h4>Dispatch to provider</h4><p>The provider adapter streams the response. Tool calls are parsed and routed to the tool runtime rather than executed directly by the model.</p></div>
   <div class="step"><h4>Mediate tools</h4><p>Each tool call is checked against the agent’s tool scope and approval policy, then executed inside the workspace’s sandbox tier.</p></div>
   <div class="step"><h4>Checkpoint and record</h4><p>Writes are checkpointed to a git worktree. Provenance records model, prompt hash, cost and approval; metering updates the ledger.</p></div>
   <div class="step"><h4>Stream events</h4><p>Turn, tool, approval and cost events stream to subscribed clients over SSE or WebSocket.</p></div>
@@ -85,7 +85,7 @@ ${table(
   <li><strong>HTTP JSON</strong> under <code>/api/v1</code>, described by OpenAPI 3.1 at <code>/api/v1/openapi.json</code>.</li>
   <li><strong>SSE</strong> at <code>/api/v1/events</code> for streaming turn, tool, approval and cost events.</li>
   <li><strong>WebSocket</strong> upgrade on the same events endpoint for bidirectional clients.</li>
-  <li><strong>Loopback binding</strong> — the server listens on <code>127.0.0.1</code> by default.</li>
+  <li><strong>Loopback binding:</strong> the server listens on <code>127.0.0.1</code> by default.</li>
 </ul>
 
 <h2 id="extension-points">Extension points</h2>
@@ -118,7 +118,7 @@ ${table(
 <h2 id="source-layout">Source layout</h2>
 ${codeBlock({ title: 'repository', lang: 'text', code: `<span class="tok-f">apps/</span>
   <span class="tok-f">desktop/</span>        Electron workbench + local control plane
-  <span class="tok-f">cli/</span>            @matrix/cli — headless runner and commands
+  <span class="tok-f">cli/</span>            @matrix/cli: headless runner and commands
 <span class="tok-f">packages/</span>
   <span class="tok-f">llm-gateway/</span>     14 provider adapters, discovery filtering, quirk normalization
   <span class="tok-f">metering/</span>        token accounting, cost ledger, budget enforcement
@@ -126,7 +126,7 @@ ${codeBlock({ title: 'repository', lang: 'text', code: `<span class="tok-f">apps
   <span class="tok-f">security-vault/</span>  OS Keychain Vault v2, DLP firewall, domain-guard
   <span class="tok-f">storage/</span>         SQLite WAL repositories &amp; DAG persistence
   <span class="tok-f">vcs-provenance/</span>  git notes attribution &amp; blame engine
-  <span class="tok-f">sdk/</span>             @matrix/sdk — typed TypeScript client
+  <span class="tok-f">sdk/</span>             @matrix/sdk: typed TypeScript client
   <span class="tok-f">shared-types/</span>    API types, version constants, permission scopes, shared contracts
 <span class="tok-f">docs/</span>              architecture notes and design system` })}
 ${callout('note', 'This page describes the architecture at the level needed to operate and extend Matrix. The source tree is the authoritative reference for implementation details.')}

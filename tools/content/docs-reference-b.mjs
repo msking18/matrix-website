@@ -203,8 +203,8 @@ ${table(
   ['Code', 'Meaning'],
   [
     ['<code>0</code>', 'Success.'],
-    ['<code>1</code>', 'General error — invalid arguments, failed request or aborted run.'],
-    ['<code>2</code>', 'Usage error — unknown command or missing required option.'],
+    ['<code>1</code>', 'General error: invalid arguments, failed request, or aborted run.'],
+    ['<code>2</code>', 'Usage error: unknown command or missing required option.'],
     ['<code>130</code>', 'Interrupted by the user (Ctrl+C).'],
   ]
 )}
@@ -222,7 +222,7 @@ ${callout('tip', 'Every command supports <code>--help</code>. When in doubt, run
     badges: ['implemented'],
     body: `
 <h2 id="mcp">MCP servers</h2>
-<p>Matrix is an MCP client. Servers are configured per workspace or globally, and their tools become available to agents through the tool runtime — subject to scopes and approval policy.</p>
+<p>Matrix is an MCP client. Servers are configured per workspace or globally, and their tools become available to agents through the tool runtime, subject to scopes and approval policy.</p>
 ${table(
   ['Scope', 'Configuration file'],
   [
@@ -302,7 +302,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 <span class="tok-f">matrix</span> automation run nightly-deps-audit
 <span class="tok-f">matrix</span> automation inbox
 <span class="tok-f">matrix</span> automation schedule` })}
-<p>Automation runs support <code>CRON_TZ</code> timezone-aware schedules, per-step <code>thinkingLevel</code> overrides, and <strong>Continue in Chat</strong> handoff into an interactive conversation node. Scheduled and inbound webhook runs execute unattended under the same sandbox, approval, budget, and provenance rules — failing closed if the host lacks a required sandbox tier.</p>
+<p>Automation runs support <code>CRON_TZ</code> timezone-aware schedules, per-step <code>thinkingLevel</code> overrides, and <strong>Continue in Chat</strong> handoff into an interactive conversation node. Scheduled and inbound webhook runs execute unattended under the same sandbox, approval, budget, and provenance rules, and fail closed if the host lacks a required sandbox tier.</p>
 ${table(
   ['Setting', 'Default', 'Meaning'],
   [
@@ -311,7 +311,7 @@ ${table(
 )}
 
 <h2 id="skills-and-macros">Skills and macros</h2>
-<p>Skills (<code>.matrix/skills/&lt;name&gt;/SKILL.md</code>) and macros (<code>.matrix/macros</code>) are the lightweight extension points — no code required. See <a href="agents-and-tools.html#skills">Agents, rules &amp; tools → Skills</a> for the file format and progressive loading model. Macros can be listed and run from the CLI with <code>matrix macro list</code> and <code>matrix macro run &lt;name&gt;</code>.</p>
+<p>Skills (<code>.matrix/skills/&lt;name&gt;/SKILL.md</code>) and macros (<code>.matrix/macros</code>) are the lightweight extension points and require no code. See <a href="agents-and-tools.html#skills">Agents, rules &amp; tools → Skills</a> for the file format and progressive loading model. Macros can be listed and run from the CLI with <code>matrix macro list</code> and <code>matrix macro run &lt;name&gt;</code>.</p>
 
 <h2 id="permissions-summary">Permission summary</h2>
 ${table(
@@ -321,7 +321,7 @@ ${table(
     ['Plugin', 'Granted scopes (subset of the 18), workspace policy, sandbox tier.'],
     ['Policy hook', 'Runs before the action; fail-closed on error.'],
     ['Automation', 'Workspace permissions, budgets, approvals, provenance.'],
-    ['Skill / macro', 'Instructions only — no additional permissions.'],
+    ['Skill / macro', 'Instructions only, with no additional permissions.'],
   ]
 )}
 `,

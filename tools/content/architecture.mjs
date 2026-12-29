@@ -75,7 +75,7 @@ export function architecturePage() {
       <div class="step"><h4>Authenticate &amp; scope</h4><p>The request is checked against the caller's token scopes and the workspace policy. Missing scopes fail before any model is contacted.</p></div>
       <div class="step"><h4>Assemble context</h4><p>The orchestrator loads the conversation DAG, workspace rules, agent definition, relevant memory and any attached files.</p></div>
       <div class="step"><h4>Budget &amp; DLP gate</h4><p>Estimated cost is checked against workspace, agent and turn budgets. Outbound content is scanned for secrets and sensitive data.</p></div>
-      <div class="step"><h4>Dispatch to provider</h4><p>The provider adapter streams the response. Tool calls are parsed and routed to the tool runtime — never executed directly by the model.</p></div>
+      <div class="step"><h4>Dispatch to provider</h4><p>The provider adapter streams the response. Tool calls are parsed and routed to the tool runtime rather than executed directly by the model.</p></div>
       <div class="step"><h4>Mediate tools</h4><p>Each tool call is checked against the agent's tool scope and approval policy, then executed inside the sandbox tier for the workspace.</p></div>
       <div class="step"><h4>Checkpoint &amp; record</h4><p>Writes are checkpointed to a git worktree. Provenance records model, prompt hash, cost and approval; metering updates the ledger.</p></div>
       <div class="step"><h4>Stream events</h4><p>Turn, tool, approval and cost events stream back to every subscribed client over SSE.</p></div>
@@ -87,10 +87,10 @@ export function architecturePage() {
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Subsystems</span>
-      <h2>Separation of concerns, not a monolith.</h2>
+      <h2>Modular subsystems with clear boundaries.</h2>
     </div>
     <div class="bento">
-      <article class="card span-2"><div class="card__icon">${icon('workflow')}</div><h3>Orchestrator</h3><p>Owns the conversation DAG, turn scheduling, sub-agent delegation, swarm coordination and checkpoints. It never talks to a provider directly — adapters do.</p></article>
+      <article class="card span-2"><div class="card__icon">${icon('workflow')}</div><h3>Orchestrator</h3><p>Owns the conversation DAG, turn scheduling, sub-agent delegation, swarm coordination, and checkpoints. All provider traffic goes through adapters.</p></article>
       <article class="card span-2"><div class="card__icon">${icon('cpu')}</div><h3>Provider adapters</h3><p>Normalize streaming, tool calls, token accounting and errors across 14 provider adapters. Adding a provider does not change the tool or memory contract.</p></article>
       <article class="card span-2"><div class="card__icon">${icon('shield')}</div><h3>Sandbox</h3><p>Mediates every shell command and file write. Tier 1 confines writes to the workspace; Tier 2 runs execution in an isolated container.</p></article>
       <article class="card span-2"><div class="card__icon">${icon('database')}</div><h3>Memory bridge</h3><p>Exposes the local knowledge graph to agents through a bounded toolset: search, save, relate, consolidate, forget and repair.</p></article>
@@ -104,7 +104,7 @@ export function architecturePage() {
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Trust boundaries</span>
-      <h2>Local-first is an architecture, not a slogan.</h2>
+      <h2>Local-first security boundaries.</h2>
       <p>Matrix binds its control plane to loopback, stores credentials in the OS keychain, and keeps conversation, memory and provenance data on disk in your workspace.</p>
     </div>
     <div class="reveal">

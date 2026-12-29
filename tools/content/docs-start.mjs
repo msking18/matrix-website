@@ -14,10 +14,10 @@ export const docsStart = [
 ${callout('note', '<strong>Release documentation (v1.0.0).</strong> This site documents Matrix v1.0.0, released under <a href="https://github.com/msking18/matrix/blob/master/LICENSE">AGPL-3.0</a>. Features planned for future releases are marked ' + badge('roadmap', 'Roadmap') + '.')}
 
 <h2 id="what-matrix-is">What Matrix is</h2>
-<p>Matrix sits between your workflow and your model providers. You describe a task; Matrix decomposes it, routes each part to the model you choose, mediates every tool call through a sandbox, records what happened, and keeps a memory of what worked.</p>
-<p>It is not a chat wrapper and not a hosted service. The control plane runs on <code>127.0.0.1:4173</code>, data lives in your workspace and <code>~/.matrix</code>, and provider keys are stored in the OS keychain.</p>
+<p>Matrix sits between your workflow and your model providers. You describe a task, and Matrix breaks it down, routes each step to the model you pick, runs every tool call through a sandbox, records what changed, and stores useful findings in local memory.</p>
+<p>The control plane runs locally on <code>127.0.0.1:4173</code>. Workspace data stays in your repository and <code>~/.matrix</code>, and provider keys are sealed in the OS keychain.</p>
 <ul>
-  <li><strong>One harness, many models.</strong> 14 provider adapters — Anthropic, Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, xAI, Mistral, Together, Cerebras, Ollama, LM Studio, llama.cpp and vLLM.</li>
+  <li><strong>One harness, many models.</strong> 14 provider adapters: Anthropic, Google Gemini, OpenAI, OpenRouter, Groq, DeepSeek, xAI, Mistral, Together, Cerebras, Ollama, LM Studio, llama.cpp, and vLLM.</li>
   <li><strong>Governed by default.</strong> Sandbox tiers, approval policies, scoped tokens, DLP scanning, budgets and an audit log.</li>
   <li><strong>Verifiable.</strong> Git-native provenance attributes every changed line to a model, prompt hash, cost and approval.</li>
 </ul>
@@ -30,7 +30,7 @@ ${table(
     ['Workspace', 'A project directory registered with Matrix. Owns its settings, sandbox tier, budget, memory scope and provenance.'],
     ['Turn', 'One prompt-and-response cycle with a model, including any tool calls it triggers.'],
     ['Conversation DAG', 'The graph of turns and branches for a conversation. Any node can be forked, resumed or archived.'],
-    ['Agent', 'A named role with a model, system prompt, tool scope and guardrails — for example <code>planner</code>, <code>coder</code> or <code>reviewer</code>.'],
+    ['Agent', 'A named role with a model, system prompt, tool scope, and guardrails (for example <code>planner</code>, <code>coder</code>, or <code>reviewer</code>).'],
     ['Sub-agent', 'A delegated worker spawned by an agent. It inherits the parent’s permissions and can never exceed them.'],
     ['Tool', 'A capability the runtime exposes to a model: file reads and writes, shell, search, web, memory, MCP and plugins.'],
     ['Sandbox tier', 'The execution boundary for tool calls: <strong>Tier 1</strong> workspace-write, or <strong>Tier 2</strong> container isolation.'],
@@ -68,7 +68,7 @@ ${table(
   [
     [badge('implemented', 'Implemented'), 'Available in the current Matrix build and covered by the source.'],
     [badge('preview', 'Preview'), 'Available, but the interface or behavior may change before a stable release.'],
-    [badge('roadmap', 'Roadmap'), 'Planned. Not available yet — do not build on it.'],
+    [badge('roadmap', 'Roadmap'), 'Planned and not available yet. Do not build on it.'],
   ]
 )}
 ${callout('tip', 'Looking for something specific? Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>/</kbd>) anywhere in the docs to search commands, settings and endpoints.')}
@@ -100,10 +100,10 @@ ${table(
 <h2 id="install-cli">Install the CLI</h2>
 <p>The <code>matrix</code> CLI is bundled inside every desktop installer with its own Node 24 runtime (<code>resources/app/cli/</code>). Add it to your <code>PATH</code> on Windows/macOS, or link the standalone CLI from source on Linux and headless machines.</p>
 ${tabs('install-cli-tabs', [
-  { label: 'From Desktop Installer', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Windows — add this folder to PATH (uses bundled Node 24)</span>
+  { label: 'From Desktop Installer', html: codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Windows: add this folder to PATH (uses bundled Node 24)</span>
 %LOCALAPPDATA%\\Programs\\Matrix\\resources\\app\\cli
 
-<span class="tok-c"># macOS — symlink the bundled CLI shim</span>
+<span class="tok-c"># macOS: symlink the bundled CLI shim</span>
 <span class="tok-f">sudo</span> ln -sf /Applications/Matrix.app/Contents/Resources/app/cli/matrix /usr/local/bin/matrix
 
 <span class="tok-c"># verify the install</span>
@@ -164,9 +164,9 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 
 <h2 id="updating">Updating, rollbacks, and bug reports</h2>
 <p>Matrix Desktop includes a zero-dependency update notifier in <strong>Settings → Updates &amp; Diagnostics</strong> backed by <code>data/releases.json</code> (12h cache, no telemetry). Before version upgrades, Matrix automatically snapshots <code>global.db</code> (retains last 5) with staged rollback. Report bugs using the DLP-scrubbed diagnostic bundle and <a href="https://github.com/msking18/matrix/issues/new/choose">GitHub Issue Forms</a>.</p>
-${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Bundled CLI — re-run the latest desktop installer to update</span>
+${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># Bundled CLI: re-run the latest desktop installer to update</span>
 
-<span class="tok-c"># Source install — pull &amp; rebuild, or unlink</span>
+<span class="tok-c"># Source install: pull &amp; rebuild, or unlink</span>
 <span class="tok-f">git</span> pull &amp;&amp; npm ci --ignore-scripts &amp;&amp; npm run build:dist
 <span class="tok-f">npm</span> unlink -g matrix` })}
 ${callout('warn', '<strong>Uninstalling removes the CLI and desktop app.</strong> Your workspaces, <code>~/.matrix</code> data and git notes are left in place. Remove them manually if you want a clean slate.')}
@@ -242,11 +242,11 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-f">matrix
 <h2 id="what-happens">What happens during a turn</h2>
 <p>Even a read-only turn goes through the full governed path:</p>
 <ol>
-  <li><strong>Context assembly</strong> — the orchestrator loads workspace rules, agent definition, relevant memory and attached files.</li>
-  <li><strong>Budget and DLP gate</strong> — estimated cost is checked against the budget; outbound content is scanned for secrets.</li>
-  <li><strong>Provider dispatch</strong> — the selected model streams a response and any tool calls.</li>
-  <li><strong>Tool mediation</strong> — each tool call is checked against the agent’s tool scope and approval policy, then run in the sandbox.</li>
-  <li><strong>Checkpoint and record</strong> — writes are checkpointed; provenance and metering record model, prompt hash, cost and approval.</li>
+  <li><strong>Context assembly:</strong> the orchestrator loads workspace rules, agent definition, relevant memory, and attached files.</li>
+  <li><strong>Budget and DLP gate:</strong> estimated cost is checked against the budget, and outbound content is scanned for secrets.</li>
+  <li><strong>Provider dispatch:</strong> the selected model streams a response and any tool calls.</li>
+  <li><strong>Tool mediation:</strong> each tool call is checked against the agent’s tool scope and approval policy, then run in the sandbox.</li>
+  <li><strong>Checkpoint and record:</strong> writes are checkpointed, and provenance and metering record model, prompt hash, cost, and approval.</li>
 </ol>
 
 <h2 id="reading-the-result">Reading the result</h2>
@@ -282,7 +282,7 @@ ${callout('tip', 'Change defaults at any time with <code>matrix config set</code
     badges: ['implemented'],
     body: `
 <h2 id="turns-and-dag">Turns and the conversation DAG</h2>
-<p>Each conversation is a graph of <code>ConversationNodeRecord</code> nodes connected by <code>ConversationEdgeRecord</code> edges. A node holds a sequence of turns — a prompt, the model response, tool calls and their results — plus the provider, model and API key that produced them. When you branch from a node, Matrix creates a child node that shares history up to the fork point and diverges afterwards.</p>
+<p>Each conversation is a graph of <code>ConversationNodeRecord</code> nodes connected by <code>ConversationEdgeRecord</code> edges. A node holds a sequence of turns (prompt, model response, tool calls, and results) plus the provider, model, and API key used. When you branch from a node, Matrix creates a child node that shares history up to the fork point and diverges afterwards.</p>
 ${table(
   ['Node type', 'Meaning'],
   [
@@ -366,7 +366,7 @@ ${codeBlock({ title: 'terminal', lang: 'bash', code: `<span class="tok-c"># run 
 ${callout('note', 'Sub-agent tool scopes are intersected with the parent scope at spawn time. A sub-agent configured with broader tools will still only receive the intersection.')}
 
 <h2 id="swarms">Swarms</h2>
-<p>A swarm coordinates several workers on one goal. Workers share a contract — files or interfaces locked for the duration — and Matrix tracks their status, spend and conflicts. When two workers edit the same contract, the swarm enters a conflict state that can be resolved manually or by an agent merge pass.</p>
+<p>A swarm coordinates several workers on one goal. Workers share a contract of files or interfaces locked for the duration, and Matrix tracks their status, spend, and conflicts. When two workers edit the same contract, the swarm enters a conflict state that can be resolved manually or by an agent merge pass.</p>
 ${table(
   ['Swarm concept', 'Meaning'],
   [
@@ -383,7 +383,7 @@ ${table(
 ${callout('warn', '<strong>Restoring a checkpoint discards uncommitted changes made after it.</strong> Commit or stash work you want to keep before restoring.')}
 
 <h2 id="automations">Scheduled and triggered runs</h2>
-<p>Recurring work — nightly dependency audits, docs regeneration, issue triage — can be expressed as automations. See <a href="mcp-and-automations.html">MCP, plugins &amp; automations</a> for the schedule and trigger model.</p>
+<p>Recurring work such as nightly dependency audits, docs regeneration, and issue triage can be set up as automations. See <a href="mcp-and-automations.html">MCP, plugins &amp; automations</a> for the schedule and trigger model.</p>
 `,
   },
 ];
